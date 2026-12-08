@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goalkeeper Fundamentals | EHS Soccer</title>
+<meta name="description" content="Eight Wednesday goalkeeper sessions, January 6 to February 24, 2027: footwork, save technique, positioning and distribution before the March 1 preseason.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4ef;
+    --surface: #ffffff;
+    --ink: #16201b;
+    --muted: #5a655f;
+    --line: #dfe2db;
+    --line-strong: #b9beb5;
+    --accent: #1f6f43;
+    --accent-ink: #ffffff;
+    --accent-soft: #e4f1e8;
+    --gold: #b7800f;
+    --gold-soft: #fbf1da;
+    --mat: #eceee7;
+    --spot: #8d958e;
+    --cord: #d65f27;
+    --hero: #123d28;
+    --hero-stripe: #164a31;
+    --shadow: 0 1px 2px rgba(20, 30, 25, .06), 0 4px 16px rgba(20, 30, 25, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1311;
+      --surface: #161d1a;
+      --ink: #e7ece8;
+      --muted: #9ba69f;
+      --line: #27312c;
+      --line-strong: #3d4943;
+      --accent: #4cbc7d;
+      --accent-ink: #0b1a12;
+      --accent-soft: #19291f;
+      --gold: #e2b24c;
+      --gold-soft: #2a2416;
+      --mat: #1c2521;
+      --spot: #7d8a83;
+      --cord: #f08a55;
+      --hero: #0f2f20;
+      --hero-stripe: #123726;
+      --shadow: none;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+  /* Hero */
+  .hero {
+    background:
+      repeating-linear-gradient(90deg, var(--hero) 0 56px, var(--hero-stripe) 56px 112px);
+    color: #fff;
+    padding: 48px 0 40px;
+  }
+  .eyebrow {
+    margin: 0 0 8px;
+    font: 700 14px/1 "Barlow Condensed", sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #b8dcc6;
+  }
+  h1, h2, h3 {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: .01em;
+  }
+  h1 { font-size: clamp(40px, 8vw, 64px); margin: 0 0 12px; text-transform: uppercase; }
+  .lede { max-width: 640px; margin: 0 0 20px; font-size: 19px; color: #e3efe7; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chips li {
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 999px;
+    font-size: 14px;
+    color: #f1f7f3;
+  }
+  .next-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, .1);
+    border-left: 4px solid #f2c14e;
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+  }
+  .next-card .label {
+    font: 700 13px/1 "Barlow Condensed", sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #f2c14e;
+  }
+  .next-card strong { font-weight: 600; }
+
+  /* Nav */
+  .weeknav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .weeknav ul {
+    display: flex;
+    gap: 4px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    max-width: 920px;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .weeknav ul::-webkit-scrollbar { display: none; }
+  .weeknav a {
+    display: block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .weeknav a:hover { background: var(--accent-soft); color: var(--ink); }
+  .weeknav a.is-next { background: var(--accent); color: var(--accent-ink); }
+
+  /* Sections */
+  main { padding: 16px 0 48px; }
+  section { padding-top: 40px; }
+  h2 { font-size: 36px; margin: 0 0 12px; text-transform: uppercase; }
+  h2 small {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    letter-spacing: .14em;
+    color: var(--accent);
+  }
+  .lead { font-size: 19px; margin: 0 0 20px; }
+  p { margin: 0 0 14px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+  }
+  .note {
+    padding: 12px 16px;
+    border-left: 4px solid var(--gold);
+    background: var(--gold-soft);
+    border-radius: 0 8px 8px 0;
+    font-size: 16px;
+  }
+
+  /* Phases */
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 12px;
+    align-items: stretch;
+    margin: 20px 0;
+  }
+  .phase { padding: 16px; }
+  .phase h3 { margin: 0 0 4px; font-size: 22px; }
+  .phase .dates { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+  .phase p:last-child { margin: 0; font-size: 16px; }
+  .gate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    text-align: center;
+  }
+  .gate .diamond {
+    width: 30px;
+    height: 30px;
+    transform: rotate(45deg);
+    border: 2px solid var(--accent);
+    background: var(--accent-soft);
+    margin-bottom: 14px;
+  }
+  .gate strong { font: 700 20px/1 "Barlow Condensed", sans-serif; }
+  .gate span { color: var(--muted); font-size: 14px; }
+
+  /* Tables */
+  .table-scroll { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .glance { min-width: 820px; }
+  th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  thead th {
+    font: 700 14px/1.2 "Barlow Condensed", sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--bg);
+  }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+  tbody th { font-weight: 600; }
+  tr.is-next td, tr.is-next th { background: var(--accent-soft); }
+  .glance a { font-weight: 700; text-decoration: none; }
+
+  /* Room */
+  .room-wrap { padding: 16px; }
+  .room { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+  .room text { font-family: "Source Sans 3", sans-serif; font-size: 14px; }
+  .s-room { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+  .s-mat { fill: var(--mat); stroke: var(--line-strong); stroke-width: 1; }
+  .s-net { fill: none; stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+  .s-goal { stroke: var(--ink); stroke-width: 5; }
+  .s-arc { fill: none; stroke: var(--spot); stroke-width: 1.2; stroke-dasharray: 2 5; }
+  .s-cord { stroke: var(--cord); stroke-width: 1.6; stroke-dasharray: 6 4; }
+  .s-sight { stroke: var(--spot); stroke-width: 1; stroke-dasharray: 2 4; }
+  .s-karc { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; }
+  .s-keeper { fill: var(--accent); }
+  .s-spot { fill: var(--spot); }
+  .s-ink { fill: var(--ink); }
+  .s-quiet { fill: var(--muted); }
+  .s-small { font-size: 13px !important; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--muted); }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .sw { display: inline-block; flex: none; }
+  .sw-keeper { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+  .sw-spot { width: 12px; height: 12px; border-radius: 50%; background: var(--spot); }
+  .sw-karc { width: 22px; border-top: 2px dashed var(--accent); }
+  .sw-cord { width: 22px; border-top: 2px dashed var(--cord); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .two-col h3 { margin: 0 0 8px; font-size: 22px; }
+  .two-col ul { margin: 0; padding-left: 20px; }
+  .two-col li { margin-bottom: 6px; font-size: 16px; }
+
+  /* Cues */
+  .cues-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .cue { padding: 16px; }
+  .cue h3 { margin: 0 0 4px; font-size: 24px; color: var(--accent); }
+  .cue p { margin: 0 0 6px; font-size: 16px; }
+  .cue .watch { color: var(--muted); font-size: 15px; margin: 0; }
+
+  /* Session template */
+  .timebar { display: flex; height: 40px; border-radius: 8px; overflow: hidden; margin: 8px 0 16px; }
+  .timebar span {
+    display: flex; align-items: center; justify-content: center;
+    font: 700 16px/1 "Barlow Condensed", sans-serif;
+    color: #fff;
+    min-width: 0;
+  }
+  .b1 { background: #5b8f71; } .b2 { background: #2f7a50; } .b3 { background: #1b5c39; }
+  .b4 { background: #b7800f; } .b5 { background: #8a5a0b; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+  .keepers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .keepers .card h3 { margin: 0 0 6px; font-size: 22px; }
+  .keepers .card p { margin: 0; font-size: 16px; }
+
+  /* Weeks */
+  .phase-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 36px 0 12px;
+    font: 700 15px/1 "Barlow Condensed", sans-serif;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  }
+  .phase-divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+  .week { margin: 0 0 20px; padding: 0; overflow: hidden; }
+  .week.is-next { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .week-head { display: flex; gap: 16px; align-items: center; padding: 18px 20px; background: var(--accent-soft); }
+  .week-num {
+    flex: none;
+    width: 56px; height: 56px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent); color: var(--accent-ink);
+    font: 700 32px/1 "Barlow Condensed", sans-serif;
+  }
+  .week-date { margin: 0 0 2px; font-weight: 600; color: var(--muted); font-size: 15px; }
+  .week-head h3 { margin: 0; font-size: 30px; text-transform: uppercase; }
+  .badge-next {
+    display: none;
+    margin-left: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #fff;
+    font: 700 12px/1 "Source Sans 3", sans-serif;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    vertical-align: 2px;
+  }
+  .week.is-next .badge-next { display: inline-block; }
+  .week-body { padding: 18px 20px 20px; }
+  .week-goal { font-size: 18px; }
+  .cue-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .cue-row li {
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font: 700 15px/1.3 "Barlow Condensed", sans-serif;
+    letter-spacing: .06em;
+  }
+  .blocks { list-style: none; margin: 0; padding: 0; }
+  .blocks > li { display: grid; grid-template-columns: 72px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .block-time {
+    align-self: start;
+    padding: 6px 0;
+    border-radius: 8px;
+    text-align: center;
+    font: 700 18px/1 "Barlow Condensed", sans-serif;
+    color: #fff;
+  }
+  .block-time small { display: block; margin-top: 2px; font: 600 11px/1 "Source Sans 3", sans-serif; letter-spacing: .04em; opacity: .9; }
+  .blocks h4 { margin: 2px 0 6px; font-size: 17px; }
+  .blocks h4 span { font-weight: 400; color: var(--muted); }
+  .blocks ul { margin: 0; padding-left: 18px; }
+  .blocks ul li { margin-bottom: 5px; font-size: 16px; }
+  .takehome { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; }
+  .takehome strong { color: var(--gold); letter-spacing: .04em; }
+
+  /* Homework */
+  .homework { margin-top: 18px; padding: 16px; border-radius: 10px; background: var(--bg); border: 1px dashed var(--line-strong); }
+  .hw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 12px; }
+  .hw-label {
+    font: 700 20px/1 "Barlow Condensed", sans-serif;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+  }
+  .hw-head span:last-child { color: var(--muted); font-size: 15px; }
+  .hw-intro { margin: -4px 0 12px; font-size: 15px; color: var(--muted); }
+  .hw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hw-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .hw-tag { margin: 0 0 2px; font: 700 13px/1.2 "Barlow Condensed", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .hw-card h4 { margin: 0 0 8px; font: 700 21px/1.1 "Barlow Condensed", sans-serif; }
+  .where { display: inline-block; margin: 0 0 10px; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+  .where-in { background: var(--accent-soft); color: var(--accent); }
+  .where-soft { background: var(--gold-soft); color: var(--gold); }
+  .where-out { background: var(--mat); color: var(--muted); }
+  .hw-card ol { margin: 0; padding-left: 20px; }
+  .hw-card ol li { margin-bottom: 6px; font-size: 15px; }
+  .hw-card ol li:last-child { margin-bottom: 0; }
+
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .rules .card h3 { margin: 0 0 8px; font-size: 22px; }
+  .rules .card ul { margin: 0; padding-left: 20px; }
+  .rules .card li { margin-bottom: 6px; font-size: 15px; }
+  .rules .safety { border-color: var(--gold); }
+  .solo h3 { margin: 0 0 4px; font-size: 22px; }
+  .solo > p { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+
+  /* Check */
+  .results td { height: 40px; }
+  .home-list { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .home-list li { position: relative; padding: 12px 0 12px 48px; border-top: 1px solid var(--line); }
+  .home-list li:first-child { border-top: 0; }
+  .home-list li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 10px;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent);
+    font: 700 18px/1 "Barlow Condensed", sans-serif;
+  }
+
+  footer { padding: 24px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+  .print-btn {
+    padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 8px;
+    background: var(--surface); color: var(--ink); font: 600 15px "Source Sans 3", sans-serif; cursor: pointer;
+  }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .phases { grid-template-columns: 1fr; }
+    .gate { flex-direction: row; gap: 14px; justify-content: flex-start; padding: 4px 16px; }
+    .gate .diamond { margin: 0 4px 0 0; width: 22px; height: 22px; }
+    .two-col, .keepers { grid-template-columns: 1fr; }
+    .week-head { padding: 14px 16px; }
+    .week-head h3 { font-size: 24px; }
+    .week-num { width: 46px; height: 46px; font-size: 26px; }
+    .week-body { padding: 14px 16px 16px; }
+    .blocks > li { grid-template-columns: 56px 1fr; gap: 12px; }
+    .block-time { font-size: 16px; }
+    h2 { font-size: 30px; }
+    .hw-grid, .rules { grid-template-columns: 1fr; }
+    .homework { padding: 12px; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --shadow: none; }
+    .weeknav, .next-card, .print-btn { display: none !important; }
+    .hero { background: #fff; color: #000; padding: 0 0 12px; border-bottom: 2px solid #000; }
+    .hero .eyebrow, .hero .lede, .chips li { color: #000; border-color: #999; }
+    section { padding-top: 20px; }
+    .card:not(.week), table, .room-wrap, .blocks > li, .hw-card, .week-head { break-inside: avoid; }
+    .homework { break-before: auto; }
+    .week.is-next { box-shadow: none; }
+    .week.is-next .badge-next { display: none; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">EHS Boys Soccer &middot; Goalkeepers</p>
+    <h1>Goalkeeper Fundamentals</h1>
+    <p class="lede">Eight 45-minute Wednesday sessions, January 6 to February 24, 2027, building footwork, save technique, positioning and distribution so our keepers start the March 1 preseason with clean habits.</p>
+    <ul class="chips">
+      <li>8 Wednesdays</li>
+      <li>45 minutes each</li>
+      <li>1 to 3 keepers</li>
+      <li>+ 2 home sessions a week</li>
+      <li>Storm shelter &middot; mats + kickback goal</li>
+    </ul>
+    <a class="next-card" id="next-card" href="#weeks" hidden>
+      <span class="label">Next session</span>
+      <span id="next-text"></span>
+    </a>
+  </div>
+</header>
+
+<nav class="weeknav" aria-label="Sections">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#space">Space</a></li>
+    <li><a href="#cues">Cues</a></li>
+    <li><a href="#session">Session</a></li>
+    <li><a href="#week-1" data-week="1">W1</a></li>
+    <li><a href="#week-2" data-week="2">W2</a></li>
+    <li><a href="#week-3" data-week="3">W3</a></li>
+    <li><a href="#week-4" data-week="4">W4</a></li>
+    <li><a href="#week-5" data-week="5">W5</a></li>
+    <li><a href="#week-6" data-week="6">W6</a></li>
+    <li><a href="#week-7" data-week="7">W7</a></li>
+    <li><a href="#week-8" data-week="8">W8</a></li>
+    <li><a href="#check">Check</a></li>
+    <li><a href="#home">Homework</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <h2><small>The plan</small>Overview</h2>
+    <p class="lead">Every session touches all four fundamentals. The weekly theme decides which one gets the most minutes, and each week adds one layer to the last.</p>
+
+    <div class="phases">
+      <div class="card phase">
+        <h3>Phase 1 &middot; Foundations</h3>
+        <p class="dates">Jan 6, 13, 20</p>
+        <p>The set position, catching shapes, and the dive progression from the ground up. Slow, clean, high reps.</p>
+      </div>
+      <div class="card phase">
+        <h3>Phase 2 &middot; Connect</h3>
+        <p class="dates">Jan 27, Feb 3, Feb 10</p>
+        <p>Footwork into saves, angle play with the goal, parrying and recovery, high balls.</p>
+      </div>
+      <div class="card phase">
+        <h3>Phase 3 &middot; Game Speed</h3>
+        <p class="dates">Feb 17, Feb 24</p>
+        <p>1v1s, game-like sequences, and a retest against the Week 1 baseline.</p>
+      </div>
+      <div class="gate">
+        <div class="diamond" aria-hidden="true"></div>
+        <strong>Mar 1</strong>
+        <span>Preseason</span>
+      </div>
+    </div>
+
+    <p class="note">All eight Wednesdays are school days on the district calendar; classes resume January 5. <strong>February 10 is a parent-teacher conference day</strong> (one-hour early dismissal, high school conferences 4:30 to 8:00), so Week 6 runs right after the early release or moves to Tuesday, February 9.</p>
+
+    <div class="table-scroll">
+      <table class="glance">
+        <thead>
+          <tr><th scope="col">Week</th><th scope="col">Date</th><th scope="col">Theme</th><th scope="col">Footwork</th><th scope="col">Saves</th><th scope="col">Positioning</th><th scope="col">Distribution</th></tr>
+        </thead>
+        <tbody>
+          <tr data-week="1"><th scope="row"><a href="#week-1">1</a></th><td>Jan 6</td><td>The Set and the Shape</td><td>Set timing, shuffle</td><td>Catching shapes; seated and kneeling dives</td><td>Set on the ball-to-center line</td><td>Roll; baseline check</td></tr>
+          <tr data-week="2"><th scope="row"><a href="#week-2">2</a></th><td>Jan 13</td><td>Getting Down</td><td>Shuffle vs. crossover</td><td>Squat dives, collapse dive, barriers</td><td>Starting depth off the line</td><td>Sidearm throw</td></tr>
+          <tr data-week="3"><th scope="row"><a href="#week-3">3</a></th><td>Jan 20</td><td>Standing Saves</td><td>Power step, drop step</td><td>Step-and-dive from the set</td><td>Near post vs. far post</td><td>Overarm (javelin) throw</td></tr>
+          <tr data-week="4"><th scope="row"><a href="#week-4">4</a></th><td>Jan 27</td><td>Angles and the Arc</td><td>Tracking along the arc</td><td>Shots from five angles; hold the near post</td><td>Rope drill, the arc</td><td>Save, then release in 3 seconds</td></tr>
+          <tr data-week="5"><th scope="row"><a href="#week-5">5</a></th><td>Feb 3</td><td>Parry and Recover</td><td>Up and set</td><td>Parry wide, double saves</td><td>Re-set after the first save</td><td>Side-volley, driven low</td></tr>
+          <tr data-week="6"><th scope="row"><a href="#week-6">6</a></th><td>Feb 10</td><td>High Balls</td><td>One-foot take-off, drop step</td><td>Catch at the highest point, punch, tip over</td><td>Starting spot for crosses</td><td>Back-pass first touch, passing</td></tr>
+          <tr data-week="7"><th scope="row"><a href="#week-7">7</a></th><td>Feb 17</td><td>1v1s and Breakaways</td><td>Close down, then set</td><td>Smother, block, spread</td><td>Come or stay</td><td>Quick release under pressure</td></tr>
+          <tr data-week="8"><th scope="row"><a href="#week-8">8</a></th><td>Feb 24</td><td>Put It Together</td><td>Mixed circuit</td><td>Game-like sequences</td><td>Game-like sequences</td><td>Retest</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SPACE -->
+  <section id="space">
+    <h2><small>Where we train</small>The Space</h2>
+    <p class="lead">The storm shelter's padded floor makes it safe to dive again and again, and with the goal on one side it leaves about 23 yards of depth, enough to serve from 6, 12 and 18 yards. The ceiling (about 25 ft) handles thrown high balls and low, driven kicks; punts and long goal kicks wait for grass in March.</p>
+
+    <div class="card room-wrap">
+      <svg class="room" viewBox="24 56 512 488" role="img" aria-labelledby="room-title">
+        <title id="room-title">Storm shelter layout, top view: the kickback goal on the long edge of the mats, distance marks at 6, 12 and 18 yards, five shooting spots on a 12-yard arc, and the Week 4 cords run from each post to the inside-right spot</title>
+        <rect class="s-room" x="40" y="72" width="480" height="448" rx="4"/>
+        <rect class="s-mat" x="52" y="102" width="456" height="406" rx="4"/>
+        <text class="s-quiet" x="64" y="494">Wrestling mats</text>
+        <rect class="s-net" x="203" y="80" width="154" height="22"/>
+        <line class="s-goal" x1="203" y1="102" x2="357" y2="102"/>
+        <text class="s-quiet s-small" x="280" y="96" text-anchor="middle">Kickback goal</text>
+        <path class="s-arc" d="M91 234 A230 230 0 0 0 469 234"/>
+        <line class="s-cord" x1="203" y1="102" x2="395" y2="301"/>
+        <line class="s-cord" x1="357" y1="102" x2="395" y2="301"/>
+        <line class="s-sight" x1="280" y1="102" x2="395" y2="301"/>
+        <path class="s-karc" d="M203 108 Q280 212 357 108"/>
+        <text class="s-ink" x="196" y="146" text-anchor="end">Keeper’s arc</text>
+        <circle class="s-keeper" cx="309" cy="152" r="9"/>
+        <circle class="s-spot" cx="91" cy="234" r="7"/>
+        <circle class="s-spot" cx="165" cy="301" r="7"/>
+        <circle class="s-spot" cx="280" cy="332" r="7"/>
+        <circle class="s-spot" cx="395" cy="301" r="7"/>
+        <circle class="s-spot" cx="469" cy="234" r="7"/>
+        <circle class="s-spot" cx="280" cy="217" r="7"/>
+        <circle class="s-spot" cx="280" cy="448" r="7"/>
+        <text class="s-ink" x="91" y="218" text-anchor="middle">Wide left</text>
+        <text class="s-ink" x="469" y="218" text-anchor="middle">Wide right</text>
+        <text class="s-ink" x="165" y="336" text-anchor="middle">Inside left</text>
+        <text class="s-ink" x="395" y="336" text-anchor="middle">Inside right</text>
+        <text class="s-ink" x="280" y="362" text-anchor="middle">Center, 12 yd</text>
+        <text class="s-ink" x="266" y="222" text-anchor="end">6 yd</text>
+        <text class="s-ink" x="266" y="453" text-anchor="end">18 yd</text>
+      </svg>
+      <ul class="legend">
+        <li><span class="sw sw-keeper"></span>Keeper, set on the line from ball to goal center</li>
+        <li><span class="sw sw-karc"></span>Keeper’s arc, 1 to 3 yd off the line</li>
+        <li><span class="sw sw-cord"></span>Week 4 cords, post to ball</li>
+        <li><span class="sw sw-spot"></span>Flat spot</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Setup</h3>
+        <ul>
+          <li><strong>Goal:</strong> kickback goal along the long edge of the mats, base just off the mat or on a protective layer. Weight or anchor it so a keeper landing near a post can't tip it; pad the posts if you can.</li>
+          <li><strong>Before the goal arrives:</strong> two tall cones or poles 8 yards apart work as posts for everything except crossbar work.</li>
+          <li><strong>Markers:</strong> flat spots, not tape, unless the wrestling coach is fine with tape on the mats.</li>
+          <li><strong>Walls:</strong> missed shots come back fast off concrete. Spare balls in a bag beside the server; nobody stands behind the net.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Mats and skin</h3>
+        <ul>
+          <li>No outdoor shoes on the mats: clean indoor court shoes, wrestling shoes or grip socks. Footwork feels slower on mats than turf, which is fine for technique work.</li>
+          <li>Check with the wrestling coach on when the mats get cleaned, and train after a cleaning when possible.</li>
+          <li>Long sleeves and full-length padded pants. Anyone with an open cut or a rash sits out diving until it's cleared, since mats can spread skin infections like ringworm and impetigo.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin:0 0 8px;font-size:22px">Equipment</h3>
+      <p style="margin:0;font-size:16px">Kickback goal &middot; 10 to 12 size 5 balls and a ball bag &middot; 8 to 10 flat spots &middot; 6 cones &middot; 2 tall cones or poles &middot; two cords about 25 yards long (Week 4) &middot; tennis balls for warm-ups &middot; a blocking pad or two if available (Week 6)</p>
+    </div>
+  </section>
+
+  <!-- CUES -->
+  <section id="cues">
+    <h2><small>One word, one fix</small>Keeper Language</h2>
+    <p class="lead">Twelve one-word cues carry the whole plan, so feedback during a rep is a single word every keeper already understands.</p>
+    <div class="cues-grid">
+      <div class="card cue"><h3>SET</h3><p>Ready stance, feet still as the shooter strikes.</p><p class="watch">Feet shoulder-width, weight on the balls of the feet, chest over toes, hands out front at hip height. No hop as the ball is struck.</p></div>
+      <div class="card cue"><h3>SHUFFLE</h3><p>Short side steps for short distances.</p><p class="watch">Feet never cross or click together; head level, hips square to the ball.</p></div>
+      <div class="card cue"><h3>STEP</h3><p>Power step forward on a diagonal into the save.</p><p class="watch">Near foot steps toward the ball's path, never sideways or back.</p></div>
+      <div class="card cue"><h3>W</h3><p>Catch for chest to head height.</p><p class="watch">Thumbs nearly touching behind the ball, fingers spread, soft elbows.</p></div>
+      <div class="card cue"><h3>BASKET</h3><p>Scoop for stomach and waist height.</p><p class="watch">Pinkies together, forearms in, body bent over the ball, ball trapped to the chest.</p></div>
+      <div class="card cue"><h3>BARRIER</h3><p>Body behind every ground ball.</p><p class="watch">Long barrier (kneeling knee near the other heel, no gap) or straight-leg pick-up with feet close together.</p></div>
+      <div class="card cue"><h3>GROUND IT</h3><p>Pin the ball to the floor on a dive.</p><p class="watch">Bottom hand behind, top hand on top; land on the side from shoulder to hip, never stomach or elbow.</p></div>
+      <div class="card cue"><h3>WIDE</h3><p>Parry away from goal and away from the middle.</p><p class="watch">Firm wrist, palm through the ball, around the post or out to the side.</p></div>
+      <div class="card cue"><h3>UP AND SET</h3><p>Recover to your feet after going down.</p><p class="watch">Back up and set before the next ball, in about a second.</p></div>
+      <div class="card cue"><h3>ARC</h3><p>Stand on the line from the ball to the center of the goal.</p><p class="watch">Not drifting to the near post, not stuck on the goal line.</p></div>
+      <div class="card cue"><h3>BLOCK</h3><p>Make yourself big in a 1v1.</p><p class="watch">Stay tall and set as long as possible, then go down side-on to cover the ground.</p></div>
+      <div class="card cue"><h3>KEEPER!</h3><p>Claiming a ball.</p><p class="watch">Called loud and early, once, before leaving the line.</p></div>
+    </div>
+  </section>
+
+  <!-- SESSION -->
+  <section id="session">
+    <h2><small>Every Wednesday</small>The 45-Minute Session</h2>
+    <p class="lead">Every session runs the same five blocks, so keepers know the rhythm and only the drills inside each block change.</p>
+
+    <div class="timebar" aria-hidden="true">
+      <span class="b1" style="flex:8">8</span>
+      <span class="b2" style="flex:10">10</span>
+      <span class="b3" style="flex:15">15</span>
+      <span class="b4" style="flex:8">8</span>
+      <span class="b5" style="flex:4">4</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Block</th><th scope="col">Time</th><th scope="col">Purpose</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="dot b1"></span>Activation and handling</th><td>0:00&ndash;0:08</td><td>Mobility on the mats, a footwork primer, 30 to 40 clean catches</td></tr>
+          <tr><th scope="row"><span class="dot b2"></span>Footwork and positioning</th><td>0:08&ndash;0:18</td><td>The week's movement pattern, then positioning reps with the goal</td></tr>
+          <tr><th scope="row"><span class="dot b3"></span>Save technique</th><td>0:18&ndash;0:33</td><td>The main block: the week's save, built up through the serving progression</td></tr>
+          <tr><th scope="row"><span class="dot b4"></span>Distribution</th><td>0:33&ndash;0:41</td><td>The week's throw or kick; doubles as rest after diving</td></tr>
+          <tr><th scope="row"><span class="dot b5"></span>Finisher</th><td>0:41&ndash;0:45</td><td>A short scored game or test, then one cue to carry into the week</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Hands, then volleys, then strikes</h3>
+        <p style="margin:0;font-size:16px">Start every new save served by hand from 5 to 8 yards so placement is exact. Move to volleys from the hands at 8 to 12 yards, then struck balls at 12 to 18 yards, once about 8 of 10 reps are technically clean at the current level.</p>
+      </div>
+      <div class="card">
+        <h3>Dive volume and rest</h3>
+        <p style="margin:0;font-size:16px">Sets of 6 to 8 dives, 60 to 90 seconds rest between. A working cap of roughly 30 to 40 dives in Phase 1, 40 to 50 in Phase 2, and fewer but harder in Phase 3. End a set early when technique breaks down; tired dives groove bad habits.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:24px;margin:28px 0 12px;text-transform:uppercase">One, two or three keepers</h3>
+    <div class="keepers">
+      <div class="card"><h3>One</h3><p>The coach serves everything. Alternate save sets with distribution or positioning reps so rest is built in, and stay near the low end of the dive counts.</p></div>
+      <div class="card"><h3>Two</h3><p>One works while the other serves by hand (good throwing practice), swapping every set. Finishers become head-to-head.</p></div>
+      <div class="card"><h3>Three</h3><p>One works, one serves, one retrieves or feeds the second ball in double-save drills; rotate every set for an ideal 1-to-2 work-to-rest ratio.</p></div>
+    </div>
+    <p style="margin-top:16px">On Wednesdays when futsal follows, each keeper carries the week's cue straight into the games.</p>
+    <p>Between Wednesdays, two 15-minute partner sessions at home repeat the week's work. Each week lists them as Home A and Home B, and <a href="#home">Homework at Home</a> has the equipment and safety rules.</p>
+  </section>
+
+  <!-- WEEKS -->
+  <section id="weeks">
+    <h2><small>Week by week</small>The Sessions</h2>
+
+    <div class="phase-divider">Phase 1 &middot; Foundations</div>
+
+    <article class="card week" id="week-1" data-week="1">
+      <header class="week-head">
+        <div class="week-num">1</div>
+        <div>
+          <p class="week-date">Wed, Jan 6<span class="badge-next">Next up</span></p>
+          <h3>The Set and the Shape</h3>
+        </div>
+      </header>
+      <div class="week-body">
+        <p class="week-goal">Builds the two habits every later save depends on, a still set as the ball is struck and the right hand shape for each height, and records a baseline on all four Fundamentals Check tests.</p>
+        <ul class="cue-row"><li>SET</li><li>W</li><li>BASKET</li><li>GROUND IT</li></ul>
+        <ol class="blocks">
+          <li><div class="block-time b1">8<small>min</small></div><div><h4>Activation and handling</h4><ul>
+            <li>Two lengths of the mats each: lateral shuffle, carioca, skips with arm circles, inchworms; then 90/90 hip switches and a wrist and finger warm-up.</li>
+            <li>Handling ladder from 5 yards, served by hand: 10 W catches at face height, 10 basket catches at the stomach, 10 straight-leg pick-ups. Hold each catch for a one-count.</li></ul></div></li>
+          <li><div class="block-time b2">10<small>min</small></div><div><h4>Footwork and positioning <span>&middot; Set on the Strike</span></h4><ul>
+            <li>Two cones 3 yards apart. The keeper shuffles cone to cone while the coach holds a ball and swings a leg to fake a strike; he must be set, feet still, as the foot comes through. 4 &times; 30 seconds.</li>
+            <li>In goal: serve from three spots at 12 yards (left, center, right). The keeper shuffles onto the line from the ball to the center of the goal and sets before each serve.</li>
+            <li>Baseline: the 30-second shuffle test.</li></ul></div></li>
+          <li><div class="block-time b3">15<small>min</small></div><div><h4>Save technique <span>&middot; Diving from the ground up</span></h4><ul>
+            <li>Seated dives: legs out, ball tossed to the side at shoulder height. Fall sideways with the hands leading, bottom hand behind, top hand on top, ball pinned to the mat. 1 &times; 5 each side.</li>
+            <li>Kneeling dives: from tall kneeling, ball tossed just outside the hip. The ball lands first, then the side of the body from shoulder to hip. 2 &times; 5 each side.</li>
+            <li>Baseline: 6 standing dives, scored. Serve them gently; it's a picture of where he is, not a toughness test.</li></ul></div></li>
+          <li><div class="block-time b4">8<small>min</small></div><div><h4>Distribution <span>&middot; The roll</span></h4><ul>
+            <li>Step toward the target with the opposite foot, bend low, and release at ankle height so the ball rolls flat with no bounce.</li>
+            <li>Baseline: 10 rolls through a 2-yard gate at 15 yards, then 10 overarm throws into a 3-yard box at about 20 yards.</li></ul></div></li>
+          <li><div class="block-time b5">4<small>min</small></div><div><h4>Finisher <span>&middot; Baseline handling count</span></h4><ul>
+            <li>20 firm hand-volleys from 8 yards at mixed heights; count clean catches (held first time, no bobble).</li></ul></div></li>
+        </ol>
+        <p class="takehome">Take-home cue: <strong>SET</strong></p>
+        <div class="homework">
+          <div class="hw-head"><span class="hw-label">Homework</span><span>Two partner sessions before Jan 13 &middot; reps are for each keeper</span></div>
+          <div class="hw-grid">
+            <div class="hw-card">
+              <p class="hw-tag">Home A &middot; 15 min</p>
+              <h4>Catch and Set</h4>
+              <span class="where where-in">Any room with a wall</span>
+              <ol>
+                <li><strong>Shape catches:</strong> served by hand from 4 to 5 yards. 10 W catches at face height, 10 basket catches at the stomach, 10 straight-leg pick-ups. Hold each catch for a one-count.</li>
+                <li><strong>Set on the strike:</strong> markers 3 yards apart. The keeper shuffles between them while the server swings a leg to fake a strike; he must be set, feet still, as the foot comes through. 3 &times; 30 seconds.</li>
+                <li><strong>Tennis-ball reactions:</strong> the keeper faces a wall from 2 yards; the server stands behind him and throws a tennis ball off the wall. Catch it one-handed. 2 &times; 10.</li>
+              </ol>
+            </div>
+            <div class="hw-card">
+              <p class="hw-tag">Home B &middot; 15 min</p>
+              <h4>From the Ground Up</h4>
+              <span class="where where-soft">Soft landing</span>
+              <ol>
+                <li><strong>Seated dives:</strong> onto the soft landing, ball tossed to the side at shoulder height. Bottom hand behind, top hand on top, ground it. 5 each side.</li>
+                <li><strong>Barriers:</strong> rolls straight at him and a yard to either side. Long barrier or straight-leg pick-up. 10.</li>
+                <li><strong>Roll accuracy:</strong> roll to each other through a 2-yard gate (two shoes) at 12 to 15 yards. 10 each; write down the score.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card week" id="week-2" data-week="2">
+      <header class="week-head">
+        <div class="week-num">2</div>
+        <div>
+          <p class="week-date">Wed, Jan 13<span class="badge-next">Next up</span></p>
+          <h3>Getting Down</h3>
+        </div>
+      </header>
+      <div class="week-body">
+        <p class="week-goal">Gets the keeper to low balls quickly and safely: barriers so nothing goes through him, squat dives, and the collapse dive for low balls close to the body.</p>
+        <ul class="cue-row"><li>SHUFFLE</li><li>BARRIER</li><li>GROUND IT</li><li>UP AND SET</li></ul>
+        <ol class="blocks">
+          <li><div class="block-time b1">8<small>min</small></div><div><h4>Activation and handling</h4><ul>
+            <li>Mat movement as in Week 1.</li>
+            <li>Move and catch: two shuffles, set, catch a served ball. 2 &times; 10, alternating directions.</li>
+            <li>Low-high: alternate a ground ball and a face-height ball, 10 of each. Skip bounce catches; the mats kill the bounce.</li></ul></div></li>
+          <li><div class="block-time b2">10<small>min</small></div><div><h4>Footwork and positioning <span>&middot; Shuffle or cross over</span></h4><ul>
+            <li>Rule: shuffle for short moves, under about 3 yards. For longer ones, a crossover step, then shuffle into a set.</li>
+            <li>Cone patterns: 2 shuffles and set; 1 crossover, 1 shuffle and set. 4 reps each direction.</li>
+            <li>Starting depth: call out ball positions (18 yards central, 12 central, 12 wide). The keeper starts farther off the line when the ball is far and central, about 2 to 3 yards at 18, and closer as it gets nearer or wider.</li></ul></div></li>
+          <li><div class="block-time b3">15<small>min</small></div><div><h4>Save technique <span>&middot; Getting down</span></h4><ul>
+            <li>Barriers: ground balls rolled at him and a yard to either side. Shuffle behind the line of the ball, then long barrier or straight-leg pick-up. 2 &times; 6.</li>
+            <li>Squat dives: from a low crouch, ball rolled or tossed low 1 to 2 yards to the side. 2 &times; 4 each side.</li>
+            <li>Collapse dive: from the set, ball served low and within a step. Kick the near leg out so the body drops straight to the side rather than stepping. 2 &times; 4 each side.</li>
+            <li>Rule of thumb: low and close, collapse; low and farther away, step and dive (Week 3).</li></ul></div></li>
+          <li><div class="block-time b4">8<small>min</small></div><div><h4>Distribution <span>&middot; Sidearm throw</span></h4><ul>
+            <li>Side-on, ball cupped in the palm, arm sweeps around at waist height, released low so the ball skims and lands rolling.</li>
+            <li>2 &times; 8 to a teammate's feet or through a cone gate at 15 to 20 yards.</li></ul></div></li>
+          <li><div class="block-time b5">4<small>min</small></div><div><h4>Finisher <span>&middot; Up and Set race</span></h4><ul>
+            <li>The keeper lies on his stomach, back or side. Call "Up!" and serve about a second and a half later to a random side. 6 reps, a point for each clean save.</li></ul></div></li>
+        </ol>
+        <p class="takehome">Take-home cue: <strong>GROUND IT</strong></p>
+        <div class="homework">
+          <div class="hw-head"><span class="hw-label">Homework</span><span>Two partner sessions before Jan 20 &middot; reps are for each keeper</span></div>
+          <div class="hw-grid">
+            <div class="hw-card">
+              <p class="hw-tag">Home A &middot; 15 min</p>
+              <h4>Low Balls</h4>
+              <span class="where where-soft">Soft landing</span>
+              <ol>
+                <li><strong>Barrier shuffle:</strong> the server rolls a yard to either side; the keeper shuffles behind the line of the ball before going down. 2 &times; 6.</li>
+                <li><strong>Collapse dives:</strong> from the set, ball tossed low and within a step. Kick the near leg out and drop straight to the side. 4 each side.</li>
+                <li><strong>Up and Set race:</strong> the keeper lies on his stomach, back or side; the server calls "Up!" and serves about a second and a half later. 6 reps, a point per clean save. Compare scores.</li>
+              </ol>
+            </div>
+            <div class="hw-card">
+              <p class="hw-tag">Home B &middot; 15 min</p>
+              <h4>Feet and the Sidearm</h4>
+              <span class="where where-out">Garage or outside</span>
+              <ol>
+                <li><strong>Shuffle or cross over:</strong> markers 2 yards and 5 yards out on each side. The server points; shuffle to a near marker, crossover then shuffle to a far one, and set. 8.</li>
+                <li><strong>Low-high:</strong> the server alternates a ground ball and a face-height ball. 10 of each.</li>
+                <li><strong>Sidearm throws:</strong> to the partner's feet at 12 to 15 yards, landing rolling. 2 &times; 8.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card week" id="week-3" data-week="3">
+      <header class="week-head">
+        <div class="week-num">3</div>
+        <div>
+          <p class="week-date">Wed, Jan 20<span class="badge-next">Next up</span></p>
+          <h3>Standing Saves and the Power Step</h3>
+        </div>
+      </header>
+      <div class="week-body">
+        <p class="week-goal">Moves diving off the knees and onto the feet: from the set, a power step forward on the diagonal into a dive that attacks the ball instead of falling back to it.</p>
+        <ul class="cue-row"><li>SET</li><li>STEP</li><li>GROUND IT</li></ul>
+        <ol class="blocks">
+          <li><div class="block-time b1">8<small>min</small></div><div><h4>Activation and handling</h4><ul>
+            <li>Mat movement, then hand-volleys from 8 yards: 3 &times; 8 mixed W and basket catches.</li>
+            <li>Turn and catch: the keeper faces away; call "Turn!" and serve as he turns. 8 reps.</li></ul></div></li>
+          <li><div class="block-time b2">10<small>min</small></div><div><h4>Footwork and positioning <span>&middot; The power step</span></h4><ul>
+            <li>Shadow it first: from the set, step with the near foot forward at about 45 degrees toward the ball's path, then push off. 6 each side.</li>
+            <li>Then catch a ball served just within arm's reach after the step, no dive. 6 each side.</li>
+            <li>Drop step: for a ball over his head, open the hips, drop the near foot back, then cross over. 4 lobs each side.</li>
+            <li>Near post vs. far post: serve from a wide angle at 12 yards. The keeper sets close enough to the near post that nothing gets in there; a near-post goal is always the keeper's goal.</li></ul></div></li>
+          <li><div class="block-time b3">15<small>min</small></div><div><h4>Save technique <span>&middot; Step and dive</span></h4><ul>
+            <li>Bridge: half-kneeling dives (one knee up). 1 &times; 4 each side.</li>
+            <li>Step and dive from the set: serve by hand from 6 to 8 yards, 1 to 2 yards outside his reach at hip height. Set, step, dive, ground it. 3 &times; 6, alternating sides.</li>
+            <li>Once 8 of 10 are clean, serve the last set as volleys from 10 to 12 yards.</li>
+            <li>Watch for: the step going sideways or back, pushing off the far foot, the bottom hand under the ball instead of behind it.</li></ul></div></li>
+          <li><div class="block-time b4">8<small>min</small></div><div><h4>Distribution <span>&middot; Overarm (javelin) throw</span></h4><ul>
+            <li>Side-on, step toward the target, straight arm over the top, ball released on a flat-to-rising line, follow through at the target.</li>
+            <li>2 &times; 6 into a 3-yard box at the far end of the room, about 20 yards.</li></ul></div></li>
+          <li><div class="block-time b5">4<small>min</small></div><div><h4>Finisher <span>&middot; Three-Ball Ladder</span></h4><ul>
+            <li>Low left, mid right, high center, served quickly in a row; he must recover and set between each. 3 rounds, count saves.</li></ul></div></li>
+        </ol>
+        <p class="takehome">Take-home cue: <strong>STEP</strong></p>
+        <div class="homework">
+          <div class="hw-head"><span class="hw-label">Homework</span><span>Two partner sessions before Jan 27 &middot; reps are for each keeper</span></div>
+          <div class="hw-grid">
+            <div class="hw-card">
+              <p class="hw-tag">Home A &middot; 15 min</p>
+              <h4>The Power Step</h4>
+              <span class="where where-in">Any room</span>
+              <ol>
+                <li><strong>Shadow it:</strong> from the set, the near foot steps forward at about 45 degrees, then push off. 6 each side. The server watches for a step that goes sideways or back.</li>
+                <li><strong>Step and catch:</strong> ball served just within reach after the step, no dive. 6 each side.</li>
+                <li><strong>Turn and catch:</strong> the keeper faces away; the server calls "Turn!" and serves as he turns. 8.</li>
+              </ol>
+            </div>
+            <div class="hw-card">
+              <p class="hw-tag">Home B &middot; 15 min</p>
+              <h4>Step and Dive</h4>
+              <span class="where where-soft">Soft landing &middot; outside for throws</span>
+              <ol>
+                <li><strong>Half-kneeling dives:</strong> one knee up, ball tossed just outside the hip. 4 each side.</li>
+                <li><strong>Step and dive:</strong> tossed from 5 to 6 yards, 1 to 2 yards outside his reach at hip height. Set, step, dive, ground it. 2 &times; 4 each side. No soft landing 2 yards wide? Do 3 &times; 6 step-and-catch instead.</li>
+                <li><strong>Overarm throws:</strong> to the partner's chest at 15 to 20 yards, straight arm over the top. 2 &times; 6.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="phase-divider">Phase 2 &middot; Connect</div>
+
+    <article class="card week" id="week-4" data-week="4">
+      <header class="week-head">
+        <div class="week-num">4</div>
+        <div>
+          <p class="week-date">Wed, Jan 27<span class="badge-next">Next up</span></p>
+          <h3>Angles and the Arc</h3>
+        </div>
+      </header>
+      <div class="week-body">
+        <p class="week-goal">The positioning week: standing on the line from the ball to the center of the goal, at the right depth along an arc, puts most shots within a step instead of a full-length dive.</p>
+        <ul class="cue-row"><li>ARC</li><li>SET</li><li>STEP</li></ul>
+        <ol class="blocks">
+          <li><div class="block-time b1">8<small>min</small></div><div><h4>Activation and handling</h4><ul>
+            <li>Mat movement, then shuffle along the arc between three flat spots, catching a served ball at each. 3 rounds.</li></ul></div></li>
+          <li><div class="block-time b2">10<small>min</small></div><div><h4>Footwork and positioning <span>&middot; The rope drill</span></h4><ul>
+            <li>Tie a cord from each post to a cone at 12 yards (see <a href="#space">The Space</a>). The two cords show the shooting angle. The keeper stands on the line splitting them and finds the depth where his outstretched hands nearly reach each cord.</li>
+            <li>Move the cone through the five shooting spots (wide left, inside left, center, inside right, wide right). At each, he sights down the cords, then shuffles into place and sets.</li>
+            <li>Then take the cords away: place the ball at random spots and have him shuffle along the arc and set. Check him by sighting down the line from the ball, or drop a cord back in.</li></ul></div></li>
+          <li><div class="block-time b3">15<small>min</small></div><div><h4>Save technique <span>&middot; Shots from five angles</span></h4><ul>
+            <li>Volleys or strikes from each of the five spots, 4 per spot, 20 in all. He re-sets on the arc before every shot.</li>
+            <li>Near-post shots must be held or parried wide around the post. Nothing beats him at the near post.</li>
+            <li>With a second keeper, one shoots while the other works, swapping each spot.</li></ul></div></li>
+          <li><div class="block-time b4">8<small>min</small></div><div><h4>Distribution <span>&middot; Save, then release</span></h4><ul>
+            <li>Serve a catchable shot; he catches, scans, and releases within 3 seconds to whichever target the coach points at. Targets at about 10, 18 and 23 yards call for a roll, sidearm or overarm throw.</li>
+            <li>10 reps. Cue: catch, look, release.</li></ul></div></li>
+          <li><div class="block-time b5">4<small>min</small></div><div><h4>Finisher <span>&middot; Beat the Angle</span></h4><ul>
+            <li>Shoot from random spots. He scores a point for each save and another for being on the arc and set as the ball is struck; the shooter scores for each goal.</li></ul></div></li>
+        </ol>
+        <p class="takehome">Take-home cue: <strong>ARC</strong></p>
+        <div class="homework">
+          <div class="hw-head"><span class="hw-label">Homework</span><span>Two partner sessions before Feb 3 &middot; reps are for each keeper</span></div>
+          <div class="hw-grid">
+            <div class="hw-card">
+              <p class="hw-tag">Home A &middot; 15 min</p>
+              <h4>Find the Line</h4>
+              <span class="where where-out">Garage door or outside</span>
+              <ol>
+                <li><strong>Home goal:</strong> use a garage door, a stretch of fence, or two markers about 8 yards apart.</li>
+                <li><strong>String angles:</strong> tie or hold a jump rope or string from each post to a ball about 10 yards out, like Wednesday's rope drill. The keeper finds the depth where his outstretched hands nearly reach each string. Move the ball through 5 spots.</li>
+                <li><strong>Arc walk:</strong> take the strings away. The server places the ball at random spots; the keeper shuffles along the arc and sets, and the server sights down the line from the ball to the goal's center to check him. 3 rounds.</li>
+                <li><strong>Catch, look, release:</strong> the server serves a catchable ball, then points to a target; catch and throw within 3 seconds. 10.</li>
+              </ol>
+            </div>
+            <div class="hw-card">
+              <p class="hw-tag">Home B &middot; 15 min</p>
+              <h4>Beat the Angle</h4>
+              <span class="where where-out">Outside, or a garage with the softer ball</span>
+              <ol>
+                <li><strong>Shots from five angles:</strong> the server volleys from each spot at 8 to 10 yards, 3 per spot. Re-set on the arc every time; nothing beats him at the near post.</li>
+                <li><strong>Beat the Angle game:</strong> 10 shots each from random spots. A point for a save, another for being set on the line as the ball is struck. Higher score wins.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card week" id="week-5" data-week="5">
+      <header class="week-head">
+        <div class="week-num">5</div>
+        <div>
+          <p class="week-date">Wed, Feb 3<span class="badge-next">Next up</span></p>
+          <h3>Parry, Recover, Second Save</h3>
+        </div>
+      </header>
+      <div class="week-body">
+        <p class="week-goal">Covers the shots he can't hold: parrying wide of danger, getting up fast, and saving the rebound. The rule: catch what you can, parry what you must, and parry wide, never back into the middle.</p>
+        <ul class="cue-row"><li>WIDE</li><li>UP AND SET</li><li>GROUND IT</li></ul>
+        <ol class="blocks">
+          <li><div class="block-time b1">8<small>min</small></div><div><h4>Activation and handling</h4><ul>
+            <li>Mat movement, then firm hand-volleys from 8 yards, 3 &times; 8.</li>
+            <li>Catch or parry: call "catch" or "parry" just before serving to the side at head height. On "parry," firm wrist and palm push the ball out wide. 10 reps.</li></ul></div></li>
+          <li><div class="block-time b2">10<small>min</small></div><div><h4>Footwork and positioning <span>&middot; Up and set, then re-find the arc</span></h4><ul>
+            <li>Recovery pattern: collapse to one side, get up facing the ball, two shuffles, set. 4 each side.</li>
+            <li>Re-positioning: serve a first ball from one spot, then move to a second spot (or have a second keeper there). He must find the arc and set before the second strike. 6 reps.</li></ul></div></li>
+          <li><div class="block-time b3">15<small>min</small></div><div><h4>Save technique <span>&middot; Parries and double saves</span></h4><ul>
+            <li>Parry technique, first from kneeling, then standing: ball served high and wide. Palm through the ball, firm wrist, steered around the post or out to the side, not back to the shooter. 2 &times; 6.</li>
+            <li>Double saves: ball 1 for a collapse or step-and-dive; as he lands, ball 2 comes from a second spot about 8 yards away. Up, set, save. 3 &times; 5.</li>
+            <li>Keep the second server beside the goal; balls off the concrete walls come back fast.</li></ul></div></li>
+          <li><div class="block-time b4">8<small>min</small></div><div><h4>Distribution <span>&middot; Side-volley, driven low</span></h4><ul>
+            <li>Ball dropped beside the body, hips rotate, struck flat through the middle so it stays below head height.</li>
+            <li>At 50 to 70 percent power into the net or to a teammate at 15 to 20 yards. 2 &times; 8. Full-power punts and goal kicks wait for grass in March.</li></ul></div></li>
+          <li><div class="block-time b5">4<small>min</small></div><div><h4>Finisher <span>&middot; Rebound Round</span></h4><ul>
+            <li>5 two-ball sequences: 2 points for saving both, 1 for saving one.</li></ul></div></li>
+        </ol>
+        <p class="takehome">Take-home cue: <strong>WIDE</strong></p>
+        <div class="homework">
+          <div class="hw-head"><span class="hw-label">Homework</span><span>Two partner sessions before Feb 10 &middot; reps are for each keeper</span></div>
+          <div class="hw-grid">
+            <div class="hw-card">
+              <p class="hw-tag">Home A &middot; 15 min</p>
+              <h4>Parry and Get Up</h4>
+              <span class="where where-soft">Soft landing</span>
+              <ol>
+                <li><strong>Catch or parry:</strong> the server calls "catch" or "parry" just before tossing high and wide. On "parry," firm wrist, palm through the ball, push it wide. 10.</li>
+                <li><strong>Recovery pattern:</strong> collapse to one side, get up facing the server, two shuffles, set, catch. 4 each side.</li>
+                <li><strong>Double saves:</strong> the server holds two balls. The first goes low to one side; the second goes to the other side as the keeper gets up. 5 reps, 2 points for saving both.</li>
+              </ol>
+            </div>
+            <div class="hw-card">
+              <p class="hw-tag">Home B &middot; 15 min</p>
+              <h4>Re-set and Side-volley</h4>
+              <span class="where where-out">Outside</span>
+              <ol>
+                <li><strong>Re-position:</strong> the server serves from one spot, then moves to a second; the keeper finds the arc and sets before the second serve. 6.</li>
+                <li><strong>Side-volley, driven low:</strong> at half to three-quarter power to the partner at 15 to 20 yards, or into a fence. 2 &times; 8.</li>
+                <li><strong>Tennis-ball reactions:</strong> off the wall, one hand at a time. 2 &times; 10 each hand.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card week" id="week-6" data-week="6">
+      <header class="week-head">
+        <div class="week-num">6</div>
+        <div>
+          <p class="week-date">Wed, Feb 10 (or Tue, Feb 9)<span class="badge-next">Next up</span></p>
+          <h3>High Balls</h3>
+        </div>
+      </header>
+      <div class="week-body">
+        <p class="note" style="margin-bottom:14px">Conference night: run this session right after the one-hour early release, or move it to Tuesday, February 9.</p>
+        <p class="week-goal">Uses the room's high ceiling for high-ball work: catching crosses at the highest point, punching when it's crowded, and tipping balls over the bar. Distribution moves to the feet.</p>
+        <ul class="cue-row"><li>KEEPER!</li><li>W</li><li>STEP</li></ul>
+        <ol class="blocks">
+          <li><div class="block-time b1">8<small>min</small></div><div><h4>Activation and handling</h4><ul>
+            <li>Mat movement plus one-foot take-offs, like a layup, with the opposite knee driving up. 6 each side.</li>
+            <li>High catches: lob balls straight at him; he jumps and catches with a W at the top of the jump. 2 &times; 8.</li></ul></div></li>
+          <li><div class="block-time b2">10<small>min</small></div><div><h4>Footwork and positioning <span>&middot; Starting spot and the drop step</span></h4><ul>
+            <li>Crosses from wide: he starts a yard or two off the line, slightly back from the near post toward the middle of the goal, body open to the field. Throw crosses from each side; he calls "Keeper!" early and attacks the ball.</li>
+            <li>Tip over the bar: lob from 10 yards over his head. Drop step, cross over, and push the ball up and over with the hand on the ball's side. 2 &times; 4 each side.</li></ul></div></li>
+          <li><div class="block-time b3">15<small>min</small></div><div><h4>Save technique <span>&middot; Claim it</span></h4><ul>
+            <li>Crosses by hand: throw high arcs from wide into the 6-yard area. One-foot take-off, protective knee up, W catch at the highest point, ball pulled into the chest on landing. 3 &times; 6, both sides.</li>
+            <li>Punching: a second keeper holds a blocking pad as passive traffic. Two fists to send it back high and far; one fist to continue the ball's path when he can't get square. 2 &times; 4.</li>
+            <li>Traffic stays passive. The mats make landings soft, not collisions.</li></ul></div></li>
+          <li><div class="block-time b4">8<small>min</small></div><div><h4>Distribution <span>&middot; Back-pass and first touch</span></h4><ul>
+            <li>Play back-passes on the ground while a coach or a cone stands in as pressure. First touch out of his feet toward the open side, then a pass with the inside of the foot or a driven ball through a gate at 15 to 23 yards. Alternate feet.</li>
+            <li>2 &times; 8. Cue: open body, look before the ball arrives.</li></ul></div></li>
+          <li><div class="block-time b5">4<small>min</small></div><div><h4>Finisher <span>&middot; Claim It</span></h4><ul>
+            <li>8 crosses. He scores for each clean claim with a loud call; the coach scores for each drop or missed call.</li></ul></div></li>
+        </ol>
+        <p class="takehome">Take-home cue: <strong>KEEPER!</strong></p>
+        <div class="homework">
+          <div class="hw-head"><span class="hw-label">Homework</span><span>Two partner sessions before Feb 17 &middot; reps are for each keeper</span></div>
+          <div class="hw-grid">
+            <div class="hw-card">
+              <p class="hw-tag">Home A &middot; 15 min</p>
+              <h4>Jump and Claim</h4>
+              <span class="where where-out">Outside or a high ceiling</span>
+              <ol>
+                <li><strong>One-foot take-offs:</strong> like a layup, the opposite knee driving up. 6 each side.</li>
+                <li><strong>High catches:</strong> the server lobs high; jump and catch with a W at the top of the jump, then pull it into the chest. 2 &times; 8.</li>
+                <li><strong>Tip over:</strong> the server lobs over the keeper's head from 8 yards. Drop step, cross over, and push it up and over with the hand on the ball's side. 4 each side.</li>
+              </ol>
+            </div>
+            <div class="hw-card">
+              <p class="hw-tag">Home B &middot; 15 min</p>
+              <h4>Crosses and Feet</h4>
+              <span class="where where-out">Outside</span>
+              <ol>
+                <li><strong>Crosses:</strong> the server throws high arcs from the side. Call "Keeper!" early and claim it at the highest point. 6 from each side.</li>
+                <li><strong>Punching:</strong> with the softer ball, two fists, sending it high and far. 6.</li>
+                <li><strong>Back-pass and first touch:</strong> the server passes on the ground; first touch away from a marker, then pass back. 2 &times; 8, alternating feet.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="phase-divider">Phase 3 &middot; Game Speed</div>
+
+    <article class="card week" id="week-7" data-week="7">
+      <header class="week-head">
+        <div class="week-num">7</div>
+        <div>
+          <p class="week-date">Wed, Feb 17<span class="badge-next">Next up</span></p>
+          <h3>1v1s and Breakaways</h3>
+        </div>
+      </header>
+      <div class="week-body">
+        <p class="week-goal">Teaches him to close down an attacker, set before the shot, and make himself big; the mats make the going-down reps safe to repeat.</p>
+        <ul class="cue-row"><li>SET</li><li>BLOCK</li><li>GROUND IT</li></ul>
+        <ol class="blocks">
+          <li><div class="block-time b1">8<small>min</small></div><div><h4>Activation and handling</h4><ul>
+            <li>Mat movement, then quick hands: hand-volleys from 4 to 5 yards, 2 &times; 10.</li>
+            <li>Smother intro: ball rolled at his feet from 3 yards. Hands lead, body side-on, head behind the hands, wrap the ball. 6 reps.</li></ul></div></li>
+          <li><div class="block-time b2">10<small>min</small></div><div><h4>Footwork and positioning <span>&middot; Close down, then set</span></h4><ul>
+            <li>The coach dribbles at him from 18 yards. He moves forward while the ball is away from the attacker's foot and sets every time the attacker is about to touch or shoot.</li>
+            <li>Walk it through, then 50 percent speed. 6 reps.</li>
+            <li>Come or stay: go if he can win the ball before the attacker's next touch; otherwise stay big and set.</li></ul></div></li>
+          <li><div class="block-time b3">15<small>min</small></div><div><h4>Save technique <span>&middot; Smother, block, spread</span></h4><ul>
+            <li>Smother: for a loose ball between him and the attacker. Hands first, head always behind the hands, never leading with the head.</li>
+            <li>Block: for a close-range shot along the ground. Drop side-on to one knee with the other leg extended and hands out wide to cover the ground.</li>
+            <li>Spread: very close, when the shot or a chip is coming now. Stay tall with arms and legs wide.</li>
+            <li>Build each one: static from kneeling (3 &times; 4), then from a walking approach, then live 1v1s at 50 to 75 percent.</li>
+            <li>Technique day, not a collision drill: the attacker stays passive on any contact.</li></ul></div></li>
+          <li><div class="block-time b4">8<small>min</small></div><div><h4>Distribution <span>&middot; Win it and go</span></h4><ul>
+            <li>After he wins a 1v1, he releases a sidearm or overarm throw to a target within 2 seconds to start the counter. 10 reps.</li></ul></div></li>
+          <li><div class="block-time b5">4<small>min</small></div><div><h4>Finisher <span>&middot; Breakaway Battles</span></h4><ul>
+            <li>5 breakaways from 18 yards; he scores a point for every stop.</li></ul></div></li>
+        </ol>
+        <p class="takehome">Take-home cue: <strong>BLOCK</strong></p>
+        <div class="homework">
+          <div class="hw-head"><span class="hw-label">Homework</span><span>Two partner sessions before Feb 24 &middot; reps are for each keeper</span></div>
+          <div class="hw-grid">
+            <div class="hw-card">
+              <p class="hw-tag">Home A &middot; 15 min</p>
+              <h4>Smother and Block</h4>
+              <span class="where where-soft">Soft landing</span>
+              <ol>
+                <li><strong>Smother:</strong> ball rolled at the keeper's feet from 3 yards. Hands lead, body side-on, head behind the hands. 6.</li>
+                <li><strong>Block:</strong> from one knee, side-on, the server rolls a low shot to either side; cover the ground with the extended leg and hands. 6.</li>
+                <li><strong>Spread:</strong> from close range, the server tosses or chips; stay tall with arms and legs wide. 4.</li>
+              </ol>
+            </div>
+            <div class="hw-card">
+              <p class="hw-tag">Home B &middot; 15 min</p>
+              <h4>Close Down</h4>
+              <span class="where where-out">Outside on grass, not frozen</span>
+              <ol>
+                <li><strong>Close-down walk:</strong> the server dribbles slowly from 15 yards. The keeper moves forward while the ball is off the foot and sets as the attacker is about to touch it. 6, walking pace, then half speed.</li>
+                <li><strong>Win it and go:</strong> after each smother, throw to a target within 2 seconds. 6.</li>
+                <li><strong>Breakaway game:</strong> 5 each at half speed. The attacker stays passive on any contact.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card week" id="week-8" data-week="8">
+      <header class="week-head">
+        <div class="week-num">8</div>
+        <div>
+          <p class="week-date">Wed, Feb 24<span class="badge-next">Next up</span></p>
+          <h3>Put It Together</h3>
+        </div>
+      </header>
+      <div class="week-body">
+        <p class="week-goal">Strings the fundamentals into game-like sequences and retests against Week 1, so every keeper starts March 1 knowing what improved and what to keep sharpening. Keep dive volume low; preseason starts five days later.</p>
+        <ol class="blocks">
+          <li><div class="block-time b1">8<small>min</small></div><div><h4>Activation and handling</h4><ul>
+            <li>The Week 1 handling ladder, so the warm-up itself shows the change.</li></ul></div></li>
+          <li><div class="block-time b2">10<small>min</small></div><div><h4>Retest, part 1</h4><ul>
+            <li>30-second shuffle test, then the 20-ball handling count.</li></ul></div></li>
+          <li><div class="block-time b3">13<small>min</small></div><div><h4>Game circuit</h4><ul>
+            <li>One sequence: angled shot from the left (arc, save), up and set, cross from the right (claim), release to a target within 3 seconds, then a breakaway from the center.</li>
+            <li>4 rounds with full rest between. A point for each phase done cleanly, 5 per round.</li></ul></div></li>
+          <li><div class="block-time b4">10<small>min</small></div><div><h4>Retest, part 2</h4><ul>
+            <li>6 scored standing dives, then 10 rolls and 10 overarm throws.</li></ul></div></li>
+          <li><div class="block-time b5">4<small>min</small></div><div><h4>Close</h4><ul>
+            <li>Compare against Week 1, then pick one strength and one preseason focus for each keeper and write them in the results table.</li></ul></div></li>
+        </ol>
+        <div class="homework">
+          <div class="hw-head"><span class="hw-label">Homework</span><span>Two light sessions before preseason starts Mar 1 &middot; reps are for each keeper</span></div>
+          <div class="hw-grid">
+            <div class="hw-card">
+              <p class="hw-tag">Home A &middot; 15 min</p>
+              <h4>Mini Circuit</h4>
+              <span class="where where-soft">Soft landing</span>
+              <ol>
+                <li><strong>Tennis-ball reactions:</strong> off the wall, one hand at a time. 2 &times; 10.</li>
+                <li><strong>Home circuit:</strong> shuffle and set, catch a served ball, collapse dive, up and set, high catch, throw to a target. 4 rounds each with full rest; a point for each clean step, 6 per round.</li>
+              </ol>
+            </div>
+            <div class="hw-card">
+              <p class="hw-tag">Home B &middot; 10 min</p>
+              <h4>Sharp and Fresh</h4>
+              <span class="where where-in">Any room &middot; no dives</span>
+              <ol>
+                <li><strong>Handling ladder:</strong> 10 W, 10 basket, 10 straight-leg pick-ups.</li>
+                <li><strong>Tennis-ball reactions:</strong> 2 &times; 10.</li>
+                <li><strong>Roll accuracy:</strong> 10 through the 2-yard gate at 12 to 15 yards; compare with the Week 1 home score.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CHECK -->
+  <section id="check">
+    <h2><small>Baseline and retest</small>Fundamentals Check</h2>
+    <p class="lead">Four quick tests, one per fundamental, run in Week 1 (Jan 6) and again in Week 8 (Feb 24). About 15 minutes total, spread across those two sessions.</p>
+    <div class="table-scroll">
+      <table style="min-width:620px">
+        <thead><tr><th scope="col">Test</th><th scope="col">How it runs</th><th scope="col">Score</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Shuffle (footwork)</th><td>Cones 8 yards apart. Shuffle cone to cone for 30 seconds, touching each cone with the near hand. A crossed step or clicked feet voids that touch.</td><td>Touches in 30 s</td></tr>
+          <tr><th scope="row">Handling</th><td>20 firm hand-volleys from 8 yards at mixed heights. Clean = held first time, no bobble or rebound.</td><td>Out of 20</td></tr>
+          <tr><th scope="row">Diving (save technique)</th><td>6 standing dives, 3 each side, served by hand from 6 yards to 1 to 2 yards outside reach at hip height. 2 = step, hands, ground it, side landing; 1 = saved with one fault; 0 = no save, or landed on stomach or elbow.</td><td>Out of 12</td></tr>
+          <tr><th scope="row">Distribution</th><td>10 rolls through a 2-yard gate at 15 yards, plus 10 overarm throws landing in a 3-yard box at about 20 yards.</td><td>Out of 20</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Positioning is judged live in Week 4 and the Week 8 circuit rather than tested here.</p>
+    <div class="table-scroll">
+      <table class="results" style="min-width:700px">
+        <thead><tr><th scope="col">Keeper</th><th scope="col">Week</th><th scope="col">Shuffle</th><th scope="col">Handling /20</th><th scope="col">Diving /12</th><th scope="col">Distribution /20</th><th scope="col">Preseason focus</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"></th><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"></th><td>8</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"></th><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"></th><td>8</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"></th><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"></th><td>8</td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="home">
+    <h2><small>Two partner sessions a week</small>Homework at Home</h2>
+    <p class="lead">Each week has two partner sessions, Home A and Home B, of about 15 minutes each, built for two keepers who take turns: one works a set while the other serves, then they swap. Do them on two days that aren't back to back before the next Wednesday, such as Friday and Monday. Reps listed are for each keeper.</p>
+    <div class="rules">
+      <div class="card">
+        <h3>Equipment</h3>
+        <ul>
+          <li>2 balls: a size 5 for outside, and a softer size 4 or futsal ball for inside</li>
+          <li>4 tennis balls and 4 to 6 cones (shoes or water bottles work)</li>
+          <li>A wall or garage door, plus two jump ropes or lengths of string (Week 4)</li>
+          <li>A soft landing for dives: a thick gym mat, an old mattress on the floor, or grass</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Where</h3>
+        <ul>
+          <li>Most sessions fit in a garage, a basement, or a room with the furniture pushed back.</li>
+          <li>Sessions marked <span class="where where-out" style="margin:0">Outside</span> need room for longer throws or high lobs: a backyard, a park, or a gym with a high ceiling.</li>
+          <li><span class="where where-soft" style="margin:0">Soft landing</span> sessions include dives.</li>
+        </ul>
+      </div>
+      <div class="card safety">
+        <h3>Safety rules</h3>
+        <ul>
+          <li>Dive only onto a soft landing at least 2 yards wide. Carpet over concrete, hard floors and frozen ground don't count; without one, swap each dive for a step-and-catch.</li>
+          <li>Indoors, use the softer ball, keep serves to firm tosses, and clear out anything breakable.</li>
+          <li>Warm up for 2 minutes first: shuffles, skips, wrist and finger circles.</li>
+          <li>Week 7's 1v1 work stays at walking pace to half speed; the attacker stays passive on any contact.</li>
+        </ul>
+      </div>
+    </div>
+    <p><strong>The server's job</strong> is accurate, catchable balls at the height and side the drill calls for. Serving by hand is throwing practice too.</p>
+    <div class="card solo">
+      <h3>Solo backup</h3>
+      <p>When one keeper is on his own, this 10-minute wall routine keeps hands and feet sharp. No diving.</p>
+      <ol class="home-list">
+        <li><strong>Wall catches (3 min).</strong> From 3 to 4 yards, throw against a wall and catch, alternating W and basket. 2 &times; 20.</li>
+        <li><strong>Tennis-ball reactions (3 min).</strong> One hand at a time off the wall from 2 yards. 2 &times; 20 each hand.</li>
+        <li><strong>Shuffle and set (2 min).</strong> Two markers 3 yards apart, shuffle and set at each. 4 &times; 20 seconds.</li>
+        <li><strong>Mobility (2 min).</strong> 90/90 hip switches, wrist circles, finger squeezes on a ball.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>School dates from the <a href="https://elkhornweb.org/wp-content/uploads/2026/06/FINAL_2026-27-District-Calendar.pdf">Elkhorn Public Schools 2026&ndash;27 district calendar</a>. Plan updated December 7, 2026.</span>
+    <button class="print-btn" type="button" onclick="window.print()">Print this plan</button>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var sessions = [
+      { w: 1, d: "2027-01-06", t: "The Set and the Shape" },
+      { w: 2, d: "2027-01-13", t: "Getting Down" },
+      { w: 3, d: "2027-01-20", t: "Standing Saves and the Power Step" },
+      { w: 4, d: "2027-01-27", t: "Angles and the Arc" },
+      { w: 5, d: "2027-02-03", t: "Parry, Recover, Second Save" },
+      { w: 6, d: "2027-02-10", t: "High Balls" },
+      { w: 7, d: "2027-02-17", t: "1v1s and Breakaways" },
+      { w: 8, d: "2027-02-24", t: "Put It Together" }
+    ];
+    function parts(iso) { return iso.split("-").map(Number); }
+    function endOfDay(iso) { var p = parts(iso); return new Date(p[0], p[1] - 1, p[2], 23, 59, 59); }
+    function label(iso) {
+      var p = parts(iso);
+      return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    }
+    var now = new Date();
+    var next = null;
+    for (var i = 0; i < sessions.length; i++) {
+      if (endOfDay(sessions[i].d) >= now) { next = sessions[i]; break; }
+    }
+    if (!next) return;
+    var card = document.getElementById("next-card");
+    document.getElementById("next-text").innerHTML =
+      "<strong>Week " + next.w + " &middot; " + label(next.d) + "</strong> &middot; " + next.t;
+    card.href = "#week-" + next.w;
+    card.hidden = false;
+    var article = document.getElementById("week-" + next.w);
+    if (article) article.classList.add("is-next");
+    var navLink = document.querySelector('.weeknav a[data-week="' + next.w + '"]');
+    if (navLink) navLink.classList.add("is-next");
+    var row = document.querySelector('.glance tr[data-week="' + next.w + '"]');
+    if (row) row.classList.add("is-next");
+  })();
+</script>
+</body>
+</html>
