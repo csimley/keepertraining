@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Keeper Plan | EHS Soccer</title>
+<meta name="description" content="Daily goalkeeper sessions for two keepers, Dec 14 to Feb 27: footwork, positioning, the set and save technique, with partner checkpoints on every rep.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4ef; --surface: #ffffff; --ink: #16201b; --muted: #5a655f;
+    --line: #dfe2db; --line-strong: #b9beb5;
+    --accent: #1f6f43; --accent-ink: #ffffff; --accent-soft: #e4f1e8;
+    --gold: #9a6a08; --gold-soft: #fbf1da;
+    --miss: #b23b2e; --miss-soft: #fbe9e6;
+    --hero: #123d28; --hero-stripe: #164a31;
+    --t-build: #2f7a50; --t-feet: #2b62a8; --t-groove: #13807f; --t-dive: #a66f05; --t-check: #7650c2; --t-off: #8a928c;
+    --shadow: 0 1px 2px rgba(20,30,25,.06), 0 4px 16px rgba(20,30,25,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1311; --surface: #161d1a; --ink: #e7ece8; --muted: #9ba69f;
+      --line: #27312c; --line-strong: #3d4943;
+      --accent: #4cbc7d; --accent-ink: #0b1a12; --accent-soft: #19291f;
+      --gold: #e2b24c; --gold-soft: #2a2416;
+      --miss: #f08a7c; --miss-soft: #2e1a17;
+      --hero: #0f2f20; --hero-stripe: #123726;
+      --t-build: #4cbc7d; --t-feet: #6fa3e8; --t-groove: #4cc3c1; --t-dive: #e2b24c; --t-check: #b39af0; --t-off: #6f7a74;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Source Sans 3", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3, h4 { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; line-height: 1.08; letter-spacing: .01em; }
+  button { font: inherit; }
+
+  .hero { background: repeating-linear-gradient(90deg, var(--hero) 0 56px, var(--hero-stripe) 56px 112px); color: #fff; padding: 36px 0 28px; }
+  .eyebrow { margin: 0 0 8px; font: 700 14px/1 "Barlow Condensed", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #b8dcc6; }
+  .eyebrow a { color: #b8dcc6; }
+  h1 { font-size: clamp(38px, 8vw, 58px); margin: 0 0 10px; text-transform: uppercase; }
+  .lede { max-width: 640px; margin: 0 0 16px; font-size: 18px; color: #e3efe7; }
+  .names { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .names label { font-size: 14px; color: #cfe3d6; display: flex; flex-direction: column; gap: 4px; }
+  .names input { width: 150px; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.1); color: #fff; font: 600 16px "Source Sans 3", sans-serif; }
+  .names input::placeholder { color: rgba(255,255,255,.55); }
+
+  .topnav { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .topnav ul { display: flex; gap: 4px; margin: 0 auto; padding: 8px 16px; max-width: 860px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .topnav ul::-webkit-scrollbar { display: none; }
+  .topnav a { display: block; padding: 6px 12px; border-radius: 999px; color: var(--muted); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+  .topnav a:hover { background: var(--accent-soft); color: var(--ink); }
+
+  main { padding: 8px 0 48px; }
+  section { padding-top: 36px; }
+  h2 { font-size: 34px; margin: 0 0 12px; text-transform: uppercase; }
+  h2 small { display: block; margin-bottom: 6px; font-size: 14px; letter-spacing: .14em; color: var(--accent); }
+  .lead { font-size: 18px; margin: 0 0 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+
+  /* Day switcher */
+  .switcher { display: flex; align-items: center; gap: 8px; margin: 20px 0 12px; }
+  .switcher .label { flex: 1; text-align: center; }
+  .switcher .label strong { display: block; font: 700 22px/1.1 "Barlow Condensed", sans-serif; }
+  .switcher .label span { font-size: 14px; color: var(--muted); }
+  .navbtn { min-width: 44px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-weight: 700; cursor: pointer; }
+  .navbtn:disabled { opacity: .35; cursor: default; }
+  .todaybtn { display: block; margin: 0 auto 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: var(--accent); font-weight: 700; font-size: 14px; cursor: pointer; }
+
+  .session { overflow: hidden; }
+  .s-head { padding: 18px 20px 16px; border-top: 6px solid var(--t); }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font: 700 13px/1.3 "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .b-type { background: var(--t); color: #fff; }
+  @media (prefers-color-scheme: dark) { .b-type { color: #0e1311; } }
+  .b-quiet { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+  .b-dive { background: var(--gold-soft); color: var(--gold); }
+  .s-head h3 { margin: 0; font-size: 30px; line-height: 1.12; }
+  .s-head .kicker { margin: 0 0 2px; font: 700 13px/1.2 "Barlow Condensed", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .s-note { margin: 12px 0 0; padding: 10px 12px; border-left: 4px solid var(--gold); background: var(--gold-soft); border-radius: 0 8px 8px 0; font-size: 15px; }
+
+  .block { border-top: 1px solid var(--line); padding: 16px 20px; }
+  .block-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; }
+  .block-h .time { flex: none; padding: 3px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); font: 700 14px/1.2 "Barlow Condensed", sans-serif; color: var(--muted); }
+  .block-h h4 { margin: 0; font-size: 20px; text-transform: uppercase; letter-spacing: .03em; }
+  .plain { margin: 0; padding-left: 20px; font-size: 16px; }
+  .plain li { margin-bottom: 4px; }
+
+  .drill { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; background: var(--surface); }
+  .drill:last-child { margin-bottom: 0; }
+  .drill h5 { margin: 0; font: 700 22px/1.1 "Barlow Condensed", sans-serif; }
+  .reps { margin: 4px 0 10px; font-weight: 700; color: var(--accent); }
+  .drill p { margin: 0 0 6px; font-size: 16px; }
+  .drill .k { font-weight: 700; }
+  .checkbox { margin: 12px 0 10px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); }
+  .checkbox h6 { margin: 0 0 6px; font: 700 15px/1.2 "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .checkbox ol { margin: 0; padding-left: 22px; }
+  .checkbox li { margin-bottom: 4px; font-size: 16px; font-weight: 600; }
+  .cues { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+  .cue { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--accent); color: var(--accent); font: 700 14px/1.3 "Barlow Condensed", sans-serif; letter-spacing: .06em; }
+  .vids { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .vid { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line-strong); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .vid svg { flex: none; }
+  .vid:hover { border-color: var(--accent); }
+
+  .tally { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .tk { border: 1px dashed var(--line-strong); border-radius: 10px; padding: 8px 10px; }
+  .tk-name { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .tk-name b { color: var(--ink); font-size: 15px; }
+  .tk-btns { display: flex; gap: 6px; }
+  .tb { flex: 1; min-height: 44px; border-radius: 8px; border: 0; font-weight: 700; cursor: pointer; }
+  .tb-clean { background: var(--accent); color: var(--accent-ink); }
+  .tb-miss { background: var(--miss-soft); color: var(--miss); }
+  .tb-undo { flex: 0 0 44px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+  .levelhint { margin-top: 6px; font-size: 13px; color: var(--muted); min-height: 1.2em; }
+
+  .game { padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+  .game h5 { margin: 0 0 4px; font: 700 21px/1.1 "Barlow Condensed", sans-serif; }
+  .game p { margin: 0; font-size: 16px; }
+
+  .tests { display: grid; gap: 10px; }
+  .test { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .test h5 { margin: 0 0 2px; font: 700 20px/1.1 "Barlow Condensed", sans-serif; }
+  .test p { margin: 0 0 8px; font-size: 15px; }
+  .test-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .test-inputs label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .test-inputs input { padding: 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 700 18px "Source Sans 3", sans-serif; width: 100%; }
+
+  .offday { padding: 22px 20px; }
+  .offday h3 { margin: 0 0 6px; font-size: 28px; text-transform: uppercase; }
+  .offday p { margin: 0 0 8px; }
+  .btnlink { display: inline-block; margin-top: 6px; padding: 10px 14px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; }
+
+  /* Calendar */
+  .week { margin-bottom: 14px; padding: 14px 16px; }
+  .week h3 { margin: 0; font-size: 22px; text-transform: uppercase; }
+  .week .sub { margin: 2px 0 10px; font-size: 15px; color: var(--muted); }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .day { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; min-height: 64px; }
+  .day .dn { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .day .dd { font: 700 18px/1 "Barlow Condensed", sans-serif; }
+  .day .dt { width: 100%; height: 5px; border-radius: 3px; background: var(--t); margin-top: 4px; }
+  .day:disabled { cursor: default; opacity: .4; }
+  .day.is-rest .dt { background: transparent; border: 1px dashed var(--line-strong); height: 5px; }
+  .day.is-today { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .day.is-sel { background: var(--accent-soft); border-color: var(--accent); }
+  .day .done { font-size: 11px; font-weight: 700; color: var(--accent); min-height: 1em; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+  .legend li { display: flex; align-items: center; gap: 6px; }
+  .legend i { display: inline-block; width: 18px; height: 6px; border-radius: 3px; background: var(--t); }
+
+  .rules { margin: 0; padding: 18px 20px 18px 40px; }
+  .rules li { margin-bottom: 10px; }
+  .rules li:last-child { margin-bottom: 0; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  thead th { font: 700 14px/1.2 "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+  tbody th { font-weight: 600; }
+  .typedot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--t); margin-right: 8px; vertical-align: 0; }
+
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .fcard { padding: 14px 16px; }
+  .fcard h3 { margin: 0; font-size: 24px; }
+  .fcard .use { margin: 2px 0 8px; font-size: 14px; color: var(--muted); }
+  .fcard ol { margin: 0; padding-left: 20px; font-size: 15px; }
+  .fcard li { margin-bottom: 4px; }
+
+  /* Diagrams */
+  :root {
+    --dg-mat: #eef1ea; --dg-line: #3a4540; --dg-net: #a4ada7; --dg-k: #1f6f43; --dg-kt: #ffffff;
+    --dg-c: #a66f05; --dg-ct: #ffffff; --dg-cone: #e0782a; --dg-spot: #8d958e; --dg-ball: #ffffff; --dg-ballst: #16201b;
+    --dg-sv: #16201b; --dg-no: #c0392b; --dg-rope: #d65f27; --dg-guide: #7d8780; --dg-t: #16201b; --dg-q: #5a655f;
+    --dg-arc: #1f6f43; --dg-shape: rgba(31,111,67,.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --dg-mat: #18201c; --dg-line: #c9d3cd; --dg-net: #56625b; --dg-k: #4cbc7d; --dg-kt: #0b1a12;
+      --dg-c: #e2b24c; --dg-ct: #1a1405; --dg-cone: #f08a45; --dg-spot: #7d8a83; --dg-ball: #e7ece8; --dg-ballst: #0e1311;
+      --dg-sv: #e7ece8; --dg-no: #f08a7c; --dg-rope: #f08a55; --dg-guide: #8d998f; --dg-t: #e7ece8; --dg-q: #9ba69f;
+      --dg-arc: #4cbc7d; --dg-shape: rgba(76,188,125,.22);
+    }
+  }
+  svg.dg { display: block; width: 100%; height: auto; font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; }
+  .dg-mat { fill: var(--dg-mat); }
+  .dg-net { fill: none; stroke: var(--dg-net); stroke-width: 1; stroke-dasharray: 3 3; }
+  .dg-goal { stroke: var(--dg-line); stroke-width: 5; stroke-linecap: round; }
+  .dg-goalside { fill: none; stroke: var(--dg-line); stroke-width: 4; stroke-linejoin: round; }
+  .dg-box { fill: none; stroke: var(--dg-net); stroke-width: 1; }
+  .dg-k { fill: var(--dg-k); }
+  .dg-kt { fill: var(--dg-kt); font-size: 12px; font-weight: 700; text-anchor: middle; }
+  .dg-c { fill: var(--dg-c); }
+  .dg-ct { fill: var(--dg-ct); font-size: 12px; font-weight: 700; text-anchor: middle; }
+  .dg-ghost { opacity: .35; }
+  .dg-cone { fill: var(--dg-cone); }
+  .dg-spot { fill: var(--dg-spot); }
+  .dg-ball { fill: var(--dg-ball); stroke: var(--dg-ballst); stroke-width: 1.5; }
+  .dg-mv { fill: none; stroke: var(--dg-k); stroke-width: 2; stroke-dasharray: 5 4; }
+  .dg-mk-mv { fill: var(--dg-k); }
+  .dg-cm, .dg-cmw { fill: none; stroke: var(--dg-c); stroke-width: 2; stroke-dasharray: 5 4; }
+  .dg-mk-cm { fill: var(--dg-c); }
+  .dg-sv { fill: none; stroke: var(--dg-sv); stroke-width: 1.6; }
+  .dg-mk-sv { fill: var(--dg-sv); }
+  .dg-no { fill: none; stroke: var(--dg-no); stroke-width: 1.6; stroke-dasharray: 3 3; }
+  .dg-mk-no { fill: var(--dg-no); }
+  .dg-no-t { fill: var(--dg-no) !important; }
+  .dg-rope { stroke: var(--dg-rope); stroke-width: 1.8; stroke-dasharray: 7 4; }
+  .dg-guide { stroke: var(--dg-guide); stroke-width: 1.2; stroke-dasharray: 2 4; }
+  .dg-arc { fill: none; stroke: var(--dg-arc); stroke-width: 1.5; stroke-dasharray: 2 5; opacity: .8; }
+  .dg-reach { fill: none; stroke: var(--dg-guide); stroke-width: 1.2; stroke-dasharray: 3 4; }
+  .dg-arms { stroke: var(--dg-k); stroke-width: 3; stroke-linecap: round; opacity: .6; }
+  .dg-span { stroke: var(--dg-k); stroke-width: 12; stroke-linecap: round; opacity: .25; }
+  .dg-shape { fill: var(--dg-shape); stroke: var(--dg-k); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .dg-face { fill: var(--dg-k); }
+  .dg-foot { fill: var(--dg-k); opacity: .7; }
+  .dg-set { stroke: var(--dg-k); stroke-width: 3; stroke-linecap: round; }
+  .dg-dim { fill: none; stroke: var(--dg-q); stroke-width: 1; }
+  .dg-ground { stroke: var(--dg-q); stroke-width: 1.5; }
+  .dg-fig { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  circle.dg-fig { stroke-width: 0; }
+  .dg-fig-k { stroke: var(--dg-k); }
+  circle.dg-fig-k { fill: var(--dg-k); }
+  .dg-fig-c { stroke: var(--dg-c); }
+  circle.dg-fig-c { fill: var(--dg-c); }
+  .dg-num { fill: var(--dg-t); }
+  .dg-numt { fill: var(--dg-mat); font-size: 11px; font-weight: 700; text-anchor: middle; }
+  .dg-t { fill: var(--dg-t); font-size: 12.5px; font-weight: 600; }
+  .dg-q { fill: var(--dg-q); font-weight: 400; }
+
+  .dgfig { margin: 4px 0 12px; }
+  .dgfig svg.dg { max-width: 460px; }
+  .dgkey { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--muted); }
+  .dgkey li { display: inline-flex; align-items: center; gap: 5px; }
+  .dgkey svg { flex: none; }
+  .drill-lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .drill-lib .drill { margin: 0; }
+  .note { padding: 12px 16px; border-left: 4px solid var(--gold); background: var(--gold-soft); border-radius: 0 8px 8px 0; font-size: 16px; margin: 0 0 16px; }
+  footer { padding: 24px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  footer ul { padding-left: 20px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .s-head, .block { padding-left: 14px; padding-right: 14px; }
+    .drill { padding: 12px; }
+    .days { gap: 4px; }
+    .day { min-height: 58px; }
+    .day .dd { font-size: 16px; }
+    h2 { font-size: 30px; }
+    .tally { grid-template-columns: 1fr; }
+    .tk { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; }
+    .tk-name { margin: 0; flex-direction: column; }
+    .tk-btns .tb { min-width: 64px; }
+    .levelhint { grid-column: 1 / -1; margin: 0; min-height: 0; }
+    .s-head h3 { font-size: 26px; }
+  }
+  @media print {
+    .topnav, .switcher, .todaybtn, .tally, .names, .test-inputs { display: none !important; }
+    .hero { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">EHS Boys Soccer &middot; Goalkeepers &middot; <a href="index.html">Wednesday plan</a></p>
+    <h1>Daily Keeper Plan</h1>
+    <p class="lede">40 minutes after wrestling practice, Monday through Saturday (Wednesdays are with Coach from Jan 6), December 14 to February 27. One keeper works, the other checks every rep, then swap.</p>
+    <div class="names">
+      <label>Keeper 1<input id="name-k1" type="text" maxlength="20" placeholder="Name" autocomplete="off"></label>
+      <label>Keeper 2<input id="name-k2" type="text" maxlength="20" placeholder="Name" autocomplete="off"></label>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <ul>
+    <li><a href="#today">Session</a></li>
+    <li><a href="#calendar">Calendar</a></li>
+    <li><a href="#checking">Checking reps</a></li>
+    <li><a href="#fundamentals">Fundamentals</a></li>
+    <li><a href="#drills">Drills</a></li>
+    <li><a href="#saturday">Saturday Check</a></li>
+    <li><a href="#safety">Safety</a></li>
+    <li><a href="index.html">Wednesday plan</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <section id="today" style="padding-top:8px">
+    <div class="switcher">
+      <button class="navbtn" id="prev" type="button" aria-label="Previous day">&lsaquo; Prev</button>
+      <div class="label" id="sel-label"><strong></strong><span></span></div>
+      <button class="navbtn" id="next" type="button" aria-label="Next day">Next &rsaquo;</button>
+    </div>
+    <button class="todaybtn" id="gotoday" type="button" hidden>Jump to today</button>
+    <div id="session"></div>
+  </section>
+
+  <section id="calendar">
+    <h2><small>Dec 14 to Feb 27</small>Calendar</h2>
+    <ul class="legend" id="legend"></ul>
+    <div id="weeks"></div>
+  </section>
+
+  <section id="checking">
+    <h2><small>Coach each other</small>How to Check a Rep</h2>
+    <p class="lead">Every drill has three checkpoints. A rep only counts as clean when all three pass, so the partner check is how you learn the fundamentals, not just the save.</p>
+    <ol class="card rules">
+      <li><strong>Worker and checker.</strong> One keeper works; the other serves and checks. Swap after every set.</li>
+      <li><strong>Call it first.</strong> After each rep the worker calls his own grade, "Clean" or the cue word for what he missed, before the checker speaks. Learning to feel a bad rep is the goal.</li>
+      <li><strong>The checker's call.</strong> "Clean" only if every checkpoint passed and the ball did what the drill asked (held, grounded or parried wide). Otherwise say the one cue word for the first miss: feet first, then hands, then landing. One word, no speeches.</li>
+      <li><strong>A save is not automatically clean.</strong> A save with broken technique is a miss. Bad habits that work in practice fail against harder shots.</li>
+      <li><strong>Disagree?</strong> Redo the rep, or film the next one and check it in slow motion.</li>
+      <li><strong>Bad serve, no rep.</strong> If the serve didn't go where the drill says, it doesn't count. Serve it again.</li>
+      <li><strong>Keep score.</strong> Tap Clean or Miss under each drill. 8 of 10 clean means move up a serve level next time; under 6 of 10 means move back one.</li>
+      <li><strong>Film check.</strong> On Saturdays, film 3 reps from the side at waist height in slow motion. Pause at the strike and at the landing, and compare with the checkpoints and the video.</li>
+    </ol>
+    <div class="table-scroll" style="margin-top:16px">
+      <table>
+        <thead><tr><th scope="col">Serve level</th><th scope="col">What the checker does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Level 0</th><td>No ball or a gentle toss: shadow the movement, catch without diving</td></tr>
+          <tr><th scope="row">Level 1</th><td>Hand toss from 5 to 6 yards, placed exactly</td></tr>
+          <tr><th scope="row">Level 2</th><td>Hand-volley from 8 to 10 yards</td></tr>
+          <tr><th scope="row">Level 3</th><td>Struck ball from 12 to 14 yards</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="fundamentals">
+    <h2><small>Check every rep</small>The Fundamentals</h2>
+    <p class="lead">These are the checkpoints the drills use. The cue word is what the checker says when that fundamental breaks down.</p>
+    <div class="fgrid" id="fgrid"></div>
+  </section>
+
+  <section id="drills">
+    <h2><small>Every drill, one place</small>Drill Setups</h2>
+    <p class="lead">How to set up each drill, what to check, and the reference video. Each diagram is a top-down view unless it says side view.</p>
+    <div class="drill-lib" id="drill-lib"></div>
+  </section>
+
+  <section id="saturday">
+    <h2><small>Every Saturday</small>Saturday Check</h2>
+    <p class="lead">The same four tests every week, so you can see progress. Enter scores on the Saturday session, and they collect in the table below.</p>
+    <div class="tests" id="sat-tests"></div>
+    <h3 style="font-size:24px;margin:24px 0 10px;text-transform:uppercase">Progress</h3>
+    <p class="note" style="font-size:15px">Scores are saved on this phone only. Use the same phone every Saturday, or copy the numbers into the doc.</p>
+    <div class="table-scroll"><table id="progress"></table></div>
+  </section>
+
+  <section id="safety">
+    <h2><small>Read once</small>Safety and Load</h2>
+    <ol class="card rules">
+      <li><strong>Permission first.</strong> Confirm with the wrestling coach and the school that you can use the room after practice, and who will be in the building.</li>
+      <li><strong>Mats only for diving.</strong> Wear clean indoor shoes, wrestling shoes or grip socks, plus long sleeves and padded pants. No outdoor shoes on the mats.</li>
+      <li><strong>Respect the dive cap.</strong> Each session lists a maximum number of dives per keeper, counting both sides. Stop a set early when technique breaks down; tired dives build bad habits.</li>
+      <li><strong>Sore means standing.</strong> If a hip, shoulder or elbow is sore, do no dives that day: swap each dive for a step-and-catch, and tell Coach on Wednesday.</li>
+      <li><strong>Skin check.</strong> Anyone with an open cut or rash sits out diving until it's cleared; mats can spread skin infections.</li>
+      <li><strong>Missed a day? Skip it.</strong> Don't double up. Pick up with the next day on the calendar.</li>
+      <li><strong>No room?</strong> If the wrestling room isn't available, do that week's Home A or Home B from the <a href="index.html#home">Wednesday plan</a> instead.</li>
+      <li><strong>Sundays and listed rest days are rest.</strong> Week 8 gets lighter on purpose, so you start preseason fresh on March 1.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Reference videos.</strong> If a video's wording differs from a checkpoint here, follow the checkpoint; it matches what Coach teaches on Wednesdays.</p>
+    <ul id="vidlist"></ul>
+    <p><a href="index.html">Back to the Wednesday plan</a></p>
+  </div>
+</footer>
+
+<script>
+// Drill setup diagrams as SVG strings. Shared by daily.html and the PNG renderer.
+var DIAGRAMS = (function () {
+  var n = 0;
+  function svg(w, h, label, body) {
+    var id = "dg" + (++n);
+    var defs = '<defs>' +
+      mk(id + "-mv", "dg-mk-mv") + mk(id + "-sv", "dg-mk-sv") + mk(id + "-cm", "dg-mk-cm") + mk(id + "-no", "dg-mk-no") +
+      '</defs>';
+    return '<svg class="dg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + label + '">' + defs +
+      '<rect class="dg-mat" x="1" y="1" width="' + (w - 2) + '" height="' + (h - 2) + '" rx="10"/>' + body(id) + '</svg>';
+  }
+  function mk(id, cls) {
+    return '<marker id="' + id + '" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="' + cls + '" d="M0 0L10 5L0 10z"/></marker>';
+  }
+  // Pieces
+  function goal(x1, x2, y) { return '<rect class="dg-net" x="' + x1 + '" y="' + (y - 13) + '" width="' + (x2 - x1) + '" height="13"/><line class="dg-goal" x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '"/>'; }
+  function K(x, y, ghost) { return '<g class="dg-kg' + (ghost ? ' dg-ghost' : '') + '"><circle class="dg-k" cx="' + x + '" cy="' + y + '" r="11"/><text class="dg-kt" x="' + x + '" y="' + (y + 4.5) + '">K</text></g>'; }
+  function C(x, y, ghost) { return '<g class="dg-cg' + (ghost ? ' dg-ghost' : '') + '"><circle class="dg-c" cx="' + x + '" cy="' + y + '" r="11"/><text class="dg-ct" x="' + x + '" y="' + (y + 4.5) + '">C</text></g>'; }
+  function cone(x, y) { return '<polygon class="dg-cone" points="' + x + ',' + (y - 7) + ' ' + (x - 6.5) + ',' + (y + 5) + ' ' + (x + 6.5) + ',' + (y + 5) + '"/>'; }
+  function spot(x, y) { return '<circle class="dg-spot" cx="' + x + '" cy="' + y + '" r="5"/>'; }
+  function ball(x, y) { return '<circle class="dg-ball" cx="' + x + '" cy="' + y + '" r="5"/>'; }
+  function mv(id, d, both) { return '<path class="dg-mv" d="' + d + '" marker-end="url(#' + id + '-mv)"' + (both ? ' marker-start="url(#' + id + '-mv)"' : '') + '/>'; }
+  function cm(id, d, both) { return '<path class="dg-cm" d="' + d + '" marker-end="url(#' + id + '-cm)"' + (both ? ' marker-start="url(#' + id + '-cm)"' : '') + '/>'; }
+  function sv(id, d) { return '<path class="dg-sv" d="' + d + '" marker-end="url(#' + id + '-sv)"/>'; }
+  function no(id, d) { return '<path class="dg-no" d="' + d + '" marker-end="url(#' + id + '-no)"/>'; }
+  function rope(x1, y1, x2, y2) { return '<line class="dg-rope" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>'; }
+  function guide(x1, y1, x2, y2) { return '<line class="dg-guide" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>'; }
+  function reach(x, y, r) { return '<circle class="dg-reach" cx="' + x + '" cy="' + y + '" r="' + r + '"/>'; }
+  function t(x, y, s, a, cls) { return '<text class="dg-t' + (cls ? ' ' + cls : '') + '" x="' + x + '" y="' + y + '" text-anchor="' + (a || "middle") + '">' + s + '</text>'; }
+  function num(x, y, s) { return '<circle class="dg-num" cx="' + x + '" cy="' + y + '" r="8"/><text class="dg-numt" x="' + x + '" y="' + (y + 4) + '">' + s + '</text>'; }
+  function dimH(x1, x2, y, s, ty) { return '<path class="dg-dim" d="M' + x1 + ' ' + (y - 4) + 'V' + (y + 4) + 'M' + x1 + ' ' + y + 'H' + x2 + 'M' + x2 + ' ' + (y - 4) + 'V' + (y + 4) + '"/>' + t((x1 + x2) / 2, ty == null ? y - 6 : ty, s, "middle", "dg-q"); }
+  function dimV(x, y1, y2, s, side) { var tx = side === "left" ? x - 7 : x + 7; return '<path class="dg-dim" d="M' + (x - 4) + ' ' + y1 + 'H' + (x + 4) + 'M' + x + ' ' + y1 + 'V' + y2 + 'M' + (x - 4) + ' ' + y2 + 'H' + (x + 4) + '"/>' + t(tx, (y1 + y2) / 2 + 4, s, side === "left" ? "end" : "start", "dg-q"); }
+  // Side-view figure. g = ground y, f = facing (1 right, -1 left)
+  function fig(x, g, f, pose, cls) {
+    var c = 'class="dg-fig ' + (cls || "dg-fig-k") + '"', o = "";
+    if (pose === "stand") {
+      o = '<circle ' + c + ' cx="' + x + '" cy="' + (g - 86) + '" r="9"/>' +
+        '<path ' + c + ' d="M' + x + ' ' + (g - 76) + 'L' + (x + f * 3) + ' ' + (g - 42) + 'L' + (x - f * 6) + ' ' + g + 'M' + (x + f * 3) + ' ' + (g - 42) + 'L' + (x + f * 12) + ' ' + g + 'M' + x + ' ' + (g - 68) + 'L' + (x + f * 18) + ' ' + (g - 52) + '"/>';
+    } else if (pose === "armsUp") {
+      o = '<circle ' + c + ' cx="' + x + '" cy="' + (g - 86) + '" r="9"/>' +
+        '<path ' + c + ' d="M' + x + ' ' + (g - 76) + 'L' + (x + f * 3) + ' ' + (g - 42) + 'L' + (x - f * 6) + ' ' + g + 'M' + (x + f * 3) + ' ' + (g - 42) + 'L' + (x + f * 12) + ' ' + g + 'M' + x + ' ' + (g - 70) + 'L' + (x - f * 8) + ' ' + (g - 108) + '"/>';
+    } else if (pose === "lying") {
+      o = '<circle ' + c + ' cx="' + (x - f * 26) + '" cy="' + (g - 9) + '" r="9"/>' +
+        '<path ' + c + ' d="M' + (x - f * 16) + ' ' + (g - 7) + 'L' + (x + f * 24) + ' ' + (g - 5) + 'L' + (x + f * 52) + ' ' + (g - 3) + 'M' + (x - f * 10) + ' ' + (g - 8) + 'L' + (x - f * 8) + ' ' + (g - 34) + '"/>';
+    } else if (pose === "seated") {
+      o = '<circle ' + c + ' cx="' + x + '" cy="' + (g - 52) + '" r="9"/>' +
+        '<path ' + c + ' d="M' + x + ' ' + (g - 42) + 'L' + x + ' ' + (g - 6) + 'L' + (x + f * 36) + ' ' + (g - 4) + 'M' + x + ' ' + (g - 34) + 'L' + (x + f * 20) + ' ' + (g - 44) + '"/>';
+    } else if (pose === "kneel") {
+      o = '<circle ' + c + ' cx="' + x + '" cy="' + (g - 70) + '" r="9"/>' +
+        '<path ' + c + ' d="M' + x + ' ' + (g - 60) + 'L' + x + ' ' + (g - 30) + 'L' + (x - f * 4) + ' ' + (g - 2) + 'L' + (x - f * 30) + ' ' + (g - 2) + 'M' + x + ' ' + (g - 52) + 'L' + (x + f * 18) + ' ' + (g - 40) + '"/>';
+    }
+    return o;
+  }
+  function ground(x1, x2, g) { return '<line class="dg-ground" x1="' + x1 + '" y1="' + g + '" x2="' + x2 + '" y2="' + g + '"/>'; }
+
+  var D = {};
+
+  D.setStrike = function () { return svg(340, 230, "Set on the Strike setup", function (id) {
+    return dimH(110, 230, 34, "3 yd") + cone(110, 62) + cone(230, 62) + K(170, 62) +
+      mv(id, "M126 90H214", true) + t(170, 108, "shuffle cone to cone") +
+      dimV(76, 62, 196, "8 yd", "left") +
+      sv(id, "M170 182V128") + t(182, 160, "fake strike or real serve", "start") +
+      C(170, 196) + ball(188, 202);
+  }); };
+
+  D.box = function () { return svg(340, 230, "Shuffle Box setup", function (id) {
+    return dimH(130, 210, 22, "3 yd square") + cone(130, 40) + cone(210, 40) + cone(130, 120) + cone(210, 120) +
+      K(170, 80) + mv(id, "M160 70L140 50") + mv(id, "M180 90L200 110") +
+      t(234, 84, "move to the called", "start") + t(234, 99, "cone and set", "start") +
+      dimV(268, 120, 202, "5 yd") +
+      sv(id, "M178 190L204 132") + C(170, 202) + ball(188, 208) + t(156, 214, "calls a cone,", "end", "dg-q") + t(156, 228 - 2, "then serves", "end", "dg-q");
+  }); };
+
+  D.cross = function () { return svg(340, 230, "Shuffle or Cross setup", function (id) {
+    return cone(170, 92) + spot(122, 66) + spot(218, 66) + spot(50, 66) + spot(290, 66) + K(170, 66) +
+      t(122, 54, "2 yd", "middle", "dg-q") + t(218, 54, "2 yd", "middle", "dg-q") + t(50, 54, "5 yd", "middle", "dg-q") + t(290, 54, "5 yd", "middle", "dg-q") +
+      mv(id, "M184 30H212") + t(198, 22, "shuffle") +
+      mv(id, "M156 30H58") + t(107, 22, "cross over, then shuffle") +
+      sv(id, "M178 186L214 84") + C(170, 198) + ball(152, 204) + t(190, 214, "points, then serves", "start", "dg-q");
+  }); };
+
+  D.mirror = function () { return svg(340, 230, "Mirror on the Arc setup", function (id) {
+    return goal(110, 230, 40) + '<path class="dg-arc" d="M112 46Q170 124 228 46"/>' +
+      guide(170, 40, 228, 178) + K(186, 78) +
+      t(16, 104, "stay on the line from", "start") + t(16, 119, "ball to goal center", "start") +
+      dimV(318, 40, 182, "10–14 yd", "left") +
+      ball(228, 178) + C(244, 192) + cm(id, "M96 214H276", true) + t(170, 228, "checker walks across, faking strikes", "middle", "dg-q");
+  }); };
+
+  D.rope = function () { return svg(340, 230, "Rope Line Check setup", function (id) {
+    return goal(110, 230, 40) + rope(110, 40, 245, 166) + rope(230, 40, 245, 166) +
+      spot(40, 111) + spot(95, 166) + spot(170, 186) + spot(300, 111) +
+      '<line class="dg-arms" x1="164" y1="84" x2="228" y2="84"/>' + K(196, 84) +
+      t(24, 66, "hands nearly reach", "start") + t(24, 81, "both ropes", "start") +
+      ball(245, 166) + C(262, 190) + t(24, 214, "5 spots, 10–12 yd out; ropes from each post to the ball", "start", "dg-q");
+  }); };
+
+  D.arc = function () { return svg(340, 230, "Arc Walk setup", function (id) {
+    return goal(110, 230, 40) + '<path class="dg-arc" d="M112 46Q170 124 228 46"/>' + t(104, 66, "keeper's arc", "end", "dg-q") +
+      guide(170, 40, 250, 156) + K(197, 76) +
+      spot(66, 170) + spot(140, 204) + t(66, 190, "other spots", "middle", "dg-q") +
+      ball(250, 156) + C(266, 178) + t(296, 208, "sights from behind", "end") + t(296, 222, "the ball to grade", "end") +
+      t(236, 100, "1–3 steps off", "start", "dg-q") + t(236, 114, "the line", "start", "dg-q");
+  }); };
+
+  D.reset = function () { return svg(340, 230, "Re-find the Arc setup", function (id) {
+    return goal(110, 230, 40) + '<path class="dg-arc" d="M112 46Q170 124 228 46"/>' +
+      K(146, 70, true) + K(194, 70) + mv(id, "M158 80Q170 92 182 80") +
+      num(132, 46, "1") + num(208, 46, "2") +
+      ball(90, 156) + C(90, 178, true) + ball(250, 156) + C(250, 178) + cm(id, "M106 196H234") +
+      t(170, 214, "save from spot 1, then re-find the arc", "middle", "dg-q") + t(170, 228 - 2, "and set before the serve from spot 2", "middle", "dg-q");
+  }); };
+
+  D.ladder = function () { return svg(340, 230, "Shape Ladder side view", function (id) {
+    var g = 196;
+    return ground(20, 320, g) + fig(64, g, 1, "stand", "dg-fig-c") + fig(270, g, -1, "stand") +
+      t(64, g + 18, "Checker", "middle", "dg-q") + t(270, g + 18, "Keeper", "middle", "dg-q") +
+      sv(id, "M84 142Q170 96 250 110") + sv(id, "M84 146Q170 136 250 146") + sv(id, "M84 150Q170 200 250 190") +
+      t(166, 96, "face height: W") + t(166, 132, "stomach: basket") + t(166, 168, "ground: scoop") +
+      t(170, 22, "toss from 5 yd, hand-volley from 8 yd", "middle", "dg-q");
+  }); };
+
+  D.groundCatch = function () { return svg(340, 230, "Ground-Up Catching side view", function (id) {
+    var g = 176;
+    return ground(16, 324, g) +
+      fig(70, g, -1, "lying") + ball(62, g - 46) + sv(id, "M24 110Q44 96 56 118") + num(52, 26, "1") + t(64, 30, "Lying", "start") +
+      fig(176, g, -1, "seated") + ball(156, g - 46) + sv(id, "M118 110Q130 108 148 126") + num(152, 26, "2") + t(164, 30, "Seated", "start") +
+      fig(286, g, -1, "kneel") + ball(266, g - 40) + sv(id, "M226 116Q240 112 258 132") + num(254, 26, "3") + t(266, 30, "Kneeling", "start") +
+      t(170, 204, "the checker serves from 3–5 yd at each stage", "middle", "dg-q") + t(170, 220, "W catches first, then low balls on the knees", "middle", "dg-q");
+  }); };
+
+  D.lowhigh = function () { return svg(340, 230, "Low-High side view", function (id) {
+    var g = 196;
+    return ground(20, 320, g) + fig(64, g, 1, "stand", "dg-fig-c") + fig(270, g, -1, "stand") +
+      t(64, g + 18, "Checker", "middle", "dg-q") + t(270, g + 18, "Keeper", "middle", "dg-q") +
+      sv(id, "M84 142Q170 96 250 110") + sv(id, "M84 150Q170 200 250 190") +
+      num(166, 92, "2") + t(178, 96, "face height", "start") + num(166, 172, "1") + t(178, 176, "ground ball", "start") +
+      t(170, 26, "alternate: ground, face, ground, face; 6–8 yd", "middle", "dg-q");
+  }); };
+
+  D.turn = function () { return svg(340, 230, "Turn and Catch setup", function (id) {
+    return K(170, 70) + '<path class="dg-face" d="M164 56L170 44L176 56z"/>' + t(186, 44, "faces away", "start", "dg-q") +
+      mv(id, "M146 74A26 26 0 0 0 194 82") + t(204, 96, "turns on the call", "start") +
+      dimV(84, 70, 196, "6 yd", "left") +
+      sv(id, "M178 184L198 100") + C(170, 196) + ball(152, 202) + t(194, 206, "calls “Turn!” and serves", "start", "dg-q");
+  }); };
+
+  D.barrier = function () { return svg(340, 230, "Barrier Shuffle setup", function (id) {
+    return K(170, 66) + mv(id, "M156 42H132") + mv(id, "M184 42H208") + t(170, 28, "shuffle behind the line of the ball") +
+      sv(id, "M170 186V84") + sv(id, "M164 186L134 84") + sv(id, "M176 186L206 84") +
+      dimH(136, 170, 110, "1 yd", 106 - 4) + dimH(170, 204, 110, "1 yd", 106 - 4) +
+      dimV(268, 66, 196, "6 yd") +
+      C(170, 198) + ball(152, 204) + t(170, 224, "rolls straight and a yard to each side", "middle", "dg-q");
+  }); };
+
+  D.groundDive = function () { return svg(340, 230, "Ground-Up Dives setup", function (id) {
+    return t(170, 26, "levels: seated, kneeling, squat, half-kneeling", "middle", "dg-q") +
+      reach(150, 92, 38) + K(150, 92) + t(150, 148, "his reach", "middle", "dg-q") +
+      ball(212, 86) + mv(id, "M164 88L202 86") + t(224, 74, "just outside", "start") + t(224, 89, "his reach", "start") +
+      sv(id, "M156 184L208 96") + dimV(96, 92, 196, "3–4 yd", "left") +
+      C(150, 196) + t(168, 214, "tosses to the side", "start", "dg-q");
+  }); };
+
+  D.collapse = function () { return svg(340, 230, "Collapse Dives setup", function (id) {
+    return reach(170, 78, 30) + K(170, 78) + t(122, 62, "one step", "end", "dg-q") +
+      ball(194, 98) + mv(id, "M182 84L190 92") + t(214, 98, "drop sideways", "start") +
+      no(id, "M170 62V34") + t(180, 36, "not back", "start", "dg-no-t") +
+      sv(id, "M176 184L192 108") + dimV(98, 78, 196, "5–6 yd", "left") +
+      C(170, 196) + ball(152, 202) + t(190, 206, "low, within a step", "start", "dg-q");
+  }); };
+
+  D.stepdive = function () { return svg(340, 230, "Step and Dive setup", function (id) {
+    return reach(140, 72, 34) + K(140, 72) +
+      '<ellipse class="dg-foot" cx="170" cy="96" rx="7" ry="4" transform="rotate(35 170 96)"/>' +
+      mv(id, "M150 80L164 92") + t(116, 118, "1. step forward", "middle") + t(116, 132, "on the diagonal", "middle") +
+      mv(id, "M178 96L228 92") + ball(240, 92) + t(232, 76, "2. dive, ground it", "middle") +
+      t(262, 118, "1–2 yd outside", "middle", "dg-q") + t(262, 132, "his reach", "middle", "dg-q") +
+      no(id, "M128 58L110 40") + t(24, 24, "not back or sideways", "start", "dg-no-t") +
+      sv(id, "M150 184L234 100") + C(140, 196) +
+      t(170, 224, "toss 6 yd, volley 10 yd, strike 12–14 yd", "middle", "dg-q");
+  }); };
+
+  D.upset = function () { return svg(340, 230, "Up and Set side view", function (id) {
+    var g = 186;
+    return ground(16, 324, g) + fig(60, g, 1, "lying") + fig(150, g, 1, "stand") +
+      mv(id, "M72 168Q100 118 132 122") + t(78, 112, "kick push,", "middle") + t(78, 127, "knee, feet", "middle") +
+      fig(286, g, -1, "stand", "dg-fig-c") + t(286, 82, "“Up!”", "middle") +
+      sv(id, "M266 136Q220 118 172 136") + t(220, 150, "serve ~1.5 s later", "middle", "dg-q") +
+      t(60, g + 20, "lying", "middle", "dg-q") + t(150, g + 20, "set, facing the ball", "middle", "dg-q") + t(286, g + 20, "Checker, 6 yd", "middle", "dg-q");
+  }); };
+
+  D.double = function () { return svg(340, 230, "Double Save setup", function (id) {
+    return K(170, 72) + K(118, 90, true) + mv(id, "M158 78L130 88") + mv(id, "M128 80Q150 60 196 66") +
+      ball(104, 98) + num(88, 112, "1") + t(64, 136, "low to one side", "middle", "dg-q") +
+      ball(226, 60) + num(244, 48, "2") + t(262, 78, "other side as", "start", "dg-q") + t(262, 92, "he gets up", "start", "dg-q") +
+      sv(id, "M162 184L110 104") + sv(id, "M178 184L222 70") +
+      C(170, 196) + ball(186, 204) + ball(196, 204) + t(208, 222, "two balls ready", "start", "dg-q");
+  }); };
+
+  D.parry = function () { return svg(340, 230, "Catch or Parry setup", function (id) {
+    return goal(110, 230, 40) + guide(230, 40, 230, 140) + K(190, 74) +
+      sv(id, "M176 184L236 72") + ball(240, 66) +
+      sv(id, "M246 60L292 30") + t(326, 84, "parry wide,", "end") + t(326, 99, "past the post", "end") +
+      no(id, "M234 72L194 110") + t(186, 124, "never back to the middle", "end", "dg-no-t") +
+      C(170, 196) + t(170, 224, "calls catch or parry, tosses high and wide", "middle", "dg-q");
+  }); };
+
+  D.angles = function () { return svg(340, 230, "Five-Angle Shots setup", function (id) {
+    return goal(110, 230, 40) + '<path class="dg-arc" d="M112 46Q170 124 228 46"/>' +
+      guide(170, 40, 235, 149) + K(190, 72) + sv(id, "M230 140L214 50") +
+      num(57, 101, "1") + num(105, 149, "2") + num(170, 166, "3") + num(235, 149, "4") + num(283, 101, "5") +
+      C(252, 172) + t(170, 200, "volleys or strikes from 5 spots, 10–12 yd out", "middle", "dg-q") + t(170, 216, "re-set on the arc before every shot", "middle");
+  }); };
+
+  D.jump = function () { return svg(340, 230, "Jump and Claim setup", function (id) {
+    return goal(130, 210, 40) + '<rect class="dg-box" x="86" y="40" width="168" height="52"/>' + t(92, 86, "6-yd box", "start", "dg-q") +
+      K(184, 58) + mv(id, "M176 66L158 72") + t(118, 112, "“KEEPER!”, one-foot", "middle") + t(118, 126, "take-off, catch at the top", "middle") +
+      sv(id, "M290 154Q252 20 156 70") + C(300, 168) + t(312, 196, "crosses from the side", "end", "dg-q") +
+      t(312, 210, "(straight lobs from the front first)", "end", "dg-q");
+  }); };
+
+  D.tip = function () { return svg(340, 230, "Tip Over side view", function (id) {
+    var g = 196;
+    return ground(16, 324, g) + '<path class="dg-goalside" d="M54 ' + g + 'V96H24"/>' + t(54, 88, "crossbar", "middle", "dg-q") +
+      fig(110, g, 1, "armsUp") + mv(id, "M112 " + (g + 10) + "H88") + t(100, g + 26, "drop step", "middle", "dg-q") +
+      sv(id, "M292 132Q190 20 104 84") + ball(100, 84) + sv(id, "M94 78Q78 54 48 66") + t(90, 46, "push it up", "middle") + t(90, 60, "over the bar", "middle") +
+      fig(300, g, -1, "stand", "dg-fig-c") + t(300, g + 20, "Checker, 8 yd", "middle", "dg-q") + t(270, 52, "lob over his head", "middle", "dg-q");
+  }); };
+
+  D.punch = function () { return svg(340, 230, "Punching setup", function (id) {
+    return goal(110, 230, 40) + K(170, 72) +
+      sv(id, "M166 182Q120 120 162 86") + ball(170, 56) +
+      sv(id, "M182 64Q260 40 288 150") + t(294, 172, "punch high", "end") + t(294, 186, "and far", "end") +
+      t(110, 86, "two fists: ball", "end") + t(110, 100, "straight at you", "end") +
+      t(110, 122, "one fist: send it", "end", "dg-q") + t(110, 136, "on across", "end", "dg-q") +
+      C(170, 196) + t(190, 214, "lobs from 6–8 yd; softer ball", "start", "dg-q");
+  }); };
+
+  D.smother = function () { return svg(340, 230, "Smother setup", function (id) {
+    return K(170, 66) + '<rect class="dg-shape" x="140" y="110" width="62" height="18" rx="9" transform="rotate(-8 171 119)"/>' +
+      mv(id, "M170 80V104") + ball(176, 126) + t(214, 112, "hands lead,", "start") + t(214, 127, "head behind the hands,", "start") + t(214, 142, "body side-on", "start") +
+      sv(id, "M170 186V136") + dimV(96, 66, 196, "3 yd", "left") +
+      C(170, 198) + t(190, 214, "rolls at his feet", "start", "dg-q");
+  }); };
+
+  D.block = function () { return svg(340, 230, "Block Shape setup", function (id) {
+    return '<line class="dg-span" x1="122" y1="94" x2="218" y2="94"/>' + K(170, 80) +
+      t(170, 46, "one knee down, other foot planted,") + t(170, 61, "hands wide and low") +
+      sv(id, "M164 184L130 102") + sv(id, "M176 184L210 102") +
+      dimV(268, 80, 196, "4–6 yd") +
+      C(170, 196) + t(150, 216, "shoots low to either side", "end", "dg-q");
+  }); };
+
+  D.close = function () { return svg(340, 230, "Close Down setup", function (id) {
+    return goal(110, 230, 36) + K(170, 52, true) + K(186, 112) +
+      mv(id, "M172 64L182 98") + '<line class="dg-set" x1="168" y1="80" x2="186" y2="76"/><line class="dg-set" x1="176" y1="128" x2="198" y2="124"/>' +
+      t(160, 82, "set", "end", "dg-q") + t(160, 136, "set at the touch", "end", "dg-q") +
+      '<path class="dg-cmw" d="M246 212q-10 -10 0 -20t0 -20t0 -20t-6 -20"/>' + C(262, 212) + ball(236, 130) +
+      t(214, 84, "move only while the", "start") + t(214, 99, "ball is off his foot", "start") +
+      dimV(318, 36, 212, "15–18 yd", "left");
+  }); };
+
+  D.circuit = function () { return svg(340, 262, "Game Circuit setup", function (id) {
+    return goal(120, 220, 40) + K(176, 68) +
+      sv(id, "M76 152L136 46") + num(66, 166, "1") +
+      num(204, 92, "2") + t(216, 96, "up and set", "start", "dg-q") +
+      sv(id, "M298 140Q260 20 182 74") + num(306, 158, "3") +
+      sv(id, "M164 76Q90 120 40 192") + cone(34, 204) + num(56, 210, "4") +
+      sv(id, "M176 222V96") + num(194, 222, "5") +
+      t(170, 240, "1 angled shot · 2 up and set · 3 cross", "middle", "dg-q") + t(170, 255, "4 throw to a target · 5 half-speed breakaway", "middle", "dg-q");
+  }); };
+
+  D.wars = function () { return svg(340, 230, "Keeper Wars setup", function (id) {
+    return goal(110, 230, 36) + cone(124, 200) + cone(216, 200) + t(170, 222, "two cones 6 yd apart", "middle", "dg-q") +
+      K(170, 52) + K(170, 188) + sv(id, "M178 176L206 50") + sv(id, "M162 64L134 190") +
+      dimV(318, 36, 200, "15–18 yd", "left") + t(60, 120, "be set before", "middle") + t(60, 135, "every shot", "middle");
+  }); };
+
+  return D;
+})();
+
+
+// Single source of truth for the daily keeper plan (page + doc).
+var PLAN = {
+  start: "2026-12-14",
+  end: "2027-02-27",
+
+  videos: {
+    set:     { title: "Goalkeeper set position", by: "internationalGK", url: "https://www.youtube.com/watch?v=2C5kFsyIswg" },
+    foot:    { title: "Footwork: side step, crossover and square drills", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=lshxX3S9ShU" },
+    foot2:   { title: "Five cone drills for the shuffle and cross step", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=ULSRQwVtB8U" },
+    catch:   { title: "Catching progression: W, seated, kneeling, basket", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=O_SqhE2MbZw" },
+    divep:   { title: "Diving progression: seated to full dive", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=WjtckGFR1Ko" },
+    dives4:  { title: "4 Essential Diving Techniques for Goalkeepers", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=8JcN2PXnDqM" },
+    getup:   { title: "How to get up faster after a save", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=qEX3E8Xq-_s" },
+    pos:     { title: "Goalkeeper positioning", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=3v-v2NXimhM" },
+    pos2:    { title: "You're Doing Goalkeeper Positioning Wrong", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=nWAV9OHcRoY" },
+    cross:   { title: "How to Catch a Cross Like a Pro", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=HpUskyktYbQ" },
+    onev1:   { title: "1v1 techniques: smother, spread, block, wait and react", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=-Xyczp5a9oE" },
+    parry:   { title: "Punching and parrying (written guide with demo clips)", by: "JB Goalkeeping", url: "https://www.jbgoalkeeping.com/noncatch.html" }
+  },
+
+  // The fundamentals, each with what to check on every rep.
+  fundamentals: [
+    { id: "set", name: "The Set", cue: "SET", use: "Every shot, every serve.",
+      checks: ["Feet shoulder-width, weight on the balls of the feet, heels light",
+               "Knees bent, chest over the toes, head still and level",
+               "Hands out front about waist height, palms toward the ball",
+               "Feet still, not hopping or drifting, as the striker's foot hits the ball"],
+      video: ["set", "foot"] },
+    { id: "shuffle", name: "Shuffle", cue: "SHUFFLE", use: "Moving up to about 3 yards.",
+      checks: ["Lead with the foot on the side you're moving toward",
+               "Feet never cross or click together; short, sharp steps",
+               "Head level and hips square to the ball, then finish in a set"],
+      video: ["foot"] },
+    { id: "crossover", name: "Crossover", cue: "SHUFFLE", use: "Moving more than about 3 yards.",
+      checks: ["Open the hips and cross the back leg over in front",
+               "Chest still faces the ball, not your own goal",
+               "Finish with a shuffle and a set before the shot"],
+      video: ["foot", "foot2"] },
+    { id: "w", name: "W Catch", cue: "W", use: "Chest height and above.",
+      checks: ["Thumbs nearly touching behind the ball, fingers spread (the W)",
+               "Catch out in front where your eyes can see it, elbows soft",
+               "Bring it into the chest after the catch"],
+      video: ["catch"] },
+    { id: "basket", name: "Basket Catch", cue: "BASKET", use: "Stomach and waist height.",
+      checks: ["Elbows tucked, pinkies together, fingers spread",
+               "Lean over the ball so it has nowhere to go",
+               "Trap it into the chest, chin tucked"],
+      video: ["catch"] },
+    { id: "low", name: "Low Balls: Scoop and Barrier", cue: "BARRIER", use: "Ground balls at or near you.",
+      checks: ["Feet move first so the body is behind the ball's line",
+               "Scoop: feet close together. Barrier: down knee next to the other heel, no gap",
+               "Pinkies together, scoop the ball up into the chest"],
+      video: ["catch"] },
+    { id: "collapse", name: "Collapse Dive", cue: "GROUND IT", use: "Low balls within a step.",
+      checks: ["The near leg gives way so you drop sideways, never backward",
+               "Bottom hand behind the ball, top hand on top",
+               "Ball lands first, then hip, then shoulder; never stomach or elbow"],
+      video: ["dives4"] },
+    { id: "stepdive", name: "Power Step and Dive", cue: "STEP", use: "Balls 1 to 2 yards outside your reach.",
+      checks: ["Near foot steps forward on a diagonal toward the ball, not sideways or back",
+               "Push off that foot; hands lead and meet the ball in front of the body",
+               "Land on your side (ball, hip, shoulder) and ground it"],
+      video: ["divep", "dives4"] },
+    { id: "upset", name: "Up and Set", cue: "UP AND SET", use: "After every save on the ground.",
+      checks: ["Kick push: heel toward your backside, kick back, up to a knee, then feet",
+               "Face the ball as you rise",
+               "Set, feet still, in about a second"],
+      video: ["getup"] },
+    { id: "parry", name: "Parry", cue: "WIDE", use: "Shots you can't hold.",
+      checks: ["Firm wrist, palm or heel of the hand through the ball",
+               "Push it wide of the post or out to the side, never back to the middle",
+               "Eyes on the ball through contact, then up and set"],
+      video: ["parry", "dives4"] },
+    { id: "arc", name: "Angles and the Arc", cue: "ARC", use: "Before every shot.",
+      checks: ["Stand on the line from the ball to the center of the goal",
+               "Depth: 1 to 3 steps off the line, farther when the ball is far and central",
+               "Near post covered but not hugged; set and still at the strike"],
+      video: ["pos", "pos2"] },
+    { id: "high", name: "High Balls", cue: "KEEPER!", use: "Crosses and lobs.",
+      checks: ["Body open to the field; small steps, then one strong step",
+               "Take off from one foot, outside knee driving up",
+               "W catch at the highest point in front of the head; call KEEPER! early"],
+      video: ["cross"] },
+    { id: "tip", name: "Tip Over", cue: "STEP", use: "Balls dropping over your head.",
+      checks: ["Drop step: open the hips toward the ball's side, no backpedaling on your heels",
+               "Cross over, then jump up and slightly back through the ball",
+               "Open palm pushes the ball up over the bar, not back into the net"],
+      video: ["parry"] },
+    { id: "onev1", name: "1v1s", cue: "BLOCK", use: "An attacker running at you.",
+      checks: ["Move while the ball is away from the attacker's foot; set when he's about to touch it",
+               "Smother: hands lead, head behind the hands",
+               "Block: one knee down, other foot planted, hands wide and low"],
+      video: ["onev1"] }
+  ],
+
+  drills: {
+    setStrike: { name: "Set on the Strike", fund: ["set", "shuffle"],
+      setup: "Two cones 3 yards apart. The checker stands 8 yards out with a ball.",
+      how: "Shuffle cone to cone. The checker swings a leg to fake a strike or rolls a real serve. Be set, feet still, as the foot comes through, and save any real serve.",
+      checks: ["Feet still and planted as the foot hits the ball (no hop, no drift)",
+               "Set shape: feet shoulder-width, chest over toes, hands out front",
+               "No crossed or clicking feet between the cones"],
+      video: ["set", "foot"] },
+    box: { name: "Shuffle Box", fund: ["shuffle", "set"],
+      setup: "Four cones in a 3-yard square. The checker stands 5 yards in front.",
+      how: "The checker calls a cone (\"front left\"). Move to it, set, and catch a serve at a random height.",
+      checks: ["Lead with the foot on the side you're moving; feet never cross or click",
+               "Head level, hips square to the checker",
+               "Set before the serve, then the right catch shape"],
+      video: ["foot"] },
+    cross: { name: "Shuffle or Cross", fund: ["shuffle", "crossover"],
+      setup: "A center cone, with markers 2 yards and 5 yards out on each side.",
+      how: "The checker points to a marker. Shuffle to a 2-yard marker; crossover, then shuffle, to a 5-yard marker. Set and catch a serve.",
+      checks: ["Right step for the distance: shuffle short, crossover long",
+               "Chest still faces the checker on the crossover",
+               "Set, feet still, before the serve"],
+      video: ["foot", "foot2"] },
+    mirror: { name: "Mirror on the Arc", fund: ["arc", "set"],
+      setup: "The goal (or two cones 8 yards apart). The checker holds a ball 10 to 14 yards out.",
+      how: "The checker walks across in front of the goal, stopping to fake strikes. Shuffle along the arc to stay on the line from the ball to the goal's center, and set on every fake.",
+      checks: ["On the line from the ball to the center of the goal",
+               "Shuffles along the arc, never crosses",
+               "Set as each fake strike comes through"],
+      video: ["pos", "set"] },
+    rope: { name: "Rope Line Check", fund: ["arc"],
+      setup: "The goal, with a jump rope or string tied from each post to a ball 10 to 12 yards out.",
+      how: "Stand on the line splitting the ropes, at the depth where your outstretched hands nearly reach each one. The checker moves the ball through 5 spots: wide left, inside left, center, inside right, wide right.",
+      checks: ["Hands nearly reach both ropes (right depth)",
+               "Standing on the line from the ball to the goal's center",
+               "Set shape held for a 2-count"],
+      video: ["pos", "pos2"] },
+    arc: { name: "Arc Walk", fund: ["arc", "set"],
+      setup: "The goal. The checker places a ball at random spots 10 to 18 yards out.",
+      how: "Move into position and set. The checker steps behind the ball, sights at the center of the goal to grade you, then serves or shoots.",
+      checks: ["On the line from the ball to the center of the goal",
+               "Right depth: 1 to 3 steps off the line, farther when the ball is far and central",
+               "Set and still at the strike"],
+      video: ["pos", "pos2"] },
+    reset: { name: "Re-find the Arc", fund: ["arc", "upset"],
+      setup: "The goal. The checker has two balls at one spot, then moves to a second spot.",
+      how: "Save a serve from the first spot. The checker moves to the second spot; get to the arc and set before the second serve.",
+      checks: ["Moving again right after the first save",
+               "On the line for the second spot",
+               "Set before the second serve"],
+      video: ["pos", "getup"] },
+    ladder: { name: "Shape Ladder", fund: ["w", "basket", "low"],
+      setup: "The checker 5 yards away for tosses, 8 yards for hand-volleys.",
+      how: "Serves at face height (W), stomach height (basket) and along the ground (scoop). Hold each catch for a one-count.",
+      checks: ["Right shape for the height: W high, basket middle, scoop low",
+               "Catch out in front with soft elbows (W) or elbows tucked (basket)",
+               "Held first time and brought into the chest"],
+      video: ["catch"] },
+    groundCatch: { name: "Ground-Up Catching", fund: ["w", "basket", "low"],
+      setup: "The checker 3 to 5 yards away.",
+      how: "W catches lying on your back, then seated, then on your knees (low balls straight and to the side).",
+      checks: ["Thumbs nearly touching behind the ball",
+               "Eyes on the ball all the way into the hands",
+               "Held first time, no bobble"],
+      video: ["catch"] },
+    lowhigh: { name: "Low-High", fund: ["low", "w", "set"],
+      setup: "The checker 6 to 8 yards away.",
+      how: "The checker alternates a ground ball and a face-height ball.",
+      checks: ["Feet move to get the body behind the ball",
+               "Right shape for each height",
+               "Held first time"],
+      video: ["catch"] },
+    turn: { name: "Turn and Catch", fund: ["set", "w", "basket"],
+      setup: "Face away from the checker, who stands 6 yards back.",
+      how: "The checker calls \"Turn!\" and serves as you turn, to a random height and side.",
+      checks: ["Set before the ball arrives",
+               "Right shape for the height",
+               "Held first time"],
+      video: ["catch"] },
+    barrier: { name: "Barrier Shuffle", fund: ["low", "shuffle"],
+      setup: "The checker 6 yards away, rolling balls.",
+      how: "Rolls straight at you and a yard to either side. Shuffle behind the line of the ball, then barrier (one knee down) or straight-leg scoop.",
+      checks: ["Body behind the ball's line before going down",
+               "Barrier: down knee next to the other heel, no gap (scoop: feet close together)",
+               "Pinkies together, ball scooped into the chest"],
+      video: ["catch"] },
+    groundDive: { name: "Ground-Up Dives", fund: ["collapse", "stepdive"],
+      setup: "On the mats. The checker 3 to 4 yards away.",
+      how: "Ball tossed just outside your reach to the side. Work up the levels: seated, kneeling, squat (low crouch), half-kneeling (one knee up).",
+      checks: ["Hands lead: bottom hand behind the ball, top hand on top",
+               "Ball lands first, then hip, then shoulder; never stomach or elbow",
+               "Ball pinned to the mat, eyes on it"],
+      video: ["divep"] },
+    collapse: { name: "Collapse Dives", fund: ["collapse", "upset"],
+      setup: "The checker 5 to 6 yards away. Low balls within a step of you.",
+      how: "From the set, let the near leg give way so the body drops straight to the side. Hand toss first, then hand-volleys.",
+      checks: ["Drops sideways, not backward, with no step back",
+               "Hands behind and on top of the ball",
+               "Ball, hip, shoulder land in that order, then UP AND SET"],
+      video: ["dives4"] },
+    stepdive: { name: "Step and Dive", fund: ["stepdive"],
+      setup: "The checker 6 yards away for tosses, 10 yards for volleys, 12 to 14 yards for strikes.",
+      how: "From the set, the serve goes 1 to 2 yards outside your reach at hip height. Power step and dive. Level 0 is a shadow step, then step-and-catch with no dive.",
+      checks: ["Near foot steps forward on a diagonal toward the ball, not sideways or back",
+               "Hands lead and meet the ball in front of the body",
+               "Lands on the side and grounds it: ball, hip, shoulder"],
+      video: ["divep", "dives4"] },
+    upset: { name: "Up and Set", fund: ["upset", "set"],
+      setup: "The checker 6 yards away.",
+      how: "Lie on your side (later your stomach or back). The checker calls \"Up!\" and serves about a second and a half later.",
+      checks: ["Kick push: heel to backside, kick back to a knee, then feet",
+               "Facing the ball while rising",
+               "Set, feet still, before the serve"],
+      video: ["getup"] },
+    double: { name: "Double Save", fund: ["collapse", "upset", "parry"],
+      setup: "The checker holds two balls, 6 to 8 yards away.",
+      how: "Ball 1 goes low to one side. As you land, ball 2 goes to the other side or higher.",
+      checks: ["First save: right technique, grounded or parried wide",
+               "Up and set before the second serve",
+               "Second save: right technique"],
+      video: ["getup", "dives4"] },
+    parry: { name: "Catch or Parry", fund: ["parry"],
+      setup: "The checker 6 yards away. Start kneeling, then standing.",
+      how: "The checker calls \"Catch\" or \"Parry\" as he tosses high and wide. On \"Parry,\" push the ball wide.",
+      checks: ["Firm wrist, palm or heel of the hand through the ball",
+               "Ball goes wide past the post line, not back toward the middle",
+               "Eyes on the ball through contact"],
+      video: ["parry", "dives4"] },
+    angles: { name: "Five-Angle Shots", fund: ["arc", "stepdive", "collapse"],
+      setup: "The goal, with 5 spots on an arc 10 to 12 yards out.",
+      how: "The checker volleys or strikes from each spot. Re-set on the arc before every shot.",
+      checks: ["On the line and set at the strike",
+               "Right save for the ball: catch, collapse or step-and-dive",
+               "Near post never beaten; anything not held goes wide"],
+      video: ["pos", "dives4"] },
+    jump: { name: "Jump and Claim", fund: ["high"],
+      setup: "The checker 6 to 10 yards away: straight lobs first, then crosses from the side.",
+      how: "One-foot take-offs with no ball, then lobs, then crosses. Catch at the top of the jump.",
+      checks: ["Takes off from one foot, outside knee driving up",
+               "W catch at the highest point, in front of the head",
+               "KEEPER! called early; lands balanced with the ball pulled to the chest"],
+      video: ["cross"] },
+    tip: { name: "Tip Over", fund: ["tip"],
+      setup: "The kickback goal (or an imaginary bar). The checker lobs over your head from 8 yards.",
+      how: "Drop step, cross over, and push the ball up and over.",
+      checks: ["Drop step opens the hips; no backpedaling on the heels",
+               "Jumps up and slightly back through the ball",
+               "Open palm pushes the ball up, not back"],
+      video: ["parry"] },
+    punch: { name: "Punching", fund: ["high"],
+      setup: "Use the softer ball. The checker lobs from 6 to 8 yards.",
+      how: "Two fists for balls straight at you; one fist to send a ball on across.",
+      checks: ["Two-fist: fists together, knuckles flat, elbows in",
+               "Punch through the bottom half, sending it high and far",
+               "KEEPER! called before leaving your spot"],
+      video: ["cross"] },
+    smother: { name: "Smother", fund: ["onev1"],
+      setup: "The checker 3 yards away, rolling at your feet. Start kneeling, then standing.",
+      how: "Go to the ball and wrap it up.",
+      checks: ["Hands lead to the ball",
+               "Head behind the hands, never leading with the head",
+               "Body side-on, ball wrapped and held"],
+      video: ["onev1"] },
+    block: { name: "Block Shape (K Save)", fund: ["onev1"],
+      setup: "The checker 4 to 6 yards away, rolling or striking low to either side.",
+      how: "Stay up until the shot, then drop to one knee with the other foot planted and hands wide and low. On a called \"Spread,\" go long and wide, chest facing the ball.",
+      checks: ["Stays up and set until the shot",
+               "Down knee and planted foot cover the ground, no gap",
+               "Hands wide and low, chest facing the ball"],
+      video: ["onev1"] },
+    close: { name: "Close Down", fund: ["onev1", "set"],
+      setup: "The checker dribbles at you from 15 to 18 yards, at walking pace, then half speed.",
+      how: "Move forward while the ball is off his foot. Set every time he's about to touch it. Finish with a smother, block or spread.",
+      checks: ["Moves only while the ball is away from the foot",
+               "Set when the attacker is about to touch or shoot",
+               "Right finish: smother a loose ball, block close, stay tall if far"],
+      video: ["onev1"] },
+    circuit: { name: "Game Circuit", fund: ["arc", "upset", "high", "onev1"],
+      setup: "The goal. The checker has 4 balls ready.",
+      how: "One round: an angled shot (arc, save), up and set, a cross (claim), a quick throw to a target, then a half-speed breakaway.",
+      checks: ["Set on the line for the shot",
+               "Up and set, then claim the cross with a call",
+               "Set at the touch on the breakaway"],
+      video: ["pos", "cross", "onev1"] },
+    fixit: { name: "Fix-It Block", fund: [],
+      setup: "Each keeper picks the drill that matches his lowest Wednesday retest score.",
+      how: "Shuffle test: Shuffle Box. Handling: Shape Ladder. Diving: Step and Dive. Distribution: practice rolls and overarm throws to a target.",
+      checks: ["Use that drill's checkpoints",
+               "Call your own grade first on every rep",
+               "8 of 10 clean before moving on"],
+      video: [] }
+  },
+
+  games: {
+    shape: { name: "Shape Call", how: "20 quick serves at random heights. A point for each clean catch (right shape, held first time). Best score of the week wins." },
+    shuffleTest: { name: "Shuffle Test", how: "Cones 8 yards apart. Shuffle cone to cone for 30 seconds, touching each cone with the near hand. A crossed step or clicked feet cancels that touch. Write down your touches." },
+    upsetRace: { name: "Up and Set Race", how: "Lie on your stomach, back or side. The checker calls \"Up!\" and serves about a second and a half later to a random side. 6 reps, a point per clean save." },
+    lowball: { name: "Low Ball Game", how: "10 rolls and skidders to random sides. A point for each clean barrier or scoop." },
+    rebound: { name: "Rebound Round", how: "Two-ball sequences: 2 points for saving both cleanly, 1 for one." },
+    threeball: { name: "Three-Ball Ladder", how: "Low left, mid right, high center, served quickly in a row. Recover and set between each. 3 rounds; count clean saves." },
+    nearpost: { name: "Near Post Lock", how: "10 shots from wide angles. A point per save; a near-post goal costs 3 points." },
+    angle: { name: "Beat the Angle", how: "10 shots from random spots. A point for a save, another for being set on the line as the ball is struck. The shooter scores a point for each goal." },
+    wide: { name: "Wide Only", how: "10 parry reps. A point only when the ball ends up outside the post line." },
+    claim: { name: "Claim It", how: "8 crosses or lobs. A point for each clean claim with a loud call; the server scores for each drop or missed call." },
+    highlow: { name: "High-Low", how: "8 sequences of a cross, then a low shot. 2 points when both are clean." },
+    settouch: { name: "Set at the Touch", how: "10 dribble approaches at half speed. A point each time you're set as the attacker touches the ball." },
+    breakaway: { name: "Breakaway Battles", how: "5 breakaways each from 18 yards at half speed. A point per stop. The attacker stays passive on any contact." },
+    wars: { name: "Keeper Wars", how: "Two goals 15 to 18 yards apart: the kickback goal and two cones 6 yards apart. Take turns throwing (or volleying, if today allows) from in front of your own goal. Be set before every shot. First to 7 wins." }
+  },
+
+  dayTypes: {
+    build:  { name: "Build",          day: "Monday",   what: "Learn the week's technique from the ground up, slow and clean.", cap: "up to 16 dives" },
+    feet:   { name: "Feet and Angles", day: "Tuesday",  what: "Footwork, positioning and set timing. Light diving before Wednesday.", cap: "up to 8 dives" },
+    groove: { name: "Groove",         day: "Thursday", what: "Fix what Coach flagged Wednesday; standing technique at quality pace.", cap: "up to 16 dives" },
+    dive:   { name: "Dive",           day: "Friday",   what: "The week's save at game pace, plus recovery.", cap: "up to 26 dives" },
+    check:  { name: "Saturday Check", day: "Saturday", what: "The same four tests every week, film 3 reps, then Keeper Wars.", cap: "up to 18 dives" }
+  },
+
+  warmup: ["Two lengths of the mats each: shuffle, carioca, skips with arm circles",
+           "5 inchworms, 6 hip switches (90/90), wrist and finger circles",
+           "20 quick catches each from 3 yards at mixed heights"],
+
+  saturday: [
+    { name: "Set on the Strike", how: "10 serves; the checker fakes or strikes at random. Clean = set and still at the strike, in shape, and saves any real ball.", score: "out of 10" },
+    { name: "Shuffle Test", how: "Cones 8 yards apart, 30 seconds, near-hand touches. Crossed or clicked feet cancel the touch.", score: "touches" },
+    { name: "Shape Check", how: "20 hand-volleys from 8 yards at mixed heights. Clean = right shape and held first time.", score: "out of 20" },
+    { name: "Week Skill", how: "10 reps of the week's skill (named for each week), graded on that drill's checkpoints.", score: "out of 10" }
+  ],
+
+  weeks: [
+    { n: "P1", label: "Prep Week 1", theme: "Learn the System", sub: "The set, shuffle, catching shapes and the partner check", wed: null,
+      wedNote: "No session with Coach yet; the Wednesday sessions start Jan 6. Wednesday is a rest day.",
+      skill: "Barriers: 10 rolls, straight and a yard to each side",
+      days: [
+        { date: "2026-12-14", type: "build", focus: "Learn the partner check and the set.", note: "Before you start, watch the set position and catching videos together.",
+          feet: ["setStrike", "3 × 30 seconds, fakes only"], main: [["groundCatch", "10 lying, 10 seated, 10 kneeling, each"], ["ladder", "10 W, 10 basket, 10 scoop, hand-tossed from 5 yards"]], game: ["shape", ""], dives: 0 },
+        { date: "2026-12-15", type: "feet", focus: "Shuffle without crossing or clicking your feet.",
+          feet: ["box", "2 × 8"], main: [["cross", "10 each"], ["lowhigh", "2 × 10, hand-tossed"]], game: ["shuffleTest", "Write down your first score."], dives: 0 },
+        { date: "2026-12-16", rest: "Rest. Coach's Wednesday sessions start Jan 6." },
+        { date: "2026-12-17", type: "groove", focus: "Get your body behind the ball before you catch it.",
+          feet: ["setStrike", "10 strikes, some real rolls"], main: [["barrier", "2 × 6"], ["ladder", "10 W, 10 basket, 10 scoop, hand-tossed from 5 yards"]], game: ["lowball", ""], dives: 0 },
+        { date: "2026-12-18", type: "dive", focus: "Diving starts on the ground: ball first, then hip, then shoulder.",
+          feet: ["box", "2 × 8"], main: [["groundDive", "Seated 5 each side, kneeling 5 each side"], ["upset", "6 each, from your side"]], game: ["shape", ""], dives: 20 },
+        { date: "2026-12-19", type: "check", focus: "First Saturday Check: these are your starting scores.", film: "Film 3 set positions and 3 kneeling dives from the side.",
+          game: ["wars", "Throws only."], dives: 12 }
+      ] },
+    { n: "P2", label: "Prep Week 2", theme: "Holiday Week", sub: "Kneeling to squat dives, shuffle or cross, a first look at the arc", wed: null,
+      wedNote: "No session with Coach yet. Wednesday, Christmas Eve and Christmas Day are rest days.",
+      skill: "Kneeling dives: 10, five each side, hand-tossed",
+      days: [
+        { date: "2026-12-21", type: "build", focus: "Kneeling to squat: hands lead every time.",
+          feet: ["setStrike", "3 × 30 seconds, real serves mixed in"], main: [["groundDive", "Kneeling 4 each side, squat 3 each side"], ["lowhigh", "2 × 10, hand-tossed"]], game: ["lowball", ""], dives: 14 },
+        { date: "2026-12-22", type: "feet", focus: "Shuffle short, cross over long, then set.",
+          feet: ["box", "2 × 8"], main: [["cross", "10 each"], ["mirror", "2 × 60 seconds"]], game: ["shuffleTest", ""], dives: 0 },
+        { date: "2026-12-23", rest: "Rest. Coach's Wednesday sessions start Jan 6." },
+        { date: "2026-12-24", rest: "Christmas Eve. Rest." },
+        { date: "2026-12-25", rest: "Christmas Day. Rest." },
+        { date: "2026-12-26", type: "check", focus: "Compare every score with last Saturday's.", note: "Away for the holiday? Skip it and pick up Monday.", film: "Film 3 kneeling dives from the side.",
+          game: ["wars", "Throws only."], dives: 14 }
+      ] },
+    { n: "P3", label: "Prep Week 3", theme: "Into Live Serves", sub: "Squat dives, finding the line, set before every ball", wed: null,
+      wedNote: "No session with Coach yet. Wednesday and New Year's Day are rest days.",
+      skill: "Squat dives: 10, five each side, hand-tossed",
+      days: [
+        { date: "2026-12-28", type: "build", focus: "Dives from a squat: still ball, hip, shoulder.",
+          feet: ["box", "2 × 8"], main: [["groundDive", "Kneeling 3 each side, squat 4 each side"], ["ladder", "10 W, 10 basket, 10 scoop, hand-volleyed from 8 yards"]], game: ["shape", ""], dives: 14 },
+        { date: "2026-12-29", type: "feet", focus: "Find the line from the ball to the center of the goal.",
+          feet: ["cross", "8 each"], main: [["mirror", "2 × 60 seconds"], ["arc", "10 spots, catchable serves only"]], game: ["shuffleTest", ""], dives: 4 },
+        { date: "2026-12-30", rest: "Rest. Coach's Wednesday sessions start Jan 6." },
+        { date: "2026-12-31", type: "groove", focus: "Set before the ball arrives, wherever it comes from.",
+          feet: ["setStrike", "10 strikes, real serves mixed in"], main: [["turn", "8 each"], ["barrier", "2 × 6"]], game: ["upsetRace", ""], dives: 8 },
+        { date: "2027-01-01", rest: "New Year's Day. Rest." },
+        { date: "2027-01-02", type: "check", focus: "Compare every score with last Saturday's.", film: "Film 3 set positions and 3 squat dives from the side.",
+          game: ["wars", "Throws only."], dives: 16 }
+      ] },
+    { n: 1, theme: "The Set and the Shape", sub: "Set on the strike; the right catch for every height", wed: "2027-01-06",
+      skill: "W catches: 10 hand-volleys at face height from 8 yards",
+      days: [
+        { date: "2027-01-04", type: "build", focus: "Set as the ball is struck, every rep.",
+          feet: ["setStrike", "3 × 30 seconds, real serves mixed in"], main: [["ladder", "10 W, 10 basket, 10 scoop, hand-volleyed from 8 yards"], ["groundDive", "Kneeling 4 each side, squat 4 each side"]], game: ["shape", ""], dives: 16 },
+        { date: "2027-01-05", type: "feet", focus: "Get set on the line from the ball to the center of the goal.",
+          feet: ["box", "2 × 8"], main: [["mirror", "2 × 60 seconds"], ["arc", "10 spots, catchable serves only"]], game: ["shuffleTest", ""], dives: 6 },
+        { date: "2027-01-07", type: "groove", focus: "Fix the one thing Coach flagged Wednesday.",
+          feet: ["cross", "8 each"], main: [["turn", "8 each"], ["lowhigh", "2 × 10, volley pace"]], game: ["shape", ""], dives: 8 },
+        { date: "2027-01-08", type: "dive", focus: "Ground it: one hand behind, one on top.",
+          feet: ["setStrike", "10 strikes"], main: [["groundDive", "Seated, kneeling, squat, half-kneeling: 3 each side at every level"], ["upset", "6 each, from your side"]], game: ["lowball", ""], dives: 24 },
+        { date: "2027-01-09", type: "check", focus: "Compare every score with last Saturday's.", film: "Film a set at the strike and a W catch from the side.",
+          game: ["wars", "Throws and volleys at chest height and below."], dives: 16 }
+      ] },
+    { n: 2, theme: "Getting Down", sub: "Barriers, collapse dives, shuffle or cross", wed: "2027-01-13",
+      skill: "Collapse dives: 10 hand-volleys, alternating sides",
+      days: [
+        { date: "2027-01-11", type: "build", focus: "Get your body behind every ground ball.",
+          feet: ["box", "2 × 8"], main: [["barrier", "2 × 6"], ["groundDive", "Squat dives, 4 each side"]], game: ["lowball", ""], dives: 12 },
+        { date: "2027-01-12", type: "feet", focus: "Shuffle short, cross over long, then set.",
+          feet: ["cross", "10 each"], main: [["arc", "Depth practice: 18 yards central, 12 central, 12 wide; 3 rounds"], ["mirror", "2 × 60 seconds"]], game: ["shuffleTest", ""], dives: 4 },
+        { date: "2027-01-14", type: "groove", focus: "Collapse: drop sideways, never back.",
+          feet: ["setStrike", "10 strikes"], main: [["collapse", "2 × 4 each side, hand-tossed"], ["barrier", "1 × 6"]], game: ["upsetRace", ""], dives: 16 },
+        { date: "2027-01-15", type: "dive", focus: "Collapse at pace, then up and set.",
+          feet: ["box", "2 × 8"], main: [["collapse", "2 × 4 alternating, hand-volleyed from 8 yards"], ["double", "4 each, both balls low"]], game: ["rebound", "5 sequences"], dives: 26 },
+        { date: "2027-01-16", type: "check", focus: "Compare every score with last Saturday's.", film: "Film 3 collapse dives from the side.",
+          game: ["wars", "Ground balls only: rolled or driven low."], dives: 16 }
+      ] },
+    { n: 3, theme: "Standing Saves and the Power Step", sub: "Step forward on the diagonal into the dive", wed: "2027-01-20",
+      skill: "Step and dive: 10 hand-volleys from 10 yards, alternating sides",
+      days: [
+        { date: "2027-01-18", type: "build", focus: "Step forward on the diagonal, never sideways or back.",
+          feet: ["setStrike", "3 × 30 seconds"], main: [["stepdive", "Level 0: shadow step 6 each side, then step-and-catch 6 each side (no dive)"], ["groundDive", "Half-kneeling, 4 each side"]], game: ["shape", "Add a step to every wide serve."], dives: 8 },
+        { date: "2027-01-19", type: "feet", focus: "Own the near post.",
+          feet: ["cross", "8 each"], main: [["rope", "5 spots × 2"], ["arc", "Wide spots only, 10 reps"]], game: ["nearpost", ""], dives: 8 },
+        { date: "2027-01-21", type: "groove", focus: "Set, step, dive, ground it.",
+          feet: ["box", "2 × 8"], main: [["stepdive", "Level 1: hand toss from 6 yards, 3 × 6 alternating"], ["turn", "8 each"]], game: ["upsetRace", ""], dives: 18 },
+        { date: "2027-01-22", type: "dive", focus: "The same step at volley pace.",
+          feet: ["setStrike", "10 strikes"], main: [["stepdive", "Level 2: hand-volleys from 10 yards, 3 × 6 alternating"], ["upset", "6 each"]], game: ["threeball", ""], dives: 24 },
+        { date: "2027-01-23", type: "check", focus: "Compare every score with last Saturday's.", film: "Film 3 step-and-dives from the side; pause on the step.",
+          game: ["wars", "Volleys allowed."], dives: 16 }
+      ] },
+    { n: 4, theme: "Angles and the Arc", sub: "The right spot before the right save", wed: "2027-01-27",
+      skill: "Line check: 10 random spots; the checker sights from behind the ball",
+      days: [
+        { date: "2027-01-25", type: "build", focus: "Find the line from the ball to the center of the goal.",
+          feet: ["mirror", "2 × 60 seconds"], main: [["rope", "5 spots × 2"], ["arc", "10 spots"]], game: ["angle", "Catchable serves."], dives: 10 },
+        { date: "2027-01-26", type: "feet", focus: "Move along the arc, then be still at the strike.",
+          feet: ["box", "2 × 8"], main: [["arc", "10 spots, real strikes"], ["cross", "8 each, along the arc"]], game: ["angle", ""], dives: 8 },
+        { date: "2027-01-28", type: "groove", focus: "Right spot first, then the right save.",
+          feet: ["setStrike", "10 strikes"], main: [["angles", "3 volleys per spot"], ["lowhigh", "2 × 10"]], game: ["angle", ""], dives: 14 },
+        { date: "2027-01-29", type: "dive", focus: "Angle play plus the power step at full pace.",
+          feet: ["mirror", "2 × 60 seconds"], main: [["angles", "4 strikes per spot"], ["stepdive", "Level 3: strikes from 12 yards, 2 × 6"]], game: ["angle", "Strikes."], dives: 26 },
+        { date: "2027-01-30", type: "check", focus: "Compare every score with last Saturday's.", film: "Film from behind the ball: is he on the line?",
+          game: ["wars", ""], dives: 16 }
+      ] },
+    { n: 5, theme: "Parry, Recover, Second Save", sub: "Parry wide, get up, save again", wed: "2027-02-03",
+      skill: "Double saves: 5 two-ball sequences, 2 points each",
+      days: [
+        { date: "2027-02-01", type: "build", focus: "Catch what you can, parry what you must, and parry wide.",
+          feet: ["setStrike", "3 × 30 seconds"], main: [["parry", "10 kneeling, then 10 standing"], ["upset", "6 each: practice the kick push"]], game: ["wide", ""], dives: 14 },
+        { date: "2027-02-02", type: "feet", focus: "After a save, re-find the arc before the next shot.",
+          feet: ["box", "2 × 8"], main: [["reset", "8 each"], ["cross", "8 each"]], game: ["shuffleTest", ""], dives: 8 },
+        { date: "2027-02-04", type: "groove", focus: "Parry wide, then up and set.",
+          feet: ["cross", "8 each"], main: [["parry", "2 × 8 standing"], ["collapse", "4 each side, then up and set for a catch"]], game: ["wide", ""], dives: 14 },
+        { date: "2027-02-05", type: "dive", focus: "The second save matters as much as the first.",
+          feet: ["setStrike", "10 strikes"], main: [["double", "2 × 3"], ["stepdive", "Strikes from 12 yards, 2 × 4; parry anything you can't hold"]], game: ["rebound", "3 sequences"], dives: 26 },
+        { date: "2027-02-06", type: "check", focus: "Compare every score with last Saturday's.", film: "Film one double save; pause as you get up.",
+          game: ["wars", "Rebounds are live."], dives: 18 }
+      ] },
+    { n: 6, theme: "High Balls", sub: "One-foot take-off, highest point, call it early", wed: "2027-02-10",
+      wedNote: "Feb 10 is conference night, so Coach's session may move to Tuesday, Feb 9. If it does, do Tuesday's session on Wednesday.",
+      skill: "Claim it: 10 crosses, 5 from each side",
+      days: [
+        { date: "2027-02-08", type: "build", focus: "Take off from one foot and catch at the highest point.",
+          feet: ["setStrike", "3 × 30 seconds"], main: [["jump", "Take-offs 6 each side, then 2 × 8 straight lobs"], ["ladder", "High W catches only, 2 × 10"]], game: ["claim", "Straight lobs."], dives: 0 },
+        { date: "2027-02-09", type: "feet", focus: "Drop step, and your starting spot for crosses.",
+          feet: ["cross", "8 each, add a drop step"], main: [["tip", "4 each side"], ["jump", "Crosses from the side, 6 each side"]], game: ["claim", ""], dives: 4 },
+        { date: "2027-02-11", type: "groove", focus: "Claim it or punch it, and call it early.",
+          feet: ["box", "2 × 8"], main: [["jump", "Crosses, 2 × 6 each side"], ["punch", "6 two-fist, 6 one-fist, softer ball"]], game: ["claim", ""], dives: 0 },
+        { date: "2027-02-12", type: "dive", focus: "High and low in the same set.",
+          feet: ["setStrike", "10 strikes"], main: [["stepdive", "Strikes, 2 × 6"], ["tip", "4 each side"]], game: ["highlow", ""], dives: 20 },
+        { date: "2027-02-13", type: "check", focus: "Compare every score with last Saturday's.", film: "Film 3 take-offs from the side: one foot, knee up?",
+          game: ["wars", "Lobs allowed."], dives: 14 }
+      ] },
+    { n: 7, theme: "1v1s and Breakaways", sub: "Close down, set at the touch, make yourself big", wed: "2027-02-17",
+      skill: "1v1s: 10 half-speed approaches",
+      days: [
+        { date: "2027-02-15", type: "build", focus: "Hands first, head behind the hands.",
+          feet: ["setStrike", "3 × 30 seconds"], main: [["smother", "2 × 6, kneeling then standing"], ["block", "2 × 6"]], game: ["upsetRace", ""], dives: 16 },
+        { date: "2027-02-16", type: "feet", focus: "Move while the ball is away; set at the touch.",
+          feet: ["box", "2 × 8"], main: [["close", "6 at walking pace, 6 at half speed"], ["mirror", "2 × 60 seconds, checker dribbling"]], game: ["settouch", ""], dives: 6 },
+        { date: "2027-02-18", type: "groove", focus: "Pick the right 1v1 save.",
+          feet: ["cross", "8 each"], main: [["block", "Checker calls smother, block or spread: 3 × 4"], ["close", "6 at half speed"]], game: ["breakaway", ""], dives: 16 },
+        { date: "2027-02-19", type: "dive", focus: "Win the 1v1, then be ready for the next ball.",
+          feet: ["setStrike", "10 strikes"], main: [["close", "6 at half speed: smother, then up and set for a second ball"], ["double", "2 × 4"]], game: ["breakaway", ""], dives: 24 },
+        { date: "2027-02-20", type: "check", focus: "Compare every score with last Saturday's.", film: "Film 2 approaches: set at the touch?",
+          game: ["wars", ""], dives: 14 }
+      ] },
+    { n: 8, theme: "Put It Together", sub: "Game-like sequences, then a lighter finish into preseason", wed: "2027-02-24",
+      skill: "Five-angle shots: 10 strikes, 2 per spot",
+      days: [
+        { date: "2027-02-22", type: "build", focus: "Every fundamental in one sequence.",
+          feet: ["setStrike", "3 × 30 seconds"], main: [["circuit", "4 rounds each, full rest between"], ["ladder", "10 W, 10 basket, 10 scoop"]], game: ["angle", ""], dives: 16 },
+        { date: "2027-02-23", type: "feet", focus: "Sharp and light before Wednesday's retest.",
+          feet: ["box", "2 × 8"], main: [["arc", "10 spots"], ["lowhigh", "2 × 10"]], game: ["shuffleTest", ""], dives: 0 },
+        { date: "2027-02-25", type: "groove", focus: "Fix the lowest score from the retest.",
+          feet: ["cross", "8 each"], main: [["fixit", "3 sets"], ["lowhigh", "2 × 10"]], game: ["shape", ""], dives: 12 },
+        { date: "2027-02-26", type: "dive", focus: "Quality over quantity: preseason starts Monday.",
+          feet: ["setStrike", "10 strikes"], main: [["stepdive", "Strikes, 2 × 5"], ["angles", "2 per spot"]], game: ["rebound", "3 sequences"], dives: 16 },
+        { date: "2027-02-27", type: "check", focus: "Final check: compare with Dec 19.", film: "Film the same 3 reps as Dec 19 and watch them side by side.",
+          game: ["wars", "Final."], dives: 12 }
+      ] }
+  ]
+};
+
+
+(function () {
+  var P = PLAN;
+  var STORE_KEY = "gk.daily.v1";
+  var state = { tallies: {}, sat: {}, names: { k1: "", k2: "" } };
+  try { var raw = localStorage.getItem(STORE_KEY); if (raw) { var s = JSON.parse(raw); state.tallies = s.tallies || {}; state.sat = s.sat || {}; state.names = s.names || state.names; } } catch (e) {}
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function wl(w) { return w.label || ("Week " + w.n); }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function parse(iso) { var p = iso.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function addDays(isoStr, n) { var d = parse(isoStr); d.setDate(d.getDate() + n); return iso(d); }
+  function longDate(isoStr) { return parse(isoStr).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }); }
+  function shortDow(isoStr) { return parse(isoStr).toLocaleDateString("en-US", { weekday: "short" }); }
+  function name(k) { var n = (state.names[k] || "").trim(); return n || (k === "k1" ? "Keeper 1" : "Keeper 2"); }
+  var PLAY = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor" opacity=".15"/><path d="M6.2 4.8v6.4L11.2 8z" fill="currentColor"/></svg>';
+  var READ = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 6h6M5 9h6M5 12h4" stroke="currentColor" stroke-width="1.5"/></svg>';
+
+  // Index every date in range.
+  var byDate = {}, weekOf = {};
+  P.weeks.forEach(function (w) {
+    w.days.forEach(function (d) { byDate[d.date] = d; weekOf[d.date] = w; });
+    if (w.wed) { byDate[w.wed] = { date: w.wed, coach: true }; weekOf[w.wed] = w; }
+  });
+  var allDates = [];
+  for (var d = P.start; d <= P.end; d = addDays(d, 1)) { allDates.push(d); if (!weekOf[d]) { var wk = P.weeks.find(function (w) { var mon = w.days[0].date; return d >= mon && d <= addDays(mon, 6); }); if (wk) weekOf[d] = wk; } }
+
+  var todayIso = iso(new Date());
+  var sel = todayIso < P.start ? P.start : (todayIso > P.end ? P.end : todayIso);
+
+  function typeVar(t) { return "var(--t-" + (t || "off") + ")"; }
+  function vidLinks(ids) {
+    return ids.map(function (id) { var v = P.videos[id]; var isVid = v.url.indexOf("youtube.com") > -1;
+      return '<a class="vid" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + (isVid ? PLAY : READ) + '<span>' + esc(v.title) + '</span></a>'; }).join("");
+  }
+  function cuesFor(drill) {
+    var seen = {}, out = [];
+    drill.fund.forEach(function (f) { var fu = P.fundamentals.find(function (x) { return x.id === f; }); if (fu && !seen[fu.cue]) { seen[fu.cue] = 1; out.push(fu.cue); } });
+    return out;
+  }
+  function tallyKey(date, slot, k) { return date + "|" + slot + "|" + k; }
+  function tallyHTML(date, slot) {
+    return '<div class="tally">' + ["k1", "k2"].map(function (k) {
+      var t = state.tallies[tallyKey(date, slot, k)] || { c: 0, m: 0 };
+      return '<div class="tk" data-key="' + esc(tallyKey(date, slot, k)) + '">' +
+        '<div class="tk-name"><b>' + esc(name(k)) + '</b><span class="tk-score">' + t.c + ' / ' + (t.c + t.m) + ' clean</span></div>' +
+        '<div class="tk-btns"><button type="button" class="tb tb-clean" data-act="c">Clean</button><button type="button" class="tb tb-miss" data-act="m">Miss</button><button type="button" class="tb tb-undo" data-act="u" aria-label="Undo last">&#8630;</button></div>' +
+        '<div class="levelhint">' + hint(t) + '</div></div>';
+    }).join("") + '</div>';
+  }
+  function hint(t) {
+    var n = t.c + t.m; if (n < 10) return n ? "" : "";
+    var pct = t.c / n;
+    if (pct >= 0.8) return "8 of 10 or better: move up a level next time.";
+    if (pct < 0.6) return "Under 6 of 10: back one level next time.";
+    return "Stay at this level.";
+  }
+  var KEY = '<ul class="dgkey">' +
+    '<li><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" style="fill:var(--dg-k)"/></svg>K keeper</li>' +
+    '<li><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" style="fill:var(--dg-c)"/></svg>C checker</li>' +
+    '<li><svg width="14" height="14" viewBox="0 0 14 14"><polygon points="7,1 1,12 13,12" style="fill:var(--dg-cone)"/></svg>cone</li>' +
+    '<li><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" style="fill:var(--dg-spot)"/></svg>flat spot</li>' +
+    '<li><svg width="22" height="8" viewBox="0 0 22 8"><line x1="1" y1="4" x2="21" y2="4" style="stroke:var(--dg-k);stroke-width:2;stroke-dasharray:4 3"/></svg>keeper moves</li>' +
+    '<li><svg width="22" height="8" viewBox="0 0 22 8"><line x1="1" y1="4" x2="21" y2="4" style="stroke:var(--dg-sv);stroke-width:1.6"/></svg>ball</li></ul>';
+  function figHTML(id) {
+    if (typeof DIAGRAMS === "undefined" || !DIAGRAMS[id]) return "";
+    return '<figure class="dgfig">' + DIAGRAMS[id]() + KEY + '</figure>';
+  }
+  function libHTML(id) {
+    var dr = P.drills[id], cues = cuesFor(dr);
+    return '<div class="drill" id="drill-' + id + '"><h5>' + esc(dr.name) + '</h5>' + figHTML(id) +
+      '<p><span class="k">Setup:</span> ' + esc(dr.setup) + '</p><p><span class="k">How:</span> ' + esc(dr.how) + '</p>' +
+      '<div class="checkbox"><h6>Check every rep</h6><ol>' + dr.checks.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ol>' +
+      (cues.length ? '<div class="cues">Miss? Say:' + cues.map(function (c) { return '<span class="cue">' + esc(c) + '</span>'; }).join("") + '</div>' : '') + '</div>' +
+      (dr.video.length ? '<div class="vids">' + vidLinks(dr.video) + '</div>' : '') + '</div>';
+  }
+  function drillHTML(id, reps, date, slot) {
+    var dr = P.drills[id];
+    var cues = cuesFor(dr);
+    return '<div class="drill"><h5>' + esc(dr.name) + '</h5><p class="reps">' + esc(reps) + '</p>' + figHTML(id) +
+      '<p><span class="k">Setup:</span> ' + esc(dr.setup) + '</p>' +
+      '<p><span class="k">How:</span> ' + esc(dr.how) + '</p>' +
+      '<div class="checkbox"><h6>Check every rep</h6><ol>' + dr.checks.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ol>' +
+      (cues.length ? '<div class="cues">Miss? Say:' + cues.map(function (c) { return '<span class="cue">' + esc(c) + '</span>'; }).join("") + '</div>' : '') + '</div>' +
+      (dr.video.length ? '<div class="vids">' + vidLinks(dr.video) + '</div>' : '') +
+      tallyHTML(date, slot) + '</div>';
+  }
+  function block(time, title, inner) {
+    return '<div class="block"><div class="block-h"><span class="time">' + time + '</span><h4>' + title + '</h4></div>' + inner + '</div>';
+  }
+  function warmupHTML() { return '<ol class="plain">' + P.warmup.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join("") + '</ol>'; }
+  function gameHTML(g) {
+    var gm = P.games[g[0]];
+    return '<div class="game"><h5>' + esc(gm.name) + '</h5>' + (g[0] === "wars" ? figHTML("wars") : "") + '<p>' + esc(gm.how) + (g[1] ? ' <strong>' + esc(g[1]) + '</strong>' : '') + '</p></div>';
+  }
+  function diveBadge(n) { return '<span class="badge b-dive">' + (n ? 'Dive cap: ' + n + ' each' : 'No dives today') + '</span>'; }
+
+  function renderSession() {
+    var d = byDate[sel], w = weekOf[sel];
+    var lab = document.getElementById("sel-label");
+    lab.querySelector("strong").textContent = longDate(sel);
+    lab.querySelector("span").textContent = w ? (wl(w) + " · " + w.theme) : "";
+    document.getElementById("prev").disabled = sel <= P.start;
+    document.getElementById("next").disabled = sel >= P.end;
+    document.getElementById("gotoday").hidden = !(todayIso >= P.start && todayIso <= P.end && sel !== todayIso);
+    var out = document.getElementById("session");
+    var html;
+    if (!d || d.rest) {
+      var why = d && d.rest ? d.rest : "Sunday. Rest.";
+      html = '<div class="card offday" style="--t:var(--t-off)"><h3>Rest day</h3><p>' + esc(why) + '</p><p>Recover: an easy walk and some stretching is plenty.</p>' + nextLink() + '</div>';
+    } else if (d.coach) {
+      html = '<div class="card offday" style="--t:var(--t-off)"><h3>Wednesday with Coach</h3><p>Week ' + w.n + ': ' + esc(w.theme) + '. No daily session today.</p>' +
+        (w.wedNote ? '<p class="s-note">' + esc(w.wedNote) + '</p>' : '') +
+        '<a class="btnlink" href="index.html#week-' + w.n + '">Open the Week ' + w.n + ' session</a></div>';
+    } else {
+      var t = P.dayTypes[d.type];
+      html = '<article class="card session" style="--t:' + typeVar(d.type) + '"><div class="s-head">' +
+        '<div class="badges"><span class="badge b-type">' + esc(t.name) + '</span><span class="badge b-quiet">' + esc(wl(w)) + ' · ' + esc(w.theme) + '</span>' + diveBadge(d.dives) + '</div>' +
+        '<p class="kicker">' + (d.type === "check" ? wl(w) + " check" : "Today’s focus") + '</p><h3>' + esc(d.focus) + '</h3>' +
+        (d.note ? '<p class="s-note">' + esc(d.note) + '</p>' : '') +
+        (w.n === 6 && d.date === "2027-02-09" && w.wedNote ? '<p class="s-note">' + esc(w.wedNote) + '</p>' : '') + '</div>';
+      html += block("0:00–0:06", "Warm-up", warmupHTML());
+      if (d.type === "check") {
+        html += block("0:06–0:24", "Saturday Check", satTestsHTML(d.date, w));
+        html += block("0:24–0:28", "Film", '<p style="margin:0">' + esc(d.film) + ' Pause each clip at the strike and the landing, and compare with the checkpoints.</p>');
+        html += block("0:28–0:38", "Keeper Wars", gameHTML(d.game));
+      } else {
+        html += block("0:06–0:14", "Feet and Set", drillHTML(d.feet[0], d.feet[1], d.date, "f"));
+        html += block("0:14–0:32", "Main Work", d.main.map(function (m, i) { return drillHTML(m[0], m[1], d.date, "m" + i); }).join(""));
+        html += block("0:32–0:38", "Challenge", gameHTML(d.game));
+      }
+      html += block("0:38–0:40", "Log", '<p style="margin:0">Each keeper says his clean-rep count from the main drill and one cue to carry into tomorrow. The partner adds one thing he saw.</p>');
+      html += '</article>';
+    }
+    out.innerHTML = html;
+    renderCalendarSel();
+  }
+  function nextLink() {
+    for (var i = allDates.indexOf(sel) + 1; i < allDates.length; i++) {
+      var dd = byDate[allDates[i]];
+      if (dd && !dd.rest && !dd.coach) return '<button type="button" class="btnlink" style="border:0;cursor:pointer" data-go="' + allDates[i] + '">Next session: ' + esc(longDate(allDates[i])) + '</button>';
+    }
+    return "";
+  }
+  function satTestsHTML(date, w) {
+    var rec = function (k) { return state.sat[date + "|" + k] || {}; };
+    var fields = ["set", "shuffle", "shape", "skill"];
+    return '<div class="tests">' + P.saturday.map(function (t, i) {
+      var f = fields[i];
+      var how = i === 3 ? (w.skill + ".") : t.how;
+      return '<div class="test"><h5>' + (i + 1) + '. ' + esc(t.name) + ' <span style="font-weight:600;font-size:15px;color:var(--muted)">(' + esc(t.score) + ')</span></h5><p>' + esc(how) + '</p>' +
+        '<div class="test-inputs">' + ["k1", "k2"].map(function (k) {
+          var v = rec(k)[f]; return '<label>' + esc(name(k)) + '<input type="number" inputmode="numeric" min="0" max="99" data-sat="' + date + "|" + k + '" data-field="' + f + '" value="' + (v == null ? "" : esc(v)) + '"></label>';
+        }).join("") + '</div></div>';
+    }).join("") + '</div>';
+  }
+
+  // Calendar
+  function renderLegend() {
+    var L = document.getElementById("legend");
+    L.innerHTML = Object.keys(P.dayTypes).map(function (k) { var t = P.dayTypes[k]; return '<li style="--t:' + typeVar(k) + '"><i></i>' + esc(t.day) + ': ' + esc(t.name) + '</li>'; }).join("") +
+      '<li style="--t:var(--t-off)"><i></i>Wednesday: Coach</li>' +
+      '<li><i style="background:transparent;border:1px dashed var(--line-strong)"></i>Rest</li>';
+  }
+  function renderCalendar() {
+    var W = document.getElementById("weeks");
+    W.innerHTML = P.weeks.map(function (w) {
+      var mon = w.days[0].date;
+      var cells = [];
+      for (var i = 0; i < 7; i++) {
+        var dt = addDays(mon, i), dd = byDate[dt];
+        var t = dd && dd.type ? dd.type : "off";
+        var isRest = !dd || dd.rest;
+        var clickable = dt >= P.start && dt <= P.end;
+        var done = Object.keys(state.tallies).some(function (k) { return k.indexOf(dt + "|") === 0; }) || state.sat[dt + "|k1"] || state.sat[dt + "|k2"];
+        var label = dd && dd.coach ? "Coach" : (dd && dd.type ? P.dayTypes[dd.type].name.split(" ")[0] : "Rest");
+        cells.push('<button type="button" class="day' + (isRest ? " is-rest" : "") + (dt === todayIso ? " is-today" : "") + '" data-go="' + dt + '" style="--t:' + typeVar(t) + '"' + (clickable ? "" : " disabled") + ' title="' + esc(longDate(dt) + " · " + label) + '">' +
+          '<span class="dn">' + esc(shortDow(dt)) + '</span><span class="dd">' + parse(dt).getDate() + '</span><span class="done">' + (done ? "✓" : "") + '</span><span class="dt"></span></button>');
+      }
+      return '<div class="card week"><h3>' + esc(wl(w)) + ' · ' + esc(w.theme) + '</h3><p class="sub">' + esc(w.sub) + ' · Saturday skill: ' + esc(w.skill) + '</p><div class="days">' + cells.join("") + '</div></div>';
+    }).join("");
+    renderCalendarSel();
+  }
+  function renderCalendarSel() {
+    document.querySelectorAll(".day").forEach(function (b) { b.classList.toggle("is-sel", b.getAttribute("data-go") === sel); });
+  }
+
+  function renderFundamentals() {
+    document.getElementById("fgrid").innerHTML = P.fundamentals.map(function (f) {
+      return '<div class="card fcard"><h3>' + esc(f.name) + '</h3><p class="use">' + esc(f.use) + ' Cue: <span class="cue">' + esc(f.cue) + '</span></p><ol>' +
+        f.checks.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ol><div class="vids">' + vidLinks(f.video) + '</div></div>';
+    }).join("");
+  }
+  function renderSatInfo() {
+    document.getElementById("sat-tests").innerHTML = P.saturday.map(function (t, i) {
+      return '<div class="card test"><h5>' + (i + 1) + '. ' + esc(t.name) + ' <span style="font-weight:600;font-size:15px;color:var(--muted)">(' + esc(t.score) + ')</span></h5><p style="margin:0">' + esc(t.how) + '</p></div>';
+    }).join("");
+  }
+  function renderProgress() {
+    var sats = [];
+    P.weeks.forEach(function (w) { w.days.forEach(function (d) { if (d.type === "check") sats.push({ d: d.date, w: w }); }); });
+    var head = '<thead><tr><th scope="col">Saturday</th><th scope="col">Keeper</th><th scope="col">Set /10</th><th scope="col">Shuffle</th><th scope="col">Shape /20</th><th scope="col">Skill /10</th></tr></thead>';
+    var rows = sats.map(function (s) {
+      return ["k1", "k2"].map(function (k, j) {
+        var r = state.sat[s.d + "|" + k] || {};
+        var c = function (v) { return v == null || v === "" ? "&ndash;" : esc(v); };
+        return '<tr>' + (j === 0 ? '<th scope="row" rowspan="2">' + esc(parse(s.d).toLocaleDateString("en-US", { month: "short", day: "numeric" })) + '<br><span style="font-weight:400;color:var(--muted);font-size:13px">' + (s.w.label ? s.w.n : "Wk " + s.w.n) + '</span></th>' : '') +
+          '<td>' + esc(name(k)) + '</td><td>' + c(r.set) + '</td><td>' + c(r.shuffle) + '</td><td>' + c(r.shape) + '</td><td>' + c(r.skill) + '</td></tr>';
+      }).join("");
+    }).join("");
+    document.getElementById("progress").innerHTML = head + '<tbody>' + rows + '</tbody>';
+  }
+  function renderVideos() {
+    document.getElementById("vidlist").innerHTML = Object.keys(P.videos).map(function (k) { var v = P.videos[k];
+      return '<li><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a> &middot; ' + esc(v.by) + '</li>'; }).join("");
+  }
+
+  function go(dt, scroll) {
+    if (dt < P.start || dt > P.end) return;
+    sel = dt; renderSession();
+    if (scroll) document.getElementById("today").scrollIntoView({ behavior: "smooth" });
+  }
+
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-go]");
+    if (g && !g.disabled) { go(g.getAttribute("data-go"), true); return; }
+    var b = e.target.closest(".tb");
+    if (b) {
+      var box = b.closest(".tk"), key = box.getAttribute("data-key");
+      var t = state.tallies[key] || { c: 0, m: 0, h: [] }; t.h = t.h || [];
+      var act = b.getAttribute("data-act");
+      if (act === "c") { t.c++; t.h.push("c"); } else if (act === "m") { t.m++; t.h.push("m"); }
+      else if (act === "u" && t.h.length) { var last = t.h.pop(); t[last]--; }
+      state.tallies[key] = t; save();
+      box.querySelector(".tk-score").textContent = t.c + " / " + (t.c + t.m) + " clean";
+      box.querySelector(".levelhint").textContent = hint(t);
+      markDone();
+    }
+  });
+  document.addEventListener("input", function (e) {
+    var el = e.target;
+    if (el.hasAttribute("data-sat")) {
+      var key = el.getAttribute("data-sat"), f = el.getAttribute("data-field");
+      state.sat[key] = state.sat[key] || {}; state.sat[key][f] = el.value; save(); renderProgress(); markDone();
+    }
+  });
+  function markDone() { renderCalendar(); }
+  document.getElementById("prev").addEventListener("click", function () { go(addDays(sel, -1)); });
+  document.getElementById("next").addEventListener("click", function () { go(addDays(sel, 1)); });
+  document.getElementById("gotoday").addEventListener("click", function () { go(todayIso); });
+
+  ["k1", "k2"].forEach(function (k) {
+    var inp = document.getElementById("name-" + k);
+    inp.value = state.names[k] || "";
+    inp.addEventListener("change", function () { state.names[k] = inp.value.trim(); save(); renderSession(); renderProgress(); });
+  });
+
+  document.getElementById("drill-lib").innerHTML = Object.keys(P.drills).filter(function (k) { return k !== "fixit"; }).map(libHTML).join("");
+  renderLegend(); renderCalendar(); renderFundamentals(); renderSatInfo(); renderProgress(); renderVideos(); renderSession();
+})();
+</script>
+</body>
+</html>
