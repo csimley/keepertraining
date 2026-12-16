@@ -252,6 +252,21 @@
   .dg-goal-hi { stroke: var(--dg-k); stroke-width: 6; }
   .dg-onmat { fill: #e8ece9; font-weight: 400; }
   .dg-seam { stroke: #e8ece9; stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .7; }
+  /* Room-context drill diagrams */
+  .dg-faint { opacity: .35; }
+  .dg-tiny { font-size: 10.5px; opacity: .85; }
+  .dg-field .dg-sv { stroke: #f3f5f2; }
+  .dg-field .dg-mk-sv { fill: #f3f5f2; }
+  .dg-field .dg-mv { stroke: #6fdc9c; }
+  .dg-field .dg-mk-mv { fill: #6fdc9c; }
+  .dg-field .dg-guide { stroke: #c9d0cb; }
+  .dg-field .dg-arc { stroke: #8fe3b2; opacity: .9; }
+  .dg-field .dg-dim { stroke: #c9d0cb; }
+  .dg-field .dg-arms { stroke: #6fdc9c; opacity: .8; }
+  .dg-field .dg-set { stroke: #6fdc9c; }
+  .dg-field .dg-num { fill: #f3f5f2; }
+  .dg-field .dg-numt { fill: #16201b; }
+  .dg-box6 { fill: none; stroke: #c9d0cb; stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
 
   .dgfig { margin: 4px 0 12px; }
   .dgfig svg.dg { max-width: 460px; }
@@ -474,6 +489,25 @@ var DIAGRAMS = (function () {
   }
   function ground(x1, x2, g) { return '<line class="dg-ground" x1="' + x1 + '" y1="' + g + '" x2="' + x2 + '" y2="' + g + '"/>'; }
 
+
+  // Room-context drawing: blue mat 36x41 ft and black mat 43x42 ft at 4 px per foot,
+  // front edges at y=192, goal centered on the seam (x=156) on the hardwood. 1 yard = 12 px.
+  function fsvg(h, label, body, noGoal, blackX) {
+    var id = "dg" + (++n);
+    var defs = '<defs>' + mk(id + "-mv", "dg-mk-mv") + mk(id + "-sv", "dg-mk-sv") + mk(id + "-cm", "dg-mk-cm") + mk(id + "-no", "dg-mk-no") + '</defs>';
+    var f = '<rect class="dg-mat" x="1" y="1" width="338" height="' + (h - 2) + '" rx="10"/>' +
+      '<rect class="dg-mblue" x="12" y="28" width="144" height="164"/><rect class="dg-mblack" x="156" y="24" width="172" height="168"/>' +
+      '<circle class="dg-ring-w dg-faint" cx="84" cy="110" r="56"/><circle class="dg-ring-r dg-faint" cx="242" cy="108" r="56"/><circle class="dg-ring-r dg-faint" cx="242" cy="108" r="16"/>' +
+      '<line class="dg-seam" x1="156" y1="26" x2="156" y2="192"/>' +
+      t(18, 187, "blue mat", "start", "dg-onmat dg-tiny") + t(blackX || 322, 187, "black mat", "end", "dg-onmat dg-tiny") +
+      (noGoal ? '' : '<rect class="dg-netfill" x="108" y="192" width="96" height="13"/><line class="dg-goal dg-goal-hi" x1="108" y1="192" x2="204" y2="192"/>');
+    return '<svg class="dg dg-field" viewBox="0 0 340 ' + h + '" role="img" aria-label="' + label + '">' + defs + f + body(id) + '</svg>';
+  }
+  function L(x, y, s, a) { return t(x, y, s, a || "start", "dg-onmat"); }
+  function karc() { return '<path class="dg-arc" d="M110 186Q156 140 202 186"/>'; }
+  function dimVL(x, y1, y2, s) { return '<path class="dg-dim" d="M' + (x - 4) + ' ' + y1 + 'H' + (x + 4) + 'M' + x + ' ' + y1 + 'V' + y2 + 'M' + (x - 4) + ' ' + y2 + 'H' + (x + 4) + '"/>' + t(x - 7, (y1 + y2) / 2 + 4, s, "end", "dg-onmat"); }
+  var SPOTS = [[42, 126], [90, 78], [156, 60], [222, 78], [270, 126]];
+
   var D = {};
 
   D.setStrike = function () { return svg(340, 230, "Set on the Strike setup", function (id) {
@@ -500,36 +534,39 @@ var DIAGRAMS = (function () {
       sv(id, "M178 186L214 84") + C(170, 198) + ball(152, 204) + t(190, 214, "points, then serves", "start", "dg-q");
   }); };
 
-  D.mirror = function () { return svg(340, 230, "Mirror on the Arc setup", function (id) {
-    return goal(110, 230, 40) + '<path class="dg-arc" d="M112 46Q170 124 228 46"/>' +
-      guide(170, 40, 228, 178) + K(186, 78) +
-      t(16, 104, "stay on the line from", "start") + t(16, 119, "ball to goal center", "start") +
-      dimV(318, 40, 182, "10–14 yd", "left") +
-      ball(228, 178) + C(244, 192) + cm(id, "M96 214H276", true) + t(170, 228, "checker walks across, faking strikes", "middle", "dg-q");
+  D.mirror = function () { return fsvg(250, "Mirror on the Arc setup", function (id) {
+    return karc() + guide(156, 192, 196, 50) + K(164, 164) +
+      L(20, 40, "checker walks across,") + L(20, 53, "faking strikes") +
+      ball(196, 50) + C(212, 44) + L(228, 48, "10–14 yd out") + cm(id, "M60 70H262", true) +
+      L(20, 128, "stay on the line from") + L(20, 141, "ball to goal center") +
+      t(170, 228, "goal centered on the seam, open side facing the mats", "middle", "dg-q");
   }); };
 
-  D.rope = function () { return svg(340, 230, "Rope Line Check setup", function (id) {
-    return goal(110, 230, 40) + rope(110, 40, 245, 166) + rope(230, 40, 245, 166) +
-      spot(40, 111) + spot(95, 166) + spot(170, 186) + spot(300, 111) +
-      '<line class="dg-arms" x1="164" y1="84" x2="228" y2="84"/>' + K(196, 84) +
-      t(24, 66, "hands nearly reach", "start") + t(24, 81, "both ropes", "start") +
-      ball(245, 166) + C(262, 190) + t(24, 214, "5 spots, 10–12 yd out; ropes from each post to the ball", "start", "dg-q");
+  D.rope = function () { return fsvg(250, "Rope Line Check setup", function (id) {
+    return rope(108, 192, 222, 78) + rope(204, 192, 222, 78) +
+      spot(42, 126) + spot(90, 78) + spot(156, 60) + spot(270, 126) +
+      '<line class="dg-arms" x1="154" y1="150" x2="206" y2="150"/>' + K(180, 150) +
+      ball(222, 78) + C(238, 60) +
+      L(20, 40, "5 spots, 10–12 yd out") + L(20, 150, "hands nearly reach") + L(20, 163, "both ropes") +
+      t(170, 226, "ropes run from each post to the ball", "middle", "dg-q") +
+      t(170, 241, "and lie flat on the mats", "middle", "dg-q");
   }); };
 
-  D.arc = function () { return svg(340, 230, "Arc Walk setup", function (id) {
-    return goal(110, 230, 40) + '<path class="dg-arc" d="M112 46Q170 124 228 46"/>' + t(104, 66, "keeper's arc", "end", "dg-q") +
-      guide(170, 40, 250, 156) + K(197, 76) +
-      spot(66, 170) + spot(140, 204) + t(66, 190, "other spots", "middle", "dg-q") +
-      ball(250, 156) + C(266, 178) + t(296, 208, "sights from behind", "end") + t(296, 222, "the ball to grade", "end") +
-      t(236, 100, "1–3 steps off", "start", "dg-q") + t(236, 114, "the line", "start", "dg-q");
+  D.arc = function () { return fsvg(250, "Arc Walk setup", function (id) {
+    return karc() + guide(156, 192, 250, 92) + K(180, 166) +
+      spot(64, 96) + spot(118, 44) + L(36, 120, "other spots, 8–14 yd") +
+      ball(250, 92) + C(266, 76) + L(322, 40, "checker sights from", "end") + L(322, 53, "behind the ball", "end") +
+      L(204, 150, "1–3 steps") + L(204, 163, "off the line") +
+      t(170, 228, "the checker grades the spot, then serves or shoots", "middle", "dg-q");
   }); };
 
-  D.reset = function () { return svg(340, 230, "Re-find the Arc setup", function (id) {
-    return goal(110, 230, 40) + '<path class="dg-arc" d="M112 46Q170 124 228 46"/>' +
-      K(146, 70, true) + K(194, 70) + mv(id, "M158 80Q170 92 182 80") +
-      num(132, 46, "1") + num(208, 46, "2") +
-      ball(90, 156) + C(90, 178, true) + ball(250, 156) + C(250, 178) + cm(id, "M106 196H234") +
-      t(170, 214, "save from spot 1, then re-find the arc", "middle", "dg-q") + t(170, 228 - 2, "and set before the serve from spot 2", "middle", "dg-q");
+  D.reset = function () { return fsvg(252, "Re-find the Arc setup", function (id) {
+    return karc() + K(138, 168, true) + K(176, 168) + mv(id, "M150 164H162") +
+      ball(70, 92) + C(70, 110, true) + num(70, 72, "1") +
+      ball(244, 92) + C(244, 110) + num(244, 72, "2") + cm(id, "M86 124H228") +
+      L(112, 146, "checker moves") +
+      t(170, 226, "save from spot 1, then re-find the arc", "middle", "dg-q") +
+      t(170, 241, "and set before the serve from spot 2", "middle", "dg-q");
   }); };
 
   D.ladder = function () { return svg(340, 230, "Shape Ladder side view", function (id) {
@@ -619,44 +656,43 @@ var DIAGRAMS = (function () {
   }); };
 
   D.parry = function () { return svg(340, 230, "Catch or Parry setup", function (id) {
-    return goal(110, 230, 40) + guide(230, 40, 230, 140) + K(190, 74) +
+    return cone(110, 40) + cone(230, 40) + guide(110, 40, 230, 40) + t(170, 30, "two cones as posts, 8 yd apart", "middle", "dg-q") + guide(230, 40, 230, 140) + K(190, 74) +
       sv(id, "M176 184L236 72") + ball(240, 66) +
       sv(id, "M246 60L292 30") + t(326, 84, "parry wide,", "end") + t(326, 99, "past the post", "end") +
       no(id, "M234 72L194 110") + t(186, 124, "never back to the middle", "end", "dg-no-t") +
       C(170, 196) + t(170, 224, "calls catch or parry, tosses high and wide", "middle", "dg-q");
   }); };
 
-  D.angles = function () { return svg(340, 230, "Five-Angle Shots setup", function (id) {
-    return goal(110, 230, 40) + '<path class="dg-arc" d="M112 46Q170 124 228 46"/>' +
-      guide(170, 40, 235, 149) + K(190, 72) + sv(id, "M230 140L214 50") +
-      num(57, 101, "1") + num(105, 149, "2") + num(170, 166, "3") + num(235, 149, "4") + num(283, 101, "5") +
-      C(252, 172) + t(170, 200, "volleys or strikes from 5 spots, 10–12 yd out", "middle", "dg-q") + t(170, 216, "re-set on the arc before every shot", "middle");
+  D.angles = function () { return fsvg(250, "Five-Angle Shots setup", function (id) {
+    return karc() + guide(156, 192, 222, 78) + K(170, 168) + sv(id, "M216 90L198 182") +
+      num(42, 126, "1") + num(90, 78, "2") + num(156, 60, "3") + num(222, 78, "4") + num(270, 126, "5") +
+      C(240, 62) + L(156, 40, "volleys or strikes from 5 spots, 10–12 yd", "middle") +
+      t(170, 228, "re-set on the arc before every shot", "middle");
   }); };
 
-  D.jump = function () { return svg(340, 230, "Jump and Claim setup", function (id) {
-    return goal(130, 210, 40) + '<rect class="dg-box" x="86" y="40" width="168" height="52"/>' + t(92, 86, "6-yd box", "start", "dg-q") +
-      K(184, 58) + mv(id, "M176 66L158 72") + t(118, 112, "“KEEPER!”, one-foot", "middle") + t(118, 126, "take-off, catch at the top", "middle") +
-      sv(id, "M290 154Q252 20 156 70") + C(300, 168) + t(312, 196, "crosses from the side", "end", "dg-q") +
-      t(312, 210, "(straight lobs from the front first)", "end", "dg-q");
+  D.jump = function () { return fsvg(252, "Jump and Claim setup", function (id) {
+    return '<rect class="dg-box6" x="36" y="120" width="240" height="72"/>' + L(40, 134, "6-yd box") +
+      K(166, 176) + mv(id, "M160 166L150 144") +
+      sv(id, "M290 130Q236 40 150 128") + ball(146, 132) + C(300, 142) +
+      L(20, 84, "“KEEPER!” early,") + L(20, 97, "catch at the top") +
+      t(170, 226, "crosses from the side; straight lobs from the front first", "middle", "dg-q") +
+      t(170, 241, "keep every lob below the red ductwork", "middle", "dg-q");
   }); };
 
-  D.tip = function () { return svg(340, 230, "Tip Over side view", function (id) {
-    var g = 196;
-    return '<rect class="dg-matband" x="54" y="' + (g - 6) + '" width="270" height="6"/>' + ground(16, 324, g) +
-      '<path class="dg-goalside" d="M54 ' + g + 'V96H24"/>' + t(54, 88, "crossbar", "middle", "dg-q") + t(54, g + 16, "mat edge", "middle", "dg-q") +
-      fig(124, g - 6, 1, "armsUp") + mv(id, "M126 " + (g + 10) + "H102") + t(116, g + 28, "drop step", "middle", "dg-q") +
-      t(170, 150, "start 2 steps", "start") + t(170, 165, "off the line", "start") +
-      sv(id, "M292 132Q196 20 118 80") + ball(114, 80) + sv(id, "M108 74Q86 50 48 64") + t(96, 40, "push it up", "middle") + t(96, 54, "over the bar", "middle") +
-      fig(300, g - 6, -1, "stand", "dg-fig-c") + t(300, g + 16, "Checker, 8 yd", "middle", "dg-q") + t(270, 50, "lob over his head", "middle", "dg-q");
+  D.tip = function () { return fsvg(252, "Tip Over setup", function (id) {
+    return K(156, 170) + mv(id, "M148 176L136 186") +
+      sv(id, "M164 106Q206 150 162 188") + ball(170, 98) + C(156, 92) + L(172, 80, "8 yd out") +
+      L(20, 150, "start 2 steps off") + L(20, 163, "the line") + L(206, 132, "lob over his head") +
+      t(170, 226, "drop step, cross over, tip it up over the bar;", "middle", "dg-q") +
+      t(170, 241, "a ball that would carry him off the mat is a goal", "middle", "dg-q");
   }); };
 
-  D.punch = function () { return svg(340, 230, "Punching setup", function (id) {
-    return goal(110, 230, 40) + K(170, 72) +
-      sv(id, "M166 182Q120 120 162 86") + ball(170, 56) +
-      sv(id, "M182 64Q260 40 288 150") + t(294, 172, "punch high", "end") + t(294, 186, "and far", "end") +
-      t(110, 86, "two fists: ball", "end") + t(110, 100, "straight at you", "end") +
-      t(110, 122, "one fist: send it", "end", "dg-q") + t(110, 136, "on across", "end", "dg-q") +
-      C(170, 196) + t(190, 214, "lobs from 6–8 yd; softer ball", "start", "dg-q");
+  D.punch = function () { return fsvg(252, "Punching setup", function (id) {
+    return K(156, 170) + sv(id, "M150 112Q116 140 150 156") + ball(156, 150) + C(156, 100) +
+      sv(id, "M168 160Q240 126 296 72") + L(322, 100, "punch far", "end") + L(322, 113, "and wide", "end") +
+      L(20, 112, "two fists: ball") + L(20, 125, "straight at you") + L(20, 150, "one fist: send it") + L(20, 163, "on across") +
+      t(170, 226, "softer ball; the checker lobs from 6–8 yd", "middle", "dg-q") +
+      t(170, 241, "keep it below the red ductwork", "middle", "dg-q");
   }); };
 
   D.smother = function () { return svg(340, 230, "Smother setup", function (id) {
@@ -674,23 +710,25 @@ var DIAGRAMS = (function () {
       C(170, 196) + t(150, 216, "shoots low to either side", "end", "dg-q");
   }); };
 
-  D.close = function () { return svg(340, 230, "Close Down setup", function (id) {
-    return goal(110, 230, 36) + K(170, 52, true) + K(186, 112) +
-      mv(id, "M172 64L182 98") + '<line class="dg-set" x1="168" y1="80" x2="186" y2="76"/><line class="dg-set" x1="176" y1="128" x2="198" y2="124"/>' +
-      t(160, 82, "set", "end", "dg-q") + t(160, 136, "set at the touch", "end", "dg-q") +
-      '<path class="dg-cmw" d="M246 212q-10 -10 0 -20t0 -20t0 -20t-6 -20"/>' + C(262, 212) + ball(236, 130) +
-      t(210, 80, "move only while", "start") + t(210, 95, "the ball is off", "start") + t(210, 110, "his foot", "start") +
-      dimV(326, 36, 212, "12–14 yd", "left");
-  }); };
+  D.close = function () { return fsvg(250, "Close Down setup", function (id) {
+    return K(156, 176, true) + K(166, 140) + mv(id, "M158 166L164 152") +
+      '<line class="dg-set" x1="146" y1="160" x2="168" y2="157"/><line class="dg-set" x1="156" y1="126" x2="180" y2="122"/>' +
+      L(142, 164, "set", "end") + L(150, 132, "set at the touch", "end") +
+      '<path class="dg-cmw" d="M190 46q8 10 0 20t0 20t0 20t-10 18"/>' + C(192, 34) + ball(176, 114) +
+      L(20, 64, "move only while") + L(20, 77, "the ball is off") + L(20, 90, "his foot") +
+      dimVL(318, 24, 192, "12–14 yd") +
+      t(170, 228, "the attacker starts at the back edge of the mats", "middle", "dg-q");
+  }, false, 302); };
 
-  D.circuit = function () { return svg(340, 262, "Game Circuit setup", function (id) {
-    return goal(120, 220, 40) + K(176, 68) +
-      sv(id, "M76 152L136 46") + num(66, 166, "1") +
-      num(204, 92, "2") + t(216, 96, "up and set", "start", "dg-q") +
-      sv(id, "M298 140Q260 20 182 74") + num(306, 158, "3") +
-      sv(id, "M164 76Q90 120 40 192") + cone(34, 204) + num(56, 210, "4") +
-      sv(id, "M176 222V96") + num(194, 222, "5") +
-      t(170, 240, "1 angled shot · 2 up and set · 3 cross", "middle", "dg-q") + t(170, 255, "4 throw to a target · 5 half-speed breakaway", "middle", "dg-q");
+  D.circuit = function () { return fsvg(252, "Game Circuit setup", function (id) {
+    return K(156, 166) +
+      spot(42, 126) + num(42, 108, "1") + sv(id, "M54 132L124 184") +
+      num(184, 160, "2") +
+      sv(id, "M292 124Q240 40 152 130") + C(300, 136) + num(306, 116, "3") +
+      sv(id, "M146 170L36 170") + cone(26, 170) + num(40, 152, "4") +
+      sv(id, "M156 38V118") + num(172, 36, "5") +
+      t(170, 226, "1 angled shot · 2 up and set · 3 cross", "middle", "dg-q") +
+      t(170, 241, "4 throw to a target · 5 half-speed breakaway", "middle", "dg-q");
   }); };
 
   D.room = function () { return svg(340, 300, "Room setup, top view, mats to scale", function (id) {
@@ -717,11 +755,14 @@ var DIAGRAMS = (function () {
       t(186, 288, "mats drawn to their measured size; room not to scale", "middle", "dg-q");
   }); };
 
-  D.wars = function () { return svg(340, 230, "Keeper Wars setup", function (id) {
-    return goal(110, 230, 36) + cone(124, 200) + cone(216, 200) + t(170, 222, "two cones 6 yd apart, 2 yd inside the back edge", "middle", "dg-q") +
-      K(170, 52) + K(170, 188) + sv(id, "M178 176L206 50") + sv(id, "M162 64L134 190") +
-      dimV(318, 36, 200, "about 12 yd", "left") + t(60, 120, "be set before", "middle") + t(60, 135, "every shot", "middle");
-  }); };
+  D.wars = function () { return fsvg(252, "Keeper Wars setup", function (id) {
+    return t(170, 16, "back wall: close the window shutters", "middle", "dg-q") +
+      cone(120, 48) + cone(192, 48) + K(156, 62) + K(156, 172) +
+      sv(id, "M164 160L188 74") + sv(id, "M148 74L124 180") +
+      dimVL(318, 48, 192, "about 12 yd") + L(20, 120, "be set before") + L(20, 133, "every shot") +
+      t(170, 226, "cone goal 6 yd wide, 2 yd inside the back edge", "middle", "dg-q") +
+      t(170, 241, "throws only, unless the day allows volleys or lobs", "middle", "dg-q");
+  }, false, 302); };
 
   return D;
 })();
@@ -943,7 +984,7 @@ var PLAN = {
                "Second save: right technique"],
       video: ["getup", "dives4"] },
     parry: { name: "Catch or Parry", fund: ["parry"],
-      setup: "The checker 6 yards away. Start kneeling, then standing.",
+      setup: "Two cones 8 yards apart stand in for the posts. The checker 6 yards away. Start kneeling, then standing.",
       how: "The checker calls \"Catch\" or \"Parry\" as he tosses high and wide. On \"Parry,\" push the ball wide.",
       checks: ["Firm wrist, palm or heel of the hand through the ball",
                "Ball goes wide past the post line, not back toward the middle",
@@ -970,7 +1011,7 @@ var PLAN = {
                "Jumps up and slightly back through the ball",
                "Open palm pushes the ball up, not back"],
       video: ["parry"] },
-    punch: { name: "Punching", fund: ["high"],
+    punch: { name: "Punching", goal: true, fund: ["high"],
       setup: "Use the softer ball. The checker lobs from 6 to 8 yards.",
       how: "Two fists for balls straight at you; one fist to send a ball on across.",
       checks: ["Two-fist: fists together, knuckles flat, elbows in",
@@ -1276,7 +1317,8 @@ var PLAN = {
     '<li><svg width="14" height="14" viewBox="0 0 14 14"><polygon points="7,1 1,12 13,12" style="fill:var(--dg-cone)"/></svg>cone</li>' +
     '<li><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" style="fill:var(--dg-spot)"/></svg>flat spot</li>' +
     '<li><svg width="22" height="8" viewBox="0 0 22 8"><line x1="1" y1="4" x2="21" y2="4" style="stroke:var(--dg-k);stroke-width:2;stroke-dasharray:4 3"/></svg>keeper moves</li>' +
-    '<li><svg width="22" height="8" viewBox="0 0 22 8"><line x1="1" y1="4" x2="21" y2="4" style="stroke:var(--dg-sv);stroke-width:1.6"/></svg>ball</li></ul>';
+    '<li><svg width="22" height="8" viewBox="0 0 22 8"><line x1="1" y1="4" x2="21" y2="4" style="stroke:var(--dg-sv);stroke-width:1.6"/></svg>ball (white on the mats)</li>' +
+    '<li><svg width="22" height="8" viewBox="0 0 22 8"><line x1="1" y1="4" x2="21" y2="4" style="stroke:var(--dg-k);stroke-width:5"/></svg>goal</li></ul>';
   function figHTML(id) {
     if (typeof DIAGRAMS === "undefined" || !DIAGRAMS[id]) return "";
     return '<figure class="dgfig">' + DIAGRAMS[id]() + KEY + '</figure>';
