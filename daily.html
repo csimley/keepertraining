@@ -518,13 +518,19 @@ var DIAGRAMS = (function () {
       C(170, 196) + ball(188, 202);
   }); };
 
-  D.box = function () { return svg(340, 230, "Shuffle Box setup", function (id) {
-    return dimH(130, 210, 22, "3 yd square") + cone(130, 40) + cone(210, 40) + cone(130, 120) + cone(210, 120) +
-      K(170, 80) + mv(id, "M160 70L140 50") + mv(id, "M180 90L200 110") +
-      t(234, 84, "move to the called", "start") + t(234, 99, "cone and set", "start") +
-      dimV(268, 120, 202, "5 yd") +
-      sv(id, "M178 190L204 132") + C(170, 202) + ball(188, 208) + t(156, 214, "calls a cone,", "end", "dg-q") + t(156, 228 - 2, "then serves", "end", "dg-q");
-  }); };
+  D.box = function () { return fsvg(252, "Move and Set setup", function (id) {
+    return cone(108, 190) + cone(204, 190) +
+      spot(84, 48) + spot(156, 48) + spot(228, 48) + spot(84, 96) + spot(156, 96) + spot(228, 96) +
+      L(20, 52, "12 yd") + L(20, 100, "8 yd") +
+      guide(156, 192, 84, 48) + guide(156, 192, 228, 96) +
+      C(84, 48, true) + cm(id, "M97 53Q160 62 223 82") + L(322, 37, "checker dribbles", "end") + L(322, 51, "to any marker", "end") +
+      ball(228, 96) + C(240, 80) +
+      K(140, 160, true) + K(168, 176) +
+      L(24, 150, "move while") + L(24, 163, "the ball moves") +
+      L(322, 150, "set as his plant", "end") + L(322, 163, "foot lands", "end") +
+      t(170, 226, "two cones 8 yd apart at the goal spot (or the goal)", "middle", "dg-q") +
+      t(170, 241, "markers 6 yd left and right of center", "middle", "dg-q");
+  }, true); };
 
   D.cross = function () { return svg(340, 230, "Shuffle or Cross setup", function (id) {
     return cone(170, 92) + spot(122, 66) + spot(218, 66) + spot(50, 66) + spot(290, 66) + K(170, 66) +
@@ -774,7 +780,7 @@ var PLAN = {
   end: "2027-02-27",
 
   videos: {
-    set:     { title: "Goalkeeper set position", by: "internationalGK", url: "https://www.youtube.com/watch?v=2C5kFsyIswg" },
+    set:     { title: "Goalkeeper set position (Coach's pick)", by: "Chosen by Coach", url: "https://www.youtube.com/watch?v=QyyeRxhXPoc" },
     foot:    { title: "Footwork: side step, crossover and square drills", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=lshxX3S9ShU" },
     foot2:   { title: "Five cone drills for the shuffle and cross step", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=ULSRQwVtB8U" },
     catch:   { title: "Catching progression: W, seated, kneeling, basket", by: "Ground Glory Goalkeeping", url: "https://www.youtube.com/watch?v=O_SqhE2MbZw" },
@@ -835,7 +841,7 @@ var PLAN = {
       checks: ["Kick push: heel toward your backside, kick back, up to a knee, then feet",
                "Face the ball as you rise",
                "Set, feet still, in about a second"],
-      video: ["getup"] },
+      video: ["getup", "set"] },
     { id: "parry", name: "Parry", cue: "WIDE", use: "Shots you can't hold.",
       checks: ["Firm wrist, palm or heel of the hand through the ball",
                "Push it wide of the post or out to the side, never back to the middle",
@@ -871,13 +877,13 @@ var PLAN = {
                "Set shape: feet shoulder-width, chest over toes, hands out front",
                "No crossed or clicking feet between the cones"],
       video: ["set", "foot"] },
-    box: { name: "Shuffle Box", fund: ["shuffle", "set"],
-      setup: "Four cones in a 3-yard square. The checker stands 5 yards in front.",
-      how: "The checker calls a cone (\"front left\"). Move to it, set, and catch a serve at a random height.",
-      checks: ["Lead with the foot on the side you're moving; feet never cross or click",
-               "Head level, hips square to the checker",
-               "Set before the serve, then the right catch shape"],
-      video: ["foot"] },
+    box: { name: "Move and Set", fund: ["shuffle", "arc", "set"],
+      setup: "Two cones 8 yards apart at the goal spot for posts (or the goal, if it's already up). Six flat markers: three 8 yards out and three 12 yards out, at left, center and right (6 yards either side of center). The checker has one ball.",
+      how: "Start set on the line from the ball to the goal's center. The checker dribbles to any marker, in random order. Move while the ball moves: shuffle for a short move, cross over then shuffle for a long one, step up when the ball goes far and central, drop step back when it comes closer or goes wide. At the marker he takes one touch to set up the shot. Be set, feet still, as his plant foot lands, then catch the serve and throw it back. Hand-volleys at first; side-foot shots once the set is on time every rep. Keep every serve catchable: this is a footwork block, not diving.",
+      checks: ["On the line from the ball to the goal's center, at the right depth (farther off the line when the ball is far and central)",
+               "Chest faces the ball the whole way: no crossed feet on a shuffle, no backpedaling on the heels",
+               "Set and still as his plant foot lands, then the right catch shape"],
+      video: ["foot", "set"] },
     cross: { name: "Shuffle or Cross", fund: ["shuffle", "crossover"],
       setup: "A center cone, with markers 2 yards and 5 yards out on each side.",
       how: "The checker points to a marker. Shuffle to a 2-yard marker; crossover, then shuffle, to a 5-yard marker. Set and catch a serve.",
@@ -905,7 +911,7 @@ var PLAN = {
       checks: ["On the line from the ball to the center of the goal",
                "Right depth: 1 to 3 steps off the line, farther when the ball is far and central",
                "Set and still at the strike"],
-      video: ["pos", "pos2"] },
+      video: ["pos", "pos2", "set"] },
     reset: { name: "Re-find the Arc", goal: true, fund: ["arc", "upset"],
       setup: "The goal. The checker has two balls at one spot, then moves to a second spot.",
       how: "Save a serve from the first spot. The checker moves to the second spot; get to the arc and set before the second serve.",
@@ -933,14 +939,14 @@ var PLAN = {
       checks: ["Feet move to get the body behind the ball",
                "Right shape for each height",
                "Held first time"],
-      video: ["catch"] },
+      video: ["catch", "set"] },
     turn: { name: "Turn and Catch", fund: ["set", "w", "basket"],
       setup: "Face away from the checker, who stands 6 yards back.",
       how: "The checker calls \"Turn!\" and serves as you turn, to a random height and side.",
       checks: ["Set before the ball arrives",
                "Right shape for the height",
                "Held first time"],
-      video: ["catch"] },
+      video: ["catch", "set"] },
     barrier: { name: "Barrier Shuffle", fund: ["low", "shuffle"],
       setup: "The checker 6 yards away, rolling balls.",
       how: "Rolls straight at you and a yard to either side. Shuffle behind the line of the ball, then barrier (one knee down) or straight-leg scoop.",
@@ -975,7 +981,7 @@ var PLAN = {
       checks: ["Kick push: heel to backside, kick back to a knee, then feet",
                "Facing the ball while rising",
                "Set, feet still, before the serve"],
-      video: ["getup"] },
+      video: ["getup", "set"] },
     double: { name: "Double Save", fund: ["collapse", "upset", "parry"],
       setup: "The checker holds two balls, 6 to 8 yards away.",
       how: "Ball 1 goes low to one side. As you land, ball 2 goes to the other side or higher.",
@@ -1038,7 +1044,7 @@ var PLAN = {
       checks: ["Moves only while the ball is away from the foot",
                "Set when the attacker is about to touch or shoot",
                "Right finish: smother a loose ball, block close, stay tall if far"],
-      video: ["onev1"] },
+      video: ["onev1", "set"] },
     circuit: { name: "Game Circuit", goal: true, fund: ["arc", "upset", "high", "onev1"],
       setup: "The goal. The checker has 4 balls ready.",
       how: "One round: an angled shot (arc, save), up and set, a cross (claim), a quick throw to a target, then a half-speed breakaway.",
@@ -1048,7 +1054,7 @@ var PLAN = {
       video: ["pos", "cross", "onev1"] },
     fixit: { name: "Fix-It Block", fund: [],
       setup: "Each keeper picks the drill that matches his lowest Wednesday retest score.",
-      how: "Shuffle test: Shuffle Box. Handling: Shape Ladder. Diving: Step and Dive. Distribution: practice rolls and overarm throws to a target.",
+      how: "Shuffle test: Move and Set. Handling: Shape Ladder. Diving: Step and Dive. Distribution: practice rolls and overarm throws to a target.",
       checks: ["Use that drill's checkpoints",
                "Call your own grade first on every rep",
                "8 of 10 clean before moving on"],
