@@ -251,6 +251,7 @@
   .dg-netfill { fill: var(--dg-net); opacity: .35; stroke: var(--dg-line); stroke-width: 1; stroke-dasharray: 3 3; }
   .dg-goal-hi { stroke: var(--dg-k); stroke-width: 6; }
   .dg-onmat { fill: #e8ece9; font-weight: 400; }
+  .dg-seam { stroke: #e8ece9; stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .7; }
 
   .dgfig { margin: 4px 0 12px; }
   .dgfig svg.dg { max-width: 460px; }
@@ -334,7 +335,8 @@
     <p class="lead">Every dive lands on the mats. On goal days, the goal sits on the hardwood at the front edge of the mats with its open side facing into them.</p>
     <div class="card" style="padding:16px"><figure class="dgfig" id="room-fig" style="margin:0"></figure></div>
     <ol class="card rules" style="margin-top:12px">
-      <li><strong>Goal spot.</strong> Set it on the open hardwood at the front edge of the black mat, with the post nearest the blue mat 2 feet past the seam where the two mats meet. The posts sit right at the mat edge and the open side faces into the mats. Never on the mats. This leaves about 17 feet of mat past the far post and puts all five shooting spots on the mats.</li>
+      <li><strong>Goal spot.</strong> Set it on the open hardwood, centered on the seam where the blue and black mats meet. The posts sit right at the front edge of the mats and the open side faces into them. Never on the mats. That leaves at least 24 feet of mat past each post and puts all five shooting spots on the mats.</li>
+      <li><strong>The seam is the center line.</strong> It runs straight out from the middle of the goal. When the ball is straight out, the keeper should be standing on the seam.</li>
       <li><strong>Weigh it down.</strong> Put sandbags or the goal's weight bags on the base so it can't slide on the hardwood.</li>
       <li><strong>The goal line is the mat edge.</strong> Start every rep at least a step in front of it. Anything that would carry you back off the mat is a goal, not a save.</li>
       <li><strong>14 yards of mat.</strong> The black mat is 42 feet (14 yards) deep and the blue mat 41 feet, so every serve and shot in the plan comes from the back edge or closer.</li>
@@ -692,26 +694,27 @@ var DIAGRAMS = (function () {
   }); };
 
   D.room = function () { return svg(340, 300, "Room setup, top view, mats to scale", function (id) {
-    // 3.4 px per foot. Blue 36 x 41 ft, black 43 x 42 ft, front edges aligned at y=172.
-    var gx = 210, gy = 172;
+    // 3.4 px per foot. Blue 36 x 41 ft, black 43 x 42 ft, front edges aligned at y=172. Goal centered on the seam (x=162).
+    var gx = 162, gy = 172;
     return '<rect class="dg-room" x="8" y="8" width="324" height="284" rx="4"/>' +
       '<line class="dg-window" x1="88" y1="9" x2="114" y2="9"/><line class="dg-window" x1="222" y1="9" x2="248" y2="9"/>' +
       t(186, 21, "close window shutters", "middle", "dg-q") +
       '<rect class="dg-mblue" x="40" y="33" width="122" height="139"/><rect class="dg-mblack" x="162" y="29" width="146" height="143"/>' +
       '<circle class="dg-ring-w" cx="101" cy="102" r="46"/><circle class="dg-ring-r" cx="235" cy="100" r="48"/><circle class="dg-ring-r" cx="235" cy="100" r="13"/>' +
+      '<line class="dg-seam" x1="162" y1="31" x2="162" y2="172"/>' +
       '<circle class="dg-column" cx="36" cy="30" r="6"/>' + t(14, 21, "padded column", "start", "dg-q") +
       t(46, 157, "blue mat", "start", "dg-onmat") + t(46, 169, "36 × 41 ft", "start", "dg-onmat") +
       t(303, 152, "black mat", "end", "dg-onmat") + t(303, 165, "43 × 42 ft", "end", "dg-onmat") +
-      '<path class="dg-arc" d="M113 116A112 112 0 0 1 307 116"/>' +
-      spot(113, 116) + spot(154, 75) + spot(210, 60) + spot(266, 75) + spot(307, 116) +
-      spot(210, 111) + t(218, 115, "6 yd", "start", "dg-onmat") + t(218, 44, "back edge, 14 yd", "start", "dg-onmat") +
-      '<rect class="dg-netfill" x="169" y="' + gy + '" width="82" height="13"/><line class="dg-goal dg-goal-hi" x1="169" y1="' + gy + '" x2="251" y2="' + gy + '"/>' +
+      '<path class="dg-arc" d="M65 116A112 112 0 0 1 259 116"/>' +
+      spot(65, 116) + spot(106, 75) + spot(162, 60) + spot(218, 75) + spot(259, 116) +
+      spot(162, 111) + t(170, 115, "6 yd", "start", "dg-onmat") + t(170, 44, "back edge, 14 yd", "start", "dg-onmat") +
+      '<rect class="dg-netfill" x="121" y="' + gy + '" width="82" height="13"/><line class="dg-goal dg-goal-hi" x1="121" y1="' + gy + '" x2="203" y2="' + gy + '"/>' +
       K(gx, gy - 13) +
-      '<path class="dg-dim" d="M162 190V196M162 193H169M169 190V196"/>' + t(156, 197, "post 2 ft past the seam", "end", "dg-q") +
-      t(186, 218, "goal on the hardwood, posts at the", "middle") + t(186, 233, "mat edge, open side facing the mats", "middle") +
-      t(186, 256, "open hardwood: warm-up, Shuffle Test, throws", "middle", "dg-q") +
-      t(186, 271, "no dives here", "middle", "dg-no-t") +
-      t(186, 287, "mats drawn to their measured size; room not to scale", "middle", "dg-q");
+      t(162, 200, "goal centered on the seam", "middle", "dg-q") +
+      t(186, 222, "goal on the hardwood, posts at the", "middle") + t(186, 237, "mat edge, open side facing the mats", "middle") +
+      t(186, 258, "open hardwood: warm-up, Shuffle Test, throws", "middle", "dg-q") +
+      t(186, 273, "no dives here", "middle", "dg-no-t") +
+      t(186, 288, "mats drawn to their measured size; room not to scale", "middle", "dg-q");
   }); };
 
   D.wars = function () { return svg(340, 230, "Keeper Wars setup", function (id) {
