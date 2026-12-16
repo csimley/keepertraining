@@ -239,6 +239,18 @@
   .dg-numt { fill: var(--dg-mat); font-size: 11px; font-weight: 700; text-anchor: middle; }
   .dg-t { fill: var(--dg-t); font-size: 12.5px; font-weight: 600; }
   .dg-q { fill: var(--dg-q); font-weight: 400; }
+  .dg-room { fill: none; stroke: var(--dg-q); stroke-width: 1.5; }
+  .dg-window { stroke: #5aa0d8; stroke-width: 5; }
+  .dg-mblue { fill: #2d4f8f; opacity: .85; }
+  .dg-mblack { fill: #2a2f2c; opacity: .88; }
+  .dg-ring-w { fill: none; stroke: #ffffff; stroke-width: 1.5; opacity: .8; }
+  .dg-ring-r { fill: none; stroke: #e0483a; stroke-width: 1.5; }
+  .dg-column { fill: #d33a2c; stroke: #ffffff; stroke-width: 1.5; }
+  .dg-matband { fill: var(--dg-spot); opacity: .45; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dg-mblack { fill: #3b433e; } }
+  .dg-netfill { fill: var(--dg-net); opacity: .35; stroke: var(--dg-line); stroke-width: 1; stroke-dasharray: 3 3; }
+  .dg-goal-hi { stroke: var(--dg-k); stroke-width: 6; }
+  .dg-onmat { fill: #e8ece9; font-weight: 400; }
 
   .dgfig { margin: 4px 0 12px; }
   .dgfig svg.dg { max-width: 460px; }
@@ -290,6 +302,7 @@
   <ul>
     <li><a href="#today">Session</a></li>
     <li><a href="#calendar">Calendar</a></li>
+    <li><a href="#room">Room setup</a></li>
     <li><a href="#checking">Checking reps</a></li>
     <li><a href="#fundamentals">Fundamentals</a></li>
     <li><a href="#drills">Drills</a></li>
@@ -314,6 +327,23 @@
     <h2><small>Dec 14 to Feb 27</small>Calendar</h2>
     <ul class="legend" id="legend"></ul>
     <div id="weeks"></div>
+  </section>
+
+  <section id="room">
+    <h2><small>Before you start</small>Room Setup</h2>
+    <p class="lead">Every dive lands on the mats. On goal days, the goal sits on the hardwood at the front edge of the mats with its open side facing into them.</p>
+    <div class="card" style="padding:16px"><figure class="dgfig" id="room-fig" style="margin:0"></figure></div>
+    <ol class="card rules" style="margin-top:12px">
+      <li><strong>Goal spot.</strong> Set it on the open hardwood in front of the black mat next to the blue one, centered on that mat's red circle, with the posts right at the front edge of the mats and the open side facing into them. Never on the mats.</li>
+      <li><strong>Weigh it down.</strong> Put sandbags or the goal's weight bags on the base so it can't slide on the hardwood.</li>
+      <li><strong>The goal line is the mat edge.</strong> Start every rep at least a step in front of it. Anything that would carry you back off the mat is a goal, not a save.</li>
+      <li><strong>About 14 yards of mat.</strong> The mats run about 14 yards from the front edge to the back wall, so every serve and shot in the plan comes from the back edge or closer.</li>
+      <li><strong>Hardwood is for feet and throws.</strong> Warm-up lengths and throwing work can go on the open hardwood. Do the Shuffle Test on the same surface every time (the hardwood is best). Every dive, and any catch that could turn into one, stays on the mats.</li>
+      <li><strong>Stay below the ducts.</strong> The red ductwork, lights and speakers hang well below the ceiling. Keep lobs, crosses and punches under them, and punch for distance, not height.</li>
+      <li><strong>Close the window shutters</strong> before any shooting or Keeper Wars.</li>
+      <li><strong>Keep clear</strong> of the padded column at the corner of the blue mat, the stacked mats, the bikes, the tables and the exit doors. Serve and shoot away from them.</li>
+      <li><strong>Goal days are marked.</strong> Days that need the goal show a goal icon on the calendar. On other days, leave it out of the way.</li>
+    </ol>
   </section>
 
   <section id="checking">
@@ -610,10 +640,12 @@ var DIAGRAMS = (function () {
 
   D.tip = function () { return svg(340, 230, "Tip Over side view", function (id) {
     var g = 196;
-    return ground(16, 324, g) + '<path class="dg-goalside" d="M54 ' + g + 'V96H24"/>' + t(54, 88, "crossbar", "middle", "dg-q") +
-      fig(110, g, 1, "armsUp") + mv(id, "M112 " + (g + 10) + "H88") + t(100, g + 26, "drop step", "middle", "dg-q") +
-      sv(id, "M292 132Q190 20 104 84") + ball(100, 84) + sv(id, "M94 78Q78 54 48 66") + t(90, 46, "push it up", "middle") + t(90, 60, "over the bar", "middle") +
-      fig(300, g, -1, "stand", "dg-fig-c") + t(300, g + 20, "Checker, 8 yd", "middle", "dg-q") + t(270, 52, "lob over his head", "middle", "dg-q");
+    return '<rect class="dg-matband" x="54" y="' + (g - 6) + '" width="270" height="6"/>' + ground(16, 324, g) +
+      '<path class="dg-goalside" d="M54 ' + g + 'V96H24"/>' + t(54, 88, "crossbar", "middle", "dg-q") + t(54, g + 16, "mat edge", "middle", "dg-q") +
+      fig(124, g - 6, 1, "armsUp") + mv(id, "M126 " + (g + 10) + "H102") + t(116, g + 28, "drop step", "middle", "dg-q") +
+      t(170, 150, "start 2 steps", "start") + t(170, 165, "off the line", "start") +
+      sv(id, "M292 132Q196 20 118 80") + ball(114, 80) + sv(id, "M108 74Q86 50 48 64") + t(96, 40, "push it up", "middle") + t(96, 54, "over the bar", "middle") +
+      fig(300, g - 6, -1, "stand", "dg-fig-c") + t(300, g + 16, "Checker, 8 yd", "middle", "dg-q") + t(270, 50, "lob over his head", "middle", "dg-q");
   }); };
 
   D.punch = function () { return svg(340, 230, "Punching setup", function (id) {
@@ -645,8 +677,8 @@ var DIAGRAMS = (function () {
       mv(id, "M172 64L182 98") + '<line class="dg-set" x1="168" y1="80" x2="186" y2="76"/><line class="dg-set" x1="176" y1="128" x2="198" y2="124"/>' +
       t(160, 82, "set", "end", "dg-q") + t(160, 136, "set at the touch", "end", "dg-q") +
       '<path class="dg-cmw" d="M246 212q-10 -10 0 -20t0 -20t0 -20t-6 -20"/>' + C(262, 212) + ball(236, 130) +
-      t(214, 84, "move only while the", "start") + t(214, 99, "ball is off his foot", "start") +
-      dimV(318, 36, 212, "15–18 yd", "left");
+      t(210, 80, "move only while", "start") + t(210, 95, "the ball is off", "start") + t(210, 110, "his foot", "start") +
+      dimV(326, 36, 212, "12–14 yd", "left");
   }); };
 
   D.circuit = function () { return svg(340, 262, "Game Circuit setup", function (id) {
@@ -659,10 +691,30 @@ var DIAGRAMS = (function () {
       t(170, 240, "1 angled shot · 2 up and set · 3 cross", "middle", "dg-q") + t(170, 255, "4 throw to a target · 5 half-speed breakaway", "middle", "dg-q");
   }); };
 
+  D.room = function () { return svg(340, 300, "Room setup, top view", function (id) {
+    var gx = 186, gy = 150;
+    var o = '<rect class="dg-room" x="8" y="8" width="324" height="284" rx="4"/>' +
+      '<line class="dg-window" x1="92" y1="9" x2="118" y2="9"/><line class="dg-window" x1="236" y1="9" x2="262" y2="9"/>' +
+      t(186, 23, "close window shutters", "middle", "dg-q") +
+      '<rect class="dg-mblue" x="48" y="30" width="92" height="120"/><rect class="dg-mblack" x="140" y="30" width="92" height="120"/><rect class="dg-mblack" x="232" y="30" width="92" height="120"/>' +
+      '<circle class="dg-ring-w" cx="94" cy="90" r="38"/><circle class="dg-ring-r" cx="186" cy="90" r="38"/><circle class="dg-ring-r" cx="278" cy="90" r="38"/>' +
+      '<circle class="dg-column" cx="44" cy="32" r="6"/>' + t(14, 23, "padded column", "start", "dg-q") +
+      '<rect class="dg-netfill" x="' + (gx - 34) + '" y="' + gy + '" width="68" height="13"/><line class="dg-goal dg-goal-hi" x1="' + (gx - 34) + '" y1="' + gy + '" x2="' + (gx + 34) + '" y2="' + gy + '"/>' +
+      K(gx, gy - 13) +
+      spot(104, 102) + spot(138, 68) + spot(186, 55) + spot(234, 68) + spot(268, 102) +
+      '<path class="dg-arc" d="M104 102A95 95 0 0 1 268 102"/>' +
+      spot(186, 98) + t(194, 102, "6 yd", "start", "dg-onmat") + t(194, 44, "back edge, 14 yd", "start", "dg-onmat") + t(256, 140, "mats", "start", "dg-onmat") +
+      t(186, 186, "goal on the hardwood, posts at the", "middle") + t(186, 201, "mat edge, open side facing the mats", "middle") +
+      t(186, 238, "open hardwood: warm-up, Shuffle Test, throws", "middle", "dg-q") +
+      t(186, 254, "no dives here", "middle", "dg-no-t") +
+      t(186, 282, "not to scale", "middle", "dg-q");
+    return o;
+  }); };
+
   D.wars = function () { return svg(340, 230, "Keeper Wars setup", function (id) {
-    return goal(110, 230, 36) + cone(124, 200) + cone(216, 200) + t(170, 222, "two cones 6 yd apart", "middle", "dg-q") +
+    return goal(110, 230, 36) + cone(124, 200) + cone(216, 200) + t(170, 222, "two cones 6 yd apart, 2 yd inside the back edge", "middle", "dg-q") +
       K(170, 52) + K(170, 188) + sv(id, "M178 176L206 50") + sv(id, "M162 64L134 190") +
-      dimV(318, 36, 200, "15–18 yd", "left") + t(60, 120, "be set before", "middle") + t(60, 135, "every shot", "middle");
+      dimV(318, 36, 200, "about 12 yd", "left") + t(60, 120, "be set before", "middle") + t(60, 135, "every shot", "middle");
   }); };
 
   return D;
@@ -801,7 +853,7 @@ var PLAN = {
                "Set shape held for a 2-count"],
       video: ["pos", "pos2"] },
     arc: { name: "Arc Walk", goal: true, fund: ["arc", "set"],
-      setup: "The goal. The checker places a ball at random spots 10 to 18 yards out.",
+      setup: "The goal. The checker places a ball at random spots 8 to 14 yards out (14 is the back edge of the mats).",
       how: "Move into position and set. The checker steps behind the ball, sights at the center of the goal to grade you, then serves or shoots.",
       checks: ["On the line from the ball to the center of the goal",
                "Right depth: 1 to 3 steps off the line, farther when the ball is far and central",
@@ -899,15 +951,15 @@ var PLAN = {
                "Near post never beaten; anything not held goes wide"],
       video: ["pos", "dives4"] },
     jump: { name: "Jump and Claim", goal: true, fund: ["high"],
-      setup: "The checker 6 to 10 yards away: straight lobs first, then crosses from the side.",
+      setup: "The checker 6 to 10 yards away: straight lobs first, then crosses from the side. Keep every lob below the red ductwork.",
       how: "One-foot take-offs with no ball, then lobs, then crosses. Catch at the top of the jump.",
       checks: ["Takes off from one foot, outside knee driving up",
                "W catch at the highest point, in front of the head",
                "KEEPER! called early; lands balanced with the ball pulled to the chest"],
       video: ["cross"] },
     tip: { name: "Tip Over", goal: true, fund: ["tip"],
-      setup: "The kickback goal (or an imaginary bar). The checker lobs over your head from 8 yards.",
-      how: "Drop step, cross over, and push the ball up and over.",
+      setup: "The kickback goal. Start 2 steps off the goal line so your drop step stays on the mat. The checker lobs over your head from 8 yards.",
+      how: "Drop step, cross over, and push the ball up and over. A ball that would carry you back off the mat is a goal, not a save.",
       checks: ["Drop step opens the hips; no backpedaling on the heels",
                "Jumps up and slightly back through the ball",
                "Open palm pushes the ball up, not back"],
@@ -916,7 +968,7 @@ var PLAN = {
       setup: "Use the softer ball. The checker lobs from 6 to 8 yards.",
       how: "Two fists for balls straight at you; one fist to send a ball on across.",
       checks: ["Two-fist: fists together, knuckles flat, elbows in",
-               "Punch through the bottom half, sending it high and far",
+               "Punch through the bottom half, sending it far and wide (stay below the ductwork)",
                "KEEPER! called before leaving your spot"],
       video: ["cross"] },
     smother: { name: "Smother", fund: ["onev1"],
@@ -934,7 +986,7 @@ var PLAN = {
                "Hands wide and low, chest facing the ball"],
       video: ["onev1"] },
     close: { name: "Close Down", goal: true, fund: ["onev1", "set"],
-      setup: "The checker dribbles at you from 15 to 18 yards, at walking pace, then half speed.",
+      setup: "The checker dribbles at you from the back edge of the mats (12 to 14 yards), at walking pace, then half speed.",
       how: "Move forward while the ball is off his foot. Set every time he's about to touch it. Finish with a smother, block or spread.",
       checks: ["Moves only while the ball is away from the foot",
                "Set when the attacker is about to touch or shoot",
@@ -969,8 +1021,8 @@ var PLAN = {
     claim: { name: "Claim It", goal: true, how: "8 crosses or lobs. A point for each clean claim with a loud call; the server scores for each drop or missed call." },
     highlow: { name: "High-Low", goal: true, how: "8 sequences of a cross, then a low shot. 2 points when both are clean." },
     settouch: { name: "Set at the Touch", goal: true, how: "10 dribble approaches at half speed. A point each time you're set as the attacker touches the ball." },
-    breakaway: { name: "Breakaway Battles", goal: true, how: "5 breakaways each from 18 yards at half speed. A point per stop. The attacker stays passive on any contact." },
-    wars: { name: "Keeper Wars", goal: true, how: "Two goals 15 to 18 yards apart: the kickback goal and two cones 6 yards apart. Take turns throwing (or volleying, if today allows) from in front of your own goal. Be set before every shot. First to 7 wins." }
+    breakaway: { name: "Breakaway Battles", goal: true, how: "5 breakaways each from the back edge of the mats (about 14 yards) at half speed. A point per stop. The attacker stays passive on any contact." },
+    wars: { name: "Keeper Wars", goal: true, how: "Two goals about 12 yards apart: the kickback goal at the front edge of the mats, and two cones 6 yards apart, 2 yards inside the back edge. Close the window shutters first. Take turns throwing (or volleying, if today allows) from in front of your own goal. Be set before every shot. First to 7 wins." }
   },
 
   dayTypes: {
@@ -1058,7 +1110,7 @@ var PLAN = {
         { date: "2027-01-11", type: "build", focus: "Get your body behind every ground ball.",
           feet: ["box", "2 × 8"], main: [["barrier", "2 × 6"], ["groundDive", "Squat dives, 4 each side"]], game: ["lowball", ""], dives: 12 },
         { date: "2027-01-12", type: "feet", focus: "Shuffle short, cross over long, then set.",
-          feet: ["cross", "10 each"], main: [["arc", "Depth practice: 18 yards central, 12 central, 12 wide; 3 rounds"], ["mirror", "2 × 60 seconds"]], game: ["shuffleTest", ""], dives: 4 },
+          feet: ["cross", "10 each"], main: [["arc", "Depth practice: 14 yards central (back edge), 10 central, 10 wide; 3 rounds"], ["mirror", "2 × 60 seconds"]], game: ["shuffleTest", ""], dives: 4 },
         { date: "2027-01-14", type: "groove", focus: "Collapse: drop sideways, never back.",
           feet: ["setStrike", "10 strikes"], main: [["collapse", "2 × 4 each side, hand-tossed"], ["barrier", "1 × 6"]], game: ["upsetRace", ""], dives: 16 },
         { date: "2027-01-15", type: "dive", focus: "Collapse at pace, then up and set.",
@@ -1121,7 +1173,7 @@ var PLAN = {
         { date: "2027-02-12", type: "dive", focus: "High and low in the same set.",
           feet: ["setStrike", "10 strikes"], main: [["stepdive", "Strikes, 2 × 6"], ["tip", "4 each side"]], game: ["highlow", ""], dives: 20 },
         { date: "2027-02-13", type: "check", focus: "Compare every score with last Saturday's.", film: "Film 3 take-offs from the side: one foot, knee up?",
-          game: ["wars", "Lobs allowed."], dives: 14 }
+          game: ["wars", "Lobs allowed, below the ductwork."], dives: 14 }
       ] },
     { n: 7, theme: "1v1s and Breakaways", sub: "Close down, set at the touch, make yourself big", wed: "2027-02-17",
       skill: "1v1s: 10 half-speed approaches",
@@ -1243,7 +1295,7 @@ var PLAN = {
   function goalBar(d) {
     var u = goalUses(d);
     return u.length
-      ? '<div class="goalbar goal-yes">' + GOAL_ICON(20) + '<div><strong>Set up the full-size goal before you start.</strong> Used for ' + esc(u.join(", ")) + '.</div></div>'
+      ? '<div class="goalbar goal-yes">' + GOAL_ICON(20) + '<div><strong>Set up the full-size goal before you start.</strong> Used for ' + esc(u.join(", ")) + '. <a href="#room">Where it goes</a></div></div>'
       : '<div class="goalbar goal-no">' + GOAL_ICON(20) + '<div>No goal needed today.</div></div>';
   }
   function drillHTML(id, reps, date, slot) {
@@ -1428,6 +1480,7 @@ var PLAN = {
     inp.addEventListener("change", function () { state.names[k] = inp.value.trim(); save(); renderSession(); renderProgress(); });
   });
 
+  document.getElementById("room-fig").innerHTML = (typeof DIAGRAMS !== "undefined" && DIAGRAMS.room ? DIAGRAMS.room() + KEY : "");
   document.getElementById("drill-lib").innerHTML = Object.keys(P.drills).filter(function (k) { return k !== "fixit"; }).map(libHTML).join("");
   renderLegend(); renderCalendar(); renderFundamentals(); renderSatInfo(); renderProgress(); renderVideos(); renderSession();
 })();

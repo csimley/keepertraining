@@ -414,6 +414,79 @@
     .week.is-next .badge-next { display: none; }
     a { color: inherit; text-decoration: none; }
   }
+  /* Room diagram */
+  :root {
+    --dg-mat: #eef1ea; --dg-line: #3a4540; --dg-net: #a4ada7; --dg-k: #1f6f43; --dg-kt: #ffffff;
+    --dg-c: #a66f05; --dg-ct: #ffffff; --dg-cone: #e0782a; --dg-spot: #8d958e; --dg-ball: #ffffff; --dg-ballst: #16201b;
+    --dg-sv: #16201b; --dg-no: #c0392b; --dg-rope: #d65f27; --dg-guide: #7d8780; --dg-t: #16201b; --dg-q: #5a655f;
+    --dg-arc: #1f6f43; --dg-shape: rgba(31,111,67,.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --dg-mat: #18201c; --dg-line: #c9d3cd; --dg-net: #56625b; --dg-k: #4cbc7d; --dg-kt: #0b1a12;
+      --dg-c: #e2b24c; --dg-ct: #1a1405; --dg-cone: #f08a45; --dg-spot: #7d8a83; --dg-ball: #e7ece8; --dg-ballst: #0e1311;
+      --dg-sv: #e7ece8; --dg-no: #f08a7c; --dg-rope: #f08a55; --dg-guide: #8d998f; --dg-t: #e7ece8; --dg-q: #9ba69f;
+      --dg-arc: #4cbc7d; --dg-shape: rgba(76,188,125,.22);
+    }
+  }
+  svg.dg { display: block; width: 100%; height: auto; font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; }
+  .dg-mat { fill: var(--dg-mat); }
+  .dg-net { fill: none; stroke: var(--dg-net); stroke-width: 1; stroke-dasharray: 3 3; }
+  .dg-goal { stroke: var(--dg-line); stroke-width: 5; stroke-linecap: round; }
+  .dg-goalside { fill: none; stroke: var(--dg-line); stroke-width: 4; stroke-linejoin: round; }
+  .dg-box { fill: none; stroke: var(--dg-net); stroke-width: 1; }
+  .dg-k { fill: var(--dg-k); }
+  .dg-kt { fill: var(--dg-kt); font-size: 12px; font-weight: 700; text-anchor: middle; }
+  .dg-c { fill: var(--dg-c); }
+  .dg-ct { fill: var(--dg-ct); font-size: 12px; font-weight: 700; text-anchor: middle; }
+  .dg-ghost { opacity: .35; }
+  .dg-cone { fill: var(--dg-cone); }
+  .dg-spot { fill: var(--dg-spot); }
+  .dg-ball { fill: var(--dg-ball); stroke: var(--dg-ballst); stroke-width: 1.5; }
+  .dg-mv { fill: none; stroke: var(--dg-k); stroke-width: 2; stroke-dasharray: 5 4; }
+  .dg-mk-mv { fill: var(--dg-k); }
+  .dg-cm, .dg-cmw { fill: none; stroke: var(--dg-c); stroke-width: 2; stroke-dasharray: 5 4; }
+  .dg-mk-cm { fill: var(--dg-c); }
+  .dg-sv { fill: none; stroke: var(--dg-sv); stroke-width: 1.6; }
+  .dg-mk-sv { fill: var(--dg-sv); }
+  .dg-no { fill: none; stroke: var(--dg-no); stroke-width: 1.6; stroke-dasharray: 3 3; }
+  .dg-mk-no { fill: var(--dg-no); }
+  .dg-no-t { fill: var(--dg-no) !important; }
+  .dg-rope { stroke: var(--dg-rope); stroke-width: 1.8; stroke-dasharray: 7 4; }
+  .dg-guide { stroke: var(--dg-guide); stroke-width: 1.2; stroke-dasharray: 2 4; }
+  .dg-arc { fill: none; stroke: var(--dg-arc); stroke-width: 1.5; stroke-dasharray: 2 5; opacity: .8; }
+  .dg-reach { fill: none; stroke: var(--dg-guide); stroke-width: 1.2; stroke-dasharray: 3 4; }
+  .dg-arms { stroke: var(--dg-k); stroke-width: 3; stroke-linecap: round; opacity: .6; }
+  .dg-span { stroke: var(--dg-k); stroke-width: 12; stroke-linecap: round; opacity: .25; }
+  .dg-shape { fill: var(--dg-shape); stroke: var(--dg-k); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .dg-face { fill: var(--dg-k); }
+  .dg-foot { fill: var(--dg-k); opacity: .7; }
+  .dg-set { stroke: var(--dg-k); stroke-width: 3; stroke-linecap: round; }
+  .dg-dim { fill: none; stroke: var(--dg-q); stroke-width: 1; }
+  .dg-ground { stroke: var(--dg-q); stroke-width: 1.5; }
+  .dg-fig { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  circle.dg-fig { stroke-width: 0; }
+  .dg-fig-k { stroke: var(--dg-k); }
+  circle.dg-fig-k { fill: var(--dg-k); }
+  .dg-fig-c { stroke: var(--dg-c); }
+  circle.dg-fig-c { fill: var(--dg-c); }
+  .dg-num { fill: var(--dg-t); }
+  .dg-numt { fill: var(--dg-mat); font-size: 11px; font-weight: 700; text-anchor: middle; }
+  .dg-t { fill: var(--dg-t); font-size: 12.5px; font-weight: 600; }
+  .dg-q { fill: var(--dg-q); font-weight: 400; }
+  .dg-room { fill: none; stroke: var(--dg-q); stroke-width: 1.5; }
+  .dg-window { stroke: #5aa0d8; stroke-width: 5; }
+  .dg-mblue { fill: #2d4f8f; opacity: .85; }
+  .dg-mblack { fill: #2a2f2c; opacity: .88; }
+  .dg-ring-w { fill: none; stroke: #ffffff; stroke-width: 1.5; opacity: .8; }
+  .dg-ring-r { fill: none; stroke: #e0483a; stroke-width: 1.5; }
+  .dg-column { fill: #d33a2c; stroke: #ffffff; stroke-width: 1.5; }
+  .dg-matband { fill: var(--dg-spot); opacity: .45; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dg-mblack { fill: #3b433e; } }
+  .dg-netfill { fill: var(--dg-net); opacity: .35; stroke: var(--dg-line); stroke-width: 1; stroke-dasharray: 3 3; }
+  .dg-goal-hi { stroke: var(--dg-k); stroke-width: 6; }
+  .dg-onmat { fill: #e8ece9; font-weight: 400; }
+  .room-wrap svg.dg { max-width: 560px; margin: 0 auto; }
 </style>
 </head>
 <body>
@@ -515,55 +588,22 @@
   <!-- SPACE -->
   <section id="space">
     <h2><small>Where we train</small>The Space</h2>
-    <p class="lead">The storm shelter's padded floor makes it safe to dive again and again, and with the goal on one side it leaves about 23 yards of depth, enough to serve from 6, 12 and 18 yards. The ceiling (about 25 ft) handles thrown high balls and low, driven kicks; punts and long goal kicks wait for grass in March.</p>
+    <p class="lead">The mats make it safe to dive again and again. They run the length of the room and about 14 yards from the open hardwood to the back wall, so the goal sits on the hardwood at the front edge of the mats, facing into them, and every serve comes from 14 yards or closer. Throws to targets can use the open hardwood along the length of the room. The red ductwork, lights and speakers hang well below the ceiling, so keep lobs and crosses under them; punts and long goal kicks wait for grass in March.</p>
 
     <div class="card room-wrap">
-      <svg class="room" viewBox="24 56 512 488" role="img" aria-labelledby="room-title">
-        <title id="room-title">Storm shelter layout, top view: the kickback goal on the long edge of the mats, distance marks at 6, 12 and 18 yards, five shooting spots on a 12-yard arc, and the Week 4 cords run from each post to the inside-right spot</title>
-        <rect class="s-room" x="40" y="72" width="480" height="448" rx="4"/>
-        <rect class="s-mat" x="52" y="102" width="456" height="406" rx="4"/>
-        <text class="s-quiet" x="64" y="494">Wrestling mats</text>
-        <rect class="s-net" x="203" y="80" width="154" height="22"/>
-        <line class="s-goal" x1="203" y1="102" x2="357" y2="102"/>
-        <text class="s-quiet s-small" x="280" y="96" text-anchor="middle">Kickback goal</text>
-        <path class="s-arc" d="M91 234 A230 230 0 0 0 469 234"/>
-        <line class="s-cord" x1="203" y1="102" x2="395" y2="301"/>
-        <line class="s-cord" x1="357" y1="102" x2="395" y2="301"/>
-        <line class="s-sight" x1="280" y1="102" x2="395" y2="301"/>
-        <path class="s-karc" d="M203 108 Q280 212 357 108"/>
-        <text class="s-ink" x="196" y="146" text-anchor="end">Keeper’s arc</text>
-        <circle class="s-keeper" cx="309" cy="152" r="9"/>
-        <circle class="s-spot" cx="91" cy="234" r="7"/>
-        <circle class="s-spot" cx="165" cy="301" r="7"/>
-        <circle class="s-spot" cx="280" cy="332" r="7"/>
-        <circle class="s-spot" cx="395" cy="301" r="7"/>
-        <circle class="s-spot" cx="469" cy="234" r="7"/>
-        <circle class="s-spot" cx="280" cy="217" r="7"/>
-        <circle class="s-spot" cx="280" cy="448" r="7"/>
-        <text class="s-ink" x="91" y="218" text-anchor="middle">Wide left</text>
-        <text class="s-ink" x="469" y="218" text-anchor="middle">Wide right</text>
-        <text class="s-ink" x="165" y="336" text-anchor="middle">Inside left</text>
-        <text class="s-ink" x="395" y="336" text-anchor="middle">Inside right</text>
-        <text class="s-ink" x="280" y="362" text-anchor="middle">Center, 12 yd</text>
-        <text class="s-ink" x="266" y="222" text-anchor="end">6 yd</text>
-        <text class="s-ink" x="266" y="453" text-anchor="end">18 yd</text>
-      </svg>
-      <ul class="legend">
-        <li><span class="sw sw-keeper"></span>Keeper, set on the line from ball to goal center</li>
-        <li><span class="sw sw-karc"></span>Keeper’s arc, 1 to 3 yd off the line</li>
-        <li><span class="sw sw-cord"></span>Week 4 cords, post to ball</li>
-        <li><span class="sw sw-spot"></span>Flat spot</li>
-      </ul>
+      <svg class="dg" viewBox="0 0 340 300" role="img" aria-label="Room setup, top view"><defs><marker id="rm1-mv" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="dg-mk-mv" d="M0 0L10 5L0 10z"/></marker><marker id="rm1-sv" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="dg-mk-sv" d="M0 0L10 5L0 10z"/></marker><marker id="rm1-cm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="dg-mk-cm" d="M0 0L10 5L0 10z"/></marker><marker id="rm1-no" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="dg-mk-no" d="M0 0L10 5L0 10z"/></marker></defs><rect class="dg-mat" x="1" y="1" width="338" height="298" rx="10"/><rect class="dg-room" x="8" y="8" width="324" height="284" rx="4"/><line class="dg-window" x1="92" y1="9" x2="118" y2="9"/><line class="dg-window" x1="236" y1="9" x2="262" y2="9"/><text class="dg-t dg-q" x="186" y="23" text-anchor="middle">close window shutters</text><rect class="dg-mblue" x="48" y="30" width="92" height="120"/><rect class="dg-mblack" x="140" y="30" width="92" height="120"/><rect class="dg-mblack" x="232" y="30" width="92" height="120"/><circle class="dg-ring-w" cx="94" cy="90" r="38"/><circle class="dg-ring-r" cx="186" cy="90" r="38"/><circle class="dg-ring-r" cx="278" cy="90" r="38"/><circle class="dg-column" cx="44" cy="32" r="6"/><text class="dg-t dg-q" x="14" y="23" text-anchor="start">padded column</text><rect class="dg-netfill" x="152" y="150" width="68" height="13"/><line class="dg-goal dg-goal-hi" x1="152" y1="150" x2="220" y2="150"/><g class="dg-kg"><circle class="dg-k" cx="186" cy="137" r="11"/><text class="dg-kt" x="186" y="141.5">K</text></g><circle class="dg-spot" cx="104" cy="102" r="5"/><circle class="dg-spot" cx="138" cy="68" r="5"/><circle class="dg-spot" cx="186" cy="55" r="5"/><circle class="dg-spot" cx="234" cy="68" r="5"/><circle class="dg-spot" cx="268" cy="102" r="5"/><path class="dg-arc" d="M104 102A95 95 0 0 1 268 102"/><circle class="dg-spot" cx="186" cy="98" r="5"/><text class="dg-t dg-onmat" x="194" y="102" text-anchor="start">6 yd</text><text class="dg-t dg-onmat" x="194" y="44" text-anchor="start">back edge, 14 yd</text><text class="dg-t dg-onmat" x="256" y="140" text-anchor="start">mats</text><text class="dg-t" x="186" y="186" text-anchor="middle">goal on the hardwood, posts at the</text><text class="dg-t" x="186" y="201" text-anchor="middle">mat edge, open side facing the mats</text><text class="dg-t dg-q" x="186" y="238" text-anchor="middle">open hardwood: warm-up, Shuffle Test, throws</text><text class="dg-t dg-no-t" x="186" y="254" text-anchor="middle">no dives here</text><text class="dg-t dg-q" x="186" y="282" text-anchor="middle">not to scale</text></svg>
+      <p style="margin:12px 0 0;font-size:15px;color:var(--muted)">Top view, not to scale. K is the keeper; the gray spots are the 6-yard mark and five shooting spots on an arc 10 to 12 yards out.</p>
     </div>
 
     <div class="two-col">
       <div class="card">
         <h3>Setup</h3>
         <ul>
-          <li><strong>Goal:</strong> kickback goal along the long edge of the mats, base just off the mat or on a protective layer. Weight or anchor it so a keeper landing near a post can't tip it; pad the posts if you can.</li>
+          <li><strong>Goal:</strong> on the open hardwood in front of the black mat next to the blue one, centered on its red circle, with the posts right at the front edge of the mats and the open side facing into them. Never on the mats. Weigh the base down so it can't slide or tip, and pad the posts if you can.</li>
+          <li><strong>The goal line is the mat edge:</strong> keepers start every rep at least a step in front of it, so nothing carries them back off the mat.</li>
           <li><strong>Before the goal arrives:</strong> two tall cones or poles 8 yards apart work as posts for everything except crossbar work.</li>
-          <li><strong>Markers:</strong> flat spots, not tape, unless the wrestling coach is fine with tape on the mats.</li>
-          <li><strong>Walls:</strong> missed shots come back fast off concrete. Spare balls in a bag beside the server; nobody stands behind the net.</li>
+          <li><strong>Markers:</strong> flat spots, not tape, unless the wrestling coach is fine with tape on the mats. Mark 6 and 14 yards (the back edge) straight out, plus five shooting spots on an arc 10 to 12 yards out.</li>
+          <li><strong>Walls and windows:</strong> close the window shutters before shooting. Spare balls in a bag beside the server; nobody stands behind the net. Keep shots and serves away from the padded column at the corner of the blue mat, the stacked mats and the exit doors.</li>
         </ul>
       </div>
       <div class="card">
@@ -629,7 +669,7 @@
     <div class="two-col">
       <div class="card">
         <h3>Hands, then volleys, then strikes</h3>
-        <p style="margin:0;font-size:16px">Start every new save served by hand from 5 to 8 yards so placement is exact. Move to volleys from the hands at 8 to 12 yards, then struck balls at 12 to 18 yards, once about 8 of 10 reps are technically clean at the current level.</p>
+        <p style="margin:0;font-size:16px">Start every new save served by hand from 5 to 8 yards so placement is exact. Move to volleys from the hands at 8 to 12 yards, then struck balls at 12 to 14 yards (the back edge of the mats), once about 8 of 10 reps are technically clean at the current level.</p>
       </div>
       <div class="card">
         <h3>Dive volume and rest</h3>
@@ -730,7 +770,7 @@
           <li><div class="block-time b2">10<small>min</small></div><div><h4>Footwork and positioning <span>&middot; Shuffle or cross over</span></h4><ul>
             <li>Rule: shuffle for short moves, under about 3 yards. For longer ones, a crossover step, then shuffle into a set.</li>
             <li>Cone patterns: 2 shuffles and set; 1 crossover, 1 shuffle and set. 4 reps each direction.</li>
-            <li>Starting depth: call out ball positions (18 yards central, 12 central, 12 wide). The keeper starts farther off the line when the ball is far and central, about 2 to 3 yards at 18, and closer as it gets nearer or wider.</li></ul></div></li>
+            <li>Starting depth: call out ball positions (14 yards central at the back edge, 10 central, 10 wide). The keeper starts farther off the line when the ball is far and central, about 2 yards at 14, and closer as it gets nearer or wider.</li></ul></div></li>
           <li><div class="block-time b3">15<small>min</small></div><div><h4>Save technique <span>&middot; Getting down</span></h4><ul>
             <li>Barriers: ground balls rolled at him and a yard to either side. Shuffle behind the line of the ball, then long barrier or straight-leg pick-up. 2 &times; 6.</li>
             <li>Squat dives: from a low crouch, ball rolled or tossed low 1 to 2 yards to the side. 2 &times; 4 each side.</li>
@@ -856,7 +896,7 @@
             <li>Near-post shots must be held or parried wide around the post. Nothing beats him at the near post.</li>
             <li>With a second keeper, one shoots while the other works, swapping each spot.</li></ul></div></li>
           <li><div class="block-time b4">8<small>min</small></div><div><h4>Distribution <span>&middot; Save, then release</span></h4><ul>
-            <li>Serve a catchable shot; he catches, scans, and releases within 3 seconds to whichever target the coach points at. Targets at about 10, 18 and 23 yards call for a roll, sidearm or overarm throw.</li>
+            <li>Serve a catchable shot; he catches, scans, and releases within 3 seconds to whichever target the coach points at. Targets at about 10, 18 and 23 yards, set out to the sides along the length of the room, call for a roll, sidearm or overarm throw.</li>
             <li>10 reps. Cue: catch, look, release.</li></ul></div></li>
           <li><div class="block-time b5">4<small>min</small></div><div><h4>Finisher <span>&middot; Beat the Angle</span></h4><ul>
             <li>Shoot from random spots. He scores a point for each save and another for being on the arc and set as the ball is struck; the shooter scores for each goal.</li></ul></div></li>
@@ -965,9 +1005,9 @@
             <li>High catches: lob balls straight at him; he jumps and catches with a W at the top of the jump. 2 &times; 8.</li></ul></div></li>
           <li><div class="block-time b2">10<small>min</small></div><div><h4>Footwork and positioning <span>&middot; Starting spot and the drop step</span></h4><ul>
             <li>Crosses from wide: he starts a yard or two off the line, slightly back from the near post toward the middle of the goal, body open to the field. Throw crosses from each side; he calls "Keeper!" early and attacks the ball.</li>
-            <li>Tip over the bar: lob from 10 yards over his head. Drop step, cross over, and push the ball up and over with the hand on the ball's side. 2 &times; 4 each side.</li></ul></div></li>
+            <li>Tip over the bar: he starts 2 steps off the line so the drop step stays on the mat; lob from 10 yards over his head. Drop step, cross over, and push the ball up and over with the hand on the ball's side. 2 &times; 4 each side.</li></ul></div></li>
           <li><div class="block-time b3">15<small>min</small></div><div><h4>Save technique <span>&middot; Claim it</span></h4><ul>
-            <li>Crosses by hand: throw high arcs from wide into the 6-yard area. One-foot take-off, protective knee up, W catch at the highest point, ball pulled into the chest on landing. 3 &times; 6, both sides.</li>
+            <li>Crosses by hand: throw arcs from wide into the 6-yard area, peaking below the ductwork. One-foot take-off, protective knee up, W catch at the highest point, ball pulled into the chest on landing. 3 &times; 6, both sides.</li>
             <li>Punching: a second keeper holds a blocking pad as passive traffic. Two fists to send it back high and far; one fist to continue the ball's path when he can't get square. 2 &times; 4.</li>
             <li>Traffic stays passive. The mats make landings soft, not collisions.</li></ul></div></li>
           <li><div class="block-time b4">8<small>min</small></div><div><h4>Distribution <span>&middot; Back-pass and first touch</span></h4><ul>
@@ -1023,7 +1063,7 @@
             <li>Mat movement, then quick hands: hand-volleys from 4 to 5 yards, 2 &times; 10.</li>
             <li>Smother intro: ball rolled at his feet from 3 yards. Hands lead, body side-on, head behind the hands, wrap the ball. 6 reps.</li></ul></div></li>
           <li><div class="block-time b2">10<small>min</small></div><div><h4>Footwork and positioning <span>&middot; Close down, then set</span></h4><ul>
-            <li>The coach dribbles at him from 18 yards. He moves forward while the ball is away from the attacker's foot and sets every time the attacker is about to touch or shoot.</li>
+            <li>The coach dribbles at him from the back edge of the mats, about 14 yards. He moves forward while the ball is away from the attacker's foot and sets every time the attacker is about to touch or shoot.</li>
             <li>Walk it through, then 50 percent speed. 6 reps.</li>
             <li>Come or stay: go if he can win the ball before the attacker's next touch; otherwise stay big and set.</li></ul></div></li>
           <li><div class="block-time b3">15<small>min</small></div><div><h4>Save technique <span>&middot; Smother, block, spread</span></h4><ul>
@@ -1035,7 +1075,7 @@
           <li><div class="block-time b4">8<small>min</small></div><div><h4>Distribution <span>&middot; Win it and go</span></h4><ul>
             <li>After he wins a 1v1, he releases a sidearm or overarm throw to a target within 2 seconds to start the counter. 10 reps.</li></ul></div></li>
           <li><div class="block-time b5">4<small>min</small></div><div><h4>Finisher <span>&middot; Breakaway Battles</span></h4><ul>
-            <li>5 breakaways from 18 yards; he scores a point for every stop.</li></ul></div></li>
+            <li>5 breakaways from the back edge of the mats; he scores a point for every stop.</li></ul></div></li>
         </ol>
         <p class="takehome">Take-home cue: <strong>BLOCK</strong></p>
         <div class="homework">
