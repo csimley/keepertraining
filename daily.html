@@ -334,10 +334,10 @@
     <p class="lead">Every dive lands on the mats. On goal days, the goal sits on the hardwood at the front edge of the mats with its open side facing into them.</p>
     <div class="card" style="padding:16px"><figure class="dgfig" id="room-fig" style="margin:0"></figure></div>
     <ol class="card rules" style="margin-top:12px">
-      <li><strong>Goal spot.</strong> Set it on the open hardwood in front of the black mat next to the blue one, centered on that mat's red circle, with the posts right at the front edge of the mats and the open side facing into them. Never on the mats.</li>
+      <li><strong>Goal spot.</strong> Set it on the open hardwood at the front edge of the black mat, with the post nearest the blue mat 2 feet past the seam where the two mats meet. The posts sit right at the mat edge and the open side faces into the mats. Never on the mats. This leaves about 17 feet of mat past the far post and puts all five shooting spots on the mats.</li>
       <li><strong>Weigh it down.</strong> Put sandbags or the goal's weight bags on the base so it can't slide on the hardwood.</li>
       <li><strong>The goal line is the mat edge.</strong> Start every rep at least a step in front of it. Anything that would carry you back off the mat is a goal, not a save.</li>
-      <li><strong>About 14 yards of mat.</strong> The mats run about 14 yards from the front edge to the back wall, so every serve and shot in the plan comes from the back edge or closer.</li>
+      <li><strong>14 yards of mat.</strong> The black mat is 42 feet (14 yards) deep and the blue mat 41 feet, so every serve and shot in the plan comes from the back edge or closer.</li>
       <li><strong>Hardwood is for feet and throws.</strong> Warm-up lengths and throwing work can go on the open hardwood. Do the Shuffle Test on the same surface every time (the hardwood is best). Every dive, and any catch that could turn into one, stays on the mats.</li>
       <li><strong>Stay below the ducts.</strong> The red ductwork, lights and speakers hang well below the ceiling. Keep lobs, crosses and punches under them, and punch for distance, not height.</li>
       <li><strong>Close the window shutters</strong> before any shooting or Keeper Wars.</li>
@@ -691,24 +691,27 @@ var DIAGRAMS = (function () {
       t(170, 240, "1 angled shot · 2 up and set · 3 cross", "middle", "dg-q") + t(170, 255, "4 throw to a target · 5 half-speed breakaway", "middle", "dg-q");
   }); };
 
-  D.room = function () { return svg(340, 300, "Room setup, top view", function (id) {
-    var gx = 186, gy = 150;
-    var o = '<rect class="dg-room" x="8" y="8" width="324" height="284" rx="4"/>' +
-      '<line class="dg-window" x1="92" y1="9" x2="118" y2="9"/><line class="dg-window" x1="236" y1="9" x2="262" y2="9"/>' +
-      t(186, 23, "close window shutters", "middle", "dg-q") +
-      '<rect class="dg-mblue" x="48" y="30" width="92" height="120"/><rect class="dg-mblack" x="140" y="30" width="92" height="120"/><rect class="dg-mblack" x="232" y="30" width="92" height="120"/>' +
-      '<circle class="dg-ring-w" cx="94" cy="90" r="38"/><circle class="dg-ring-r" cx="186" cy="90" r="38"/><circle class="dg-ring-r" cx="278" cy="90" r="38"/>' +
-      '<circle class="dg-column" cx="44" cy="32" r="6"/>' + t(14, 23, "padded column", "start", "dg-q") +
-      '<rect class="dg-netfill" x="' + (gx - 34) + '" y="' + gy + '" width="68" height="13"/><line class="dg-goal dg-goal-hi" x1="' + (gx - 34) + '" y1="' + gy + '" x2="' + (gx + 34) + '" y2="' + gy + '"/>' +
+  D.room = function () { return svg(340, 300, "Room setup, top view, mats to scale", function (id) {
+    // 3.4 px per foot. Blue 36 x 41 ft, black 43 x 42 ft, front edges aligned at y=172.
+    var gx = 210, gy = 172;
+    return '<rect class="dg-room" x="8" y="8" width="324" height="284" rx="4"/>' +
+      '<line class="dg-window" x1="88" y1="9" x2="114" y2="9"/><line class="dg-window" x1="222" y1="9" x2="248" y2="9"/>' +
+      t(186, 21, "close window shutters", "middle", "dg-q") +
+      '<rect class="dg-mblue" x="40" y="33" width="122" height="139"/><rect class="dg-mblack" x="162" y="29" width="146" height="143"/>' +
+      '<circle class="dg-ring-w" cx="101" cy="102" r="46"/><circle class="dg-ring-r" cx="235" cy="100" r="48"/><circle class="dg-ring-r" cx="235" cy="100" r="13"/>' +
+      '<circle class="dg-column" cx="36" cy="30" r="6"/>' + t(14, 21, "padded column", "start", "dg-q") +
+      t(46, 157, "blue mat", "start", "dg-onmat") + t(46, 169, "36 × 41 ft", "start", "dg-onmat") +
+      t(303, 152, "black mat", "end", "dg-onmat") + t(303, 165, "43 × 42 ft", "end", "dg-onmat") +
+      '<path class="dg-arc" d="M113 116A112 112 0 0 1 307 116"/>' +
+      spot(113, 116) + spot(154, 75) + spot(210, 60) + spot(266, 75) + spot(307, 116) +
+      spot(210, 111) + t(218, 115, "6 yd", "start", "dg-onmat") + t(218, 44, "back edge, 14 yd", "start", "dg-onmat") +
+      '<rect class="dg-netfill" x="169" y="' + gy + '" width="82" height="13"/><line class="dg-goal dg-goal-hi" x1="169" y1="' + gy + '" x2="251" y2="' + gy + '"/>' +
       K(gx, gy - 13) +
-      spot(104, 102) + spot(138, 68) + spot(186, 55) + spot(234, 68) + spot(268, 102) +
-      '<path class="dg-arc" d="M104 102A95 95 0 0 1 268 102"/>' +
-      spot(186, 98) + t(194, 102, "6 yd", "start", "dg-onmat") + t(194, 44, "back edge, 14 yd", "start", "dg-onmat") + t(256, 140, "mats", "start", "dg-onmat") +
-      t(186, 186, "goal on the hardwood, posts at the", "middle") + t(186, 201, "mat edge, open side facing the mats", "middle") +
-      t(186, 238, "open hardwood: warm-up, Shuffle Test, throws", "middle", "dg-q") +
-      t(186, 254, "no dives here", "middle", "dg-no-t") +
-      t(186, 282, "not to scale", "middle", "dg-q");
-    return o;
+      '<path class="dg-dim" d="M162 190V196M162 193H169M169 190V196"/>' + t(156, 197, "post 2 ft past the seam", "end", "dg-q") +
+      t(186, 218, "goal on the hardwood, posts at the", "middle") + t(186, 233, "mat edge, open side facing the mats", "middle") +
+      t(186, 256, "open hardwood: warm-up, Shuffle Test, throws", "middle", "dg-q") +
+      t(186, 271, "no dives here", "middle", "dg-no-t") +
+      t(186, 287, "mats drawn to their measured size; room not to scale", "middle", "dg-q");
   }); };
 
   D.wars = function () { return svg(340, 230, "Keeper Wars setup", function (id) {
