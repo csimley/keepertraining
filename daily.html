@@ -619,26 +619,40 @@ var DIAGRAMS = (function () {
 
   D.groundDive = function () { return svg(340, 230, "Ground-Up Dives setup", function (id) {
     return t(170, 26, "levels: seated, kneeling, squat, half-kneeling", "middle", "dg-q") +
+      rope(104, 106, 250, 106) + t(256, 110, "rope", "start", "dg-q") +
       reach(150, 92, 38) + K(150, 92) + t(150, 148, "his reach", "middle", "dg-q") +
-      ball(212, 86) + mv(id, "M164 88L202 86") + t(224, 74, "just outside", "start") + t(224, 89, "his reach", "start") +
-      sv(id, "M156 184L208 96") + dimV(96, 92, 196, "3–4 yd", "left") +
-      C(150, 196) + t(168, 214, "tosses to the side", "start", "dg-q");
+      ball(212, 116) + mv(id, "M164 96L202 112") + t(224, 74, "just outside", "start") + t(224, 89, "his reach", "start") +
+      sv(id, "M156 184L208 126") + dimV(96, 92, 196, "3–4 yd", "left") +
+      C(150, 196) + t(168, 214, "ball lands ahead of the rope", "start", "dg-q");
+  }); };
+
+  D.fallfwd = function () { return svg(340, 230, "Fall Forward setup", function (id) {
+    var g = 176;
+    return t(170, 26, "start on the knees, later from a squat", "middle", "dg-q") + ground(20, 320, g) +
+      '<g class="dg-ghost">' + fig(80, g, 1, "kneel") + '</g>' +
+      '<circle class="dg-fig dg-fig-k" cx="160" cy="' + (g - 11) + '" r="9"/>' +
+      '<path class="dg-fig dg-fig-k" d="M84 ' + (g - 3) + 'L120 ' + (g - 6) + 'L150 ' + (g - 9) + 'M152 ' + (g - 14) + 'L180 ' + (g - 13) + '"/>' +
+      ball(190, g - 7) + mv(id, "M94 100Q136 96 152 146") + t(142, 84, "hips forward, hands first") +
+      no(id, "M64 128H30") + t(22, 116, "not back", "start", "dg-no-t") +
+      fig(300, g, -1, "stand", "dg-fig-c") + sv(id, "M284 150Q240 150 198 166") + t(300, 74, "checker", "middle", "dg-q") +
+      dimH(82, 190, 198, "1–2 yd", 214);
   }); };
 
   D.collapse = function () { return svg(340, 230, "Collapse Dives setup", function (id) {
     return reach(170, 78, 30) + K(170, 78) + t(122, 62, "one step", "end", "dg-q") +
-      ball(194, 98) + mv(id, "M182 84L190 92") + t(214, 98, "drop sideways", "start") +
+      rope(124, 92, 222, 92) + t(228, 84, "rope at his toes", "start", "dg-q") +
+      ball(194, 102) + mv(id, "M182 84L190 94") + t(214, 108, "drop sideways", "start") + t(214, 122, "and forward", "start") +
       no(id, "M170 62V34") + t(180, 36, "not back", "start", "dg-no-t") +
-      sv(id, "M176 184L192 108") + dimV(98, 78, 196, "5–6 yd", "left") +
+      sv(id, "M176 184L192 112") + dimV(98, 78, 196, "5–6 yd", "left") +
       C(170, 196) + ball(152, 202) + t(190, 206, "low, within a step", "start", "dg-q");
   }); };
 
   D.stepdive = function () { return svg(340, 230, "Step and Dive setup", function (id) {
-    return reach(140, 72, 34) + K(140, 72) +
+    return rope(72, 86, 262, 86) + t(66, 90, "rope", "end", "dg-q") + reach(140, 72, 34) + K(140, 72) +
       '<ellipse class="dg-foot" cx="170" cy="96" rx="7" ry="4" transform="rotate(35 170 96)"/>' +
       mv(id, "M150 80L164 92") + t(116, 118, "1. step forward", "middle") + t(116, 132, "on the diagonal", "middle") +
       mv(id, "M178 96L228 92") + ball(240, 92) + t(232, 76, "2. dive, ground it", "middle") +
-      t(262, 118, "1–2 yd outside", "middle", "dg-q") + t(262, 132, "his reach", "middle", "dg-q") +
+      t(274, 118, "1–2 yd outside", "middle", "dg-q") + t(274, 132, "his reach", "middle", "dg-q") +
       no(id, "M128 58L110 40") + t(24, 24, "not back or sideways", "start", "dg-no-t") +
       sv(id, "M150 184L234 100") + C(140, 196) +
       t(170, 224, "toss 6 yd, volley 10 yd, strike 12–14 yd", "middle", "dg-q");
@@ -709,9 +723,10 @@ var DIAGRAMS = (function () {
   }); };
 
   D.block = function () { return svg(340, 230, "Block Shape setup", function (id) {
-    return '<line class="dg-span" x1="122" y1="94" x2="218" y2="94"/>' + K(170, 80) +
-      t(170, 46, "one knee down, other foot planted,") + t(170, 61, "hands wide and low") +
-      sv(id, "M164 184L130 102") + sv(id, "M176 184L210 102") +
+    return rope(100, 92, 240, 92) + t(94, 96, "rope", "end", "dg-q") +
+      '<line class="dg-span" x1="122" y1="102" x2="218" y2="102"/>' + K(170, 80) +
+      t(170, 46, "drop forward: knee on or past the rope,") + t(170, 61, "other foot planted, hands wide and low") +
+      sv(id, "M164 184L130 110") + sv(id, "M176 184L210 110") +
       dimV(268, 80, 196, "4–6 yd") +
       C(170, 196) + t(150, 216, "shoots low to either side", "end", "dg-q");
   }); };
@@ -797,11 +812,17 @@ var PLAN = {
   // The fundamentals, each with what to check on every rep.
   fundamentals: [
     { id: "set", name: "The Set", cue: "SET", use: "Every shot, every serve.",
-      checks: ["Feet shoulder-width, weight on the balls of the feet, heels light",
+      checks: ["Feet shoulder-width, weight on the balls of the feet, heels just off the ground",
                "Knees bent, chest over the toes, head still and level",
                "Hands out front about waist height, palms toward the ball",
                "Feet still, not hopping or drifting, as the striker's foot hits the ball"],
       video: ["set", "foot"] },
+    { id: "lean", name: "Weight Forward", cue: "NOSE OVER TOES", use: "Every set and every save.",
+      checks: ["Heels just off the ground, weight on the balls of the feet (a sheet of paper slides under the heels)",
+               "Nose over toes: shoulders ahead of the hips, chest over the knees",
+               "Every save goes forward: catch in front, dive forward on a diagonal, drop toward the ball to block",
+               "Finish in front of where you started, never behind it"],
+      video: ["set", "dives4"] },
     { id: "shuffle", name: "Shuffle", cue: "SHUFFLE", use: "Moving up to about 3 yards.",
       checks: ["Lead with the foot on the side you're moving toward",
                "Feet never cross or click together; short, sharp steps",
@@ -825,10 +846,10 @@ var PLAN = {
     { id: "low", name: "Low Balls: Scoop and Barrier", cue: "BARRIER", use: "Ground balls at or near you.",
       checks: ["Feet move first so the body is behind the ball's line",
                "Scoop: feet close together. Barrier: down knee next to the other heel, no gap",
-               "Pinkies together, scoop the ball up into the chest"],
+               "Pinkies together, chest over the ball, scoop it up into the chest"],
       video: ["catch"] },
     { id: "collapse", name: "Collapse Dive", cue: "GROUND IT", use: "Low balls within a step.",
-      checks: ["The near leg gives way so you drop sideways, never backward",
+      checks: ["The near leg gives way so you drop sideways and slightly forward, never backward",
                "Bottom hand behind the ball, top hand on top",
                "Ball lands first, then hip, then shoulder; never stomach or elbow"],
       video: ["dives4"] },
@@ -865,19 +886,19 @@ var PLAN = {
     { id: "onev1", name: "1v1s", cue: "BLOCK", use: "An attacker running at you.",
       checks: ["Move while the ball is away from the attacker's foot; set when he's about to touch it",
                "Smother: hands lead, head behind the hands",
-               "Block: one knee down, other foot planted, hands wide and low"],
+               "Block: drop forward onto one knee toward the ball, other foot planted, hands wide and low"],
       video: ["onev1"] }
   ],
 
   drills: {
-    setStrike: { name: "Set on the Strike", fund: ["set", "shuffle"],
+    setStrike: { name: "Set on the Strike", fund: ["set", "lean", "shuffle"],
       setup: "Two cones 3 yards apart. The checker stands 8 yards out with a ball.",
       how: "Shuffle cone to cone. The checker swings a leg to fake a strike or rolls a real serve. Be set, feet still, as the foot comes through, and save any real serve.",
       checks: ["Feet still and planted as the foot hits the ball (no hop, no drift)",
-               "Set shape: feet shoulder-width, chest over toes, hands out front",
+               "Set shape: heels just off the mat, chest over toes, hands out front",
                "No crossed or clicking feet between the cones"],
       video: ["set", "foot"] },
-    box: { name: "Move and Set", fund: ["shuffle", "arc", "set"],
+    box: { name: "Move and Set", fund: ["shuffle", "arc", "set", "lean"],
       setup: "Two cones 8 yards apart at the goal spot for posts (or the goal, if it's already up). Six flat markers: three 8 yards out and three 12 yards out, at left, center and right (6 yards either side of center). The checker has one ball.",
       how: "Start set on the line from the ball to the goal's center. The checker dribbles to any marker, in random order. Move while the ball moves: shuffle for a short move, cross over then shuffle for a long one, step up when the ball goes far and central, drop step back when it comes closer or goes wide. At the marker he takes one touch to set up the shot. Be set, feet still, as his plant foot lands, then catch the serve and throw it back. Hand-volleys at first; side-foot shots once the set is on time every rep. Keep every serve catchable: this is a footwork block, not diving.",
       checks: ["On the line from the ball to the goal's center, at the right depth (farther off the line when the ball is far and central)",
@@ -947,33 +968,40 @@ var PLAN = {
                "Right shape for the height",
                "Held first time"],
       video: ["catch", "set"] },
-    barrier: { name: "Barrier Shuffle", fund: ["low", "shuffle"],
+    barrier: { name: "Barrier Shuffle", fund: ["low", "shuffle", "lean"],
       setup: "The checker 6 yards away, rolling balls.",
       how: "Rolls straight at you and a yard to either side. Shuffle behind the line of the ball, then barrier (one knee down) or straight-leg scoop.",
       checks: ["Body behind the ball's line before going down",
                "Barrier: down knee next to the other heel, no gap (scoop: feet close together)",
-               "Pinkies together, ball scooped into the chest"],
+               "Pinkies together, chest over the ball, scooped into the chest"],
       video: ["catch"] },
-    groundDive: { name: "Ground-Up Dives", fund: ["collapse", "stepdive"],
-      setup: "On the mats. The checker 3 to 4 yards away.",
-      how: "Ball tossed just outside your reach to the side. Work up the levels: seated, kneeling, squat (low crouch), half-kneeling (one knee up).",
-      checks: ["Hands lead: bottom hand behind the ball, top hand on top",
+    groundDive: { name: "Ground-Up Dives", fund: ["collapse", "stepdive", "lean"],
+      setup: "On the mats. Lay a jump rope flat beside you, level with your knees. The checker 3 to 4 yards away.",
+      how: "Ball tossed just outside your reach to the side and a little in front. Fall toward it and forward, so it lands ahead of the rope. Work up the levels: seated, kneeling, squat (low crouch), half-kneeling (one knee up).",
+      checks: ["Hands lead out in front: bottom hand behind the ball, top hand on top; ball lands ahead of the rope",
                "Ball lands first, then hip, then shoulder; never stomach or elbow",
                "Ball pinned to the mat, eyes on it"],
       video: ["divep"] },
-    collapse: { name: "Collapse Dives", fund: ["collapse", "upset"],
-      setup: "The checker 5 to 6 yards away. Low balls within a step of you.",
-      how: "From the set, let the near leg give way so the body drops straight to the side. Hand toss first, then hand-volleys.",
-      checks: ["Drops sideways, not backward, with no step back",
+    fallfwd: { name: "Fall Forward", fund: ["lean", "upset"],
+      setup: "On the mats. Start on both knees with the checker 3 yards in front. Later, start from a squat.",
+      how: "The checker rolls or bounces a ball 1 to 2 yards in front of you. Push your hips forward and fall onto it, hands first, pinning it to the mat out in front of your head. Then up and set. Never rock back onto your heels before you go.",
+      checks: ["Hips drive forward first; no rocking back onto the heels",
+               "Hands land first and pin the ball in front of the head",
+               "Chest lands softly behind the hands, chin up, then up and set"],
+      video: ["divep", "set"] },
+    collapse: { name: "Collapse Dives", fund: ["collapse", "lean", "upset"],
+      setup: "A jump rope flat on the mat at your toes. The checker 5 to 6 yards away. Low balls within a step of you, a little in front.",
+      how: "From the set, let the near leg give way so the body drops to the side and slightly forward. The ball and your hands land ahead of the rope. Hand toss first, then hand-volleys.",
+      checks: ["Drops sideways and slightly forward, never backward; ball lands ahead of the rope",
                "Hands behind and on top of the ball",
                "Ball, hip, shoulder land in that order, then UP AND SET"],
       video: ["dives4"] },
-    stepdive: { name: "Step and Dive", fund: ["stepdive"],
-      setup: "The checker 6 yards away for tosses, 10 yards for volleys, 12 to 14 yards for strikes.",
+    stepdive: { name: "Step and Dive", fund: ["stepdive", "lean"],
+      setup: "A jump rope flat on the mat at your toes. The checker 6 yards away for tosses, 10 yards for volleys, 12 to 14 yards for strikes.",
       how: "From the set, the serve goes 1 to 2 yards outside your reach at hip height. Power step and dive. Level 0 is a shadow step, then step-and-catch with no dive.",
       checks: ["Near foot steps forward on a diagonal toward the ball, not sideways or back",
                "Hands lead and meet the ball in front of the body",
-               "Lands on the side and grounds it: ball, hip, shoulder"],
+               "Lands on the side ahead of the rope and grounds it: ball, hip, shoulder"],
       video: ["divep", "dives4"] },
     upset: { name: "Up and Set", fund: ["upset", "set"],
       setup: "The checker 6 yards away.",
@@ -982,8 +1010,8 @@ var PLAN = {
                "Facing the ball while rising",
                "Set, feet still, before the serve"],
       video: ["getup", "set"] },
-    double: { name: "Double Save", fund: ["collapse", "upset", "parry"],
-      setup: "The checker holds two balls, 6 to 8 yards away.",
+    double: { name: "Double Save", fund: ["collapse", "lean", "upset", "parry"],
+      setup: "A jump rope flat on the mat at your toes. The checker holds two balls, 6 to 8 yards away. Both saves land ahead of the rope.",
       how: "Ball 1 goes low to one side. As you land, ball 2 goes to the other side or higher.",
       checks: ["First save: right technique, grounded or parried wide",
                "Up and set before the second serve",
@@ -1024,21 +1052,21 @@ var PLAN = {
                "Punch through the bottom half, sending it far and wide (stay below the ductwork)",
                "KEEPER! called before leaving your spot"],
       video: ["cross"] },
-    smother: { name: "Smother", fund: ["onev1"],
+    smother: { name: "Smother", fund: ["onev1", "lean"],
       setup: "The checker 3 yards away, rolling at your feet. Start kneeling, then standing.",
       how: "Go to the ball and wrap it up.",
-      checks: ["Hands lead to the ball",
+      checks: ["Hips drive forward and hands lead to the ball; no sitting back first",
                "Head behind the hands, never leading with the head",
                "Body side-on, ball wrapped and held"],
       video: ["onev1"] },
-    block: { name: "Block Shape (K Save)", fund: ["onev1"],
-      setup: "The checker 4 to 6 yards away, rolling or striking low to either side.",
-      how: "Stay up until the shot, then drop to one knee with the other foot planted and hands wide and low. On a called \"Spread,\" go long and wide, chest facing the ball.",
-      checks: ["Stays up and set until the shot",
-               "Down knee and planted foot cover the ground, no gap",
+    block: { name: "Block Shape (K Save)", fund: ["onev1", "lean"],
+      setup: "A jump rope flat on the mat at your toes. The checker 4 to 6 yards away, rolling or striking low to either side.",
+      how: "Stay up and leaning forward until the shot, then drop forward toward the ball: the down knee lands on or past the rope, the other foot planted, hands wide and low. On a called \"Spread,\" go long and wide toward the ball, chest facing it.",
+      checks: ["Stays up, set and leaning forward until the shot",
+               "Drops forward: down knee lands on or past the rope, no gap under the body",
                "Hands wide and low, chest facing the ball"],
       video: ["onev1"] },
-    close: { name: "Close Down", goal: true, fund: ["onev1", "set"],
+    close: { name: "Close Down", goal: true, fund: ["onev1", "set", "lean"],
       setup: "The checker dribbles at you from the back edge of the mats (12 to 14 yards), at walking pace, then half speed.",
       how: "Move forward while the ball is off his foot. Set every time he's about to touch it. Finish with a smother, block or spread.",
       checks: ["Moves only while the ball is away from the foot",
@@ -1068,6 +1096,7 @@ var PLAN = {
     lowball: { name: "Low Ball Game", how: "10 rolls and skidders to random sides. A point for each clean barrier or scoop." },
     rebound: { name: "Rebound Round", how: "Two-ball sequences: 2 points for saving both cleanly, 1 for one." },
     threeball: { name: "Three-Ball Ladder", how: "Low left, mid right, high center, served quickly in a row. Recover and set between each. 3 rounds; count clean saves." },
+    line: { name: "Beat the Line", how: "A jump rope flat on the mat at your toes. 10 serves at random heights and sides, within the save range for the week. A point for each save that's held and finishes in front of the rope; the server scores a point for any save that ends behind it, even if you held the ball." },
     nearpost: { name: "Near Post Lock", goal: true, how: "10 shots from wide angles. A point per save; a near-post goal costs 3 points." },
     angle: { name: "Beat the Angle", goal: true, how: "10 shots from random spots. A point for a save, another for being set on the line as the ball is struck. The shooter scores a point for each goal." },
     wide: { name: "Wide Only", how: "10 parry reps. A point only when the ball ends up outside the post line." },
@@ -1083,15 +1112,16 @@ var PLAN = {
     feet:   { name: "Feet and Angles", day: "Tuesday",  what: "Footwork, positioning and set timing. Light diving before Wednesday.", cap: "up to 8 dives" },
     groove: { name: "Groove",         day: "Thursday", what: "Fix what Coach flagged Wednesday; standing technique at quality pace.", cap: "up to 16 dives" },
     dive:   { name: "Dive",           day: "Friday",   what: "The week's save at game pace, plus recovery.", cap: "up to 26 dives" },
-    check:  { name: "Saturday Check", day: "Saturday", what: "The same four tests every week, film 3 reps, then Keeper Wars.", cap: "up to 18 dives" }
+    check:  { name: "Saturday Check", day: "Saturday", what: "The same four tests every week, film 3 reps and check the heels on each one, then Keeper Wars.", cap: "up to 18 dives" }
   },
 
   warmup: ["Two lengths of the mats each: shuffle, carioca, skips with arm circles",
            "5 inchworms, 6 hip switches (90/90), wrist and finger circles",
-           "20 quick catches each from 3 yards at mixed heights"],
+           "Heel check: hold your set 3 × 10 seconds while the checker slides a sheet of paper under your heels. If it won't slide, you're back on your heels",
+           "20 quick catches each from 3 yards at mixed heights, caught out in front with your nose over your toes"],
 
   saturday: [
-    { name: "Set on the Strike", how: "10 serves; the checker fakes or strikes at random. Clean = set and still at the strike, in shape, and saves any real ball.", score: "out of 10" },
+    { name: "Set on the Strike", how: "10 serves; the checker fakes or strikes at random. Clean = set and still at the strike, heels off the mat, in shape, and saves any real ball.", score: "out of 10" },
     { name: "Shuffle Test", how: "Cones 8 yards apart, 30 seconds, near-hand touches. Crossed or clicked feet cancel the touch.", score: "touches" },
     { name: "Shape Check", how: "20 hand-volleys from 8 yards at mixed heights. Clean = right shape and held first time.", score: "out of 20" },
     { name: "Week Skill", how: "10 reps of the week's skill (named for each week), graded on that drill's checkpoints.", score: "out of 10" }
@@ -1111,15 +1141,15 @@ var PLAN = {
           feet: ["setStrike", "10 strikes, some real rolls"], main: [["barrier", "2 × 6"], ["ladder", "10 W, 10 basket, 10 scoop, hand-tossed from 5 yards"]], game: ["lowball", ""], dives: 0 },
         { date: "2026-12-18", type: "dive", focus: "Diving starts on the ground: ball first, then hip, then shoulder.",
           feet: ["box", "2 × 8"], main: [["groundDive", "Seated 5 each side, kneeling 5 each side"], ["upset", "6 each, from your side"]], game: ["shape", ""], dives: 20 },
-        { date: "2026-12-19", type: "check", focus: "First Saturday Check: these are your starting scores.", film: "Film 3 set positions and 3 kneeling dives from the side.",
+        { date: "2026-12-19", type: "check", focus: "First Saturday Check: these are your starting scores.", film: "Film 3 set positions and 3 kneeling dives from the side. Pause each set: are the heels off the mat?",
           game: ["wars", "Throws only."], dives: 12 }
       ] },
     { n: "P2", label: "Prep Week 2", theme: "Holiday Week", sub: "Kneeling to squat dives, shuffle or cross, a first look at the arc", wed: null,
       wedNote: "No session with Coach yet. Wednesday, Christmas Eve and Christmas Day are rest days.",
       skill: "Kneeling dives: 10, five each side, hand-tossed",
       days: [
-        { date: "2026-12-21", type: "build", focus: "Kneeling to squat: hands lead every time.",
-          feet: ["setStrike", "3 × 30 seconds, real serves mixed in"], main: [["groundDive", "Kneeling 4 each side, squat 3 each side"], ["lowhigh", "2 × 10, hand-tossed"]], game: ["lowball", ""], dives: 14 },
+        { date: "2026-12-21", type: "build", focus: "Hands lead, and every fall goes forward.",
+          feet: ["setStrike", "3 × 30 seconds, real serves mixed in"], main: [["groundDive", "Kneeling 3 each side, squat 2 each side"], ["fallfwd", "6 from the knees"]], game: ["lowball", ""], dives: 16 },
         { date: "2026-12-22", type: "feet", focus: "Shuffle short, cross over long, then set.",
           feet: ["box", "2 × 8"], main: [["cross", "10 each"], ["mirror", "2 × 60 seconds"]], game: ["shuffleTest", ""], dives: 0 },
         { date: "2026-12-23", rest: "Rest. Coach's Wednesday sessions start Jan 6." },
@@ -1133,12 +1163,12 @@ var PLAN = {
       skill: "Squat dives: 10, five each side, hand-tossed",
       days: [
         { date: "2026-12-28", type: "build", focus: "Dives from a squat: still ball, hip, shoulder.",
-          feet: ["box", "2 × 8"], main: [["groundDive", "Kneeling 3 each side, squat 4 each side"], ["ladder", "10 W, 10 basket, 10 scoop, hand-volleyed from 8 yards"]], game: ["shape", ""], dives: 14 },
+          feet: ["box", "2 × 8"], main: [["groundDive", "Kneeling 2 each side, squat 3 each side"], ["fallfwd", "3 from the knees, 3 from a squat"]], game: ["shape", ""], dives: 16 },
         { date: "2026-12-29", type: "feet", focus: "Find the line from the ball to the center of the goal.",
           feet: ["cross", "8 each"], main: [["mirror", "2 × 60 seconds"], ["arc", "10 spots, catchable serves only"]], game: ["shuffleTest", ""], dives: 4 },
         { date: "2026-12-30", rest: "Rest. Coach's Wednesday sessions start Jan 6." },
         { date: "2026-12-31", type: "groove", focus: "Set before the ball arrives, wherever it comes from.",
-          feet: ["setStrike", "10 strikes, real serves mixed in"], main: [["turn", "8 each"], ["barrier", "2 × 6"]], game: ["upsetRace", ""], dives: 8 },
+          feet: ["setStrike", "10 strikes, real serves mixed in"], main: [["turn", "8 each"], ["barrier", "2 × 6"]], game: ["line", "Catches and collapses only."], dives: 10 },
         { date: "2027-01-01", rest: "New Year's Day. Rest." },
         { date: "2027-01-02", type: "check", focus: "Compare every score with last Saturday's.", film: "Film 3 set positions and 3 squat dives from the side.",
           game: ["wars", "Throws only."], dives: 16 }
@@ -1151,7 +1181,7 @@ var PLAN = {
         { date: "2027-01-05", type: "feet", focus: "Get set on the line from the ball to the center of the goal.",
           feet: ["box", "2 × 8"], main: [["mirror", "2 × 60 seconds"], ["arc", "10 spots, catchable serves only"]], game: ["shuffleTest", ""], dives: 6 },
         { date: "2027-01-07", type: "groove", focus: "Fix the one thing Coach flagged Wednesday.",
-          feet: ["cross", "8 each"], main: [["turn", "8 each"], ["lowhigh", "2 × 10, volley pace"]], game: ["shape", ""], dives: 8 },
+          feet: ["cross", "8 each"], main: [["turn", "8 each"], ["lowhigh", "2 × 10, volley pace"]], game: ["line", "Catches and collapses only."], dives: 12 },
         { date: "2027-01-08", type: "dive", focus: "Ground it: one hand behind, one on top.",
           feet: ["setStrike", "10 strikes"], main: [["groundDive", "Seated, kneeling, squat, half-kneeling: 3 each side at every level"], ["upset", "6 each, from your side"]], game: ["lowball", ""], dives: 24 },
         { date: "2027-01-09", type: "check", focus: "Compare every score with last Saturday's.", film: "Film a set at the strike and a W catch from the side.",
@@ -1161,11 +1191,11 @@ var PLAN = {
       skill: "Collapse dives: 10 hand-volleys, alternating sides",
       days: [
         { date: "2027-01-11", type: "build", focus: "Get your body behind every ground ball.",
-          feet: ["box", "2 × 8"], main: [["barrier", "2 × 6"], ["groundDive", "Squat dives, 4 each side"]], game: ["lowball", ""], dives: 12 },
+          feet: ["box", "2 × 8"], main: [["barrier", "2 × 6"], ["fallfwd", "2 × 4 from a squat"]], game: ["lowball", ""], dives: 12 },
         { date: "2027-01-12", type: "feet", focus: "Shuffle short, cross over long, then set.",
           feet: ["cross", "10 each"], main: [["arc", "Depth practice: 14 yards central (back edge), 10 central, 10 wide; 3 rounds"], ["mirror", "2 × 60 seconds"]], game: ["shuffleTest", ""], dives: 4 },
         { date: "2027-01-14", type: "groove", focus: "Collapse: drop sideways, never back.",
-          feet: ["setStrike", "10 strikes"], main: [["collapse", "2 × 4 each side, hand-tossed"], ["barrier", "1 × 6"]], game: ["upsetRace", ""], dives: 16 },
+          feet: ["setStrike", "10 strikes"], main: [["collapse", "2 × 4 each side, hand-tossed"], ["barrier", "1 × 6"]], game: ["line", "Catches and barriers only; no dives."], dives: 16 },
         { date: "2027-01-15", type: "dive", focus: "Collapse at pace, then up and set.",
           feet: ["box", "2 × 8"], main: [["collapse", "2 × 4 alternating, hand-volleyed from 8 yards"], ["double", "4 each, both balls low"]], game: ["rebound", "5 sequences"], dives: 26 },
         { date: "2027-01-16", type: "check", focus: "Compare every score with last Saturday's.", film: "Film 3 collapse dives from the side.",
@@ -1179,7 +1209,7 @@ var PLAN = {
         { date: "2027-01-19", type: "feet", focus: "Own the near post.",
           feet: ["cross", "8 each"], main: [["rope", "5 spots × 2"], ["arc", "Wide spots only, 10 reps"]], game: ["nearpost", ""], dives: 8 },
         { date: "2027-01-21", type: "groove", focus: "Set, step, dive, ground it.",
-          feet: ["box", "2 × 8"], main: [["stepdive", "Level 1: hand toss from 6 yards, 3 × 6 alternating"], ["turn", "8 each"]], game: ["upsetRace", ""], dives: 18 },
+          feet: ["box", "2 × 8"], main: [["stepdive", "Level 1: hand toss from 6 yards, 3 × 5 alternating"], ["turn", "8 each"]], game: ["line", "Catches only; the step still lands past the rope."], dives: 16 },
         { date: "2027-01-22", type: "dive", focus: "The same step at volley pace.",
           feet: ["setStrike", "10 strikes"], main: [["stepdive", "Level 2: hand-volleys from 10 yards, 3 × 6 alternating"], ["upset", "6 each"]], game: ["threeball", ""], dives: 24 },
         { date: "2027-01-23", type: "check", focus: "Compare every score with last Saturday's.", film: "Film 3 step-and-dives from the side; pause on the step.",
@@ -1250,7 +1280,7 @@ var PLAN = {
         { date: "2027-02-23", type: "feet", focus: "Sharp and light before Wednesday's retest.",
           feet: ["box", "2 × 8"], main: [["arc", "10 spots"], ["lowhigh", "2 × 10"]], game: ["shuffleTest", ""], dives: 0 },
         { date: "2027-02-25", type: "groove", focus: "Fix the lowest score from the retest.",
-          feet: ["cross", "8 each"], main: [["fixit", "3 sets"], ["lowhigh", "2 × 10"]], game: ["shape", ""], dives: 12 },
+          feet: ["cross", "8 each"], main: [["fixit", "3 sets"], ["lowhigh", "2 × 10"]], game: ["line", "Any save."], dives: 16 },
         { date: "2027-02-26", type: "dive", focus: "Quality over quantity: preseason starts Monday.",
           feet: ["setStrike", "10 strikes"], main: [["stepdive", "Strikes, 2 × 5"], ["angles", "2 per spot"]], game: ["rebound", "3 sequences"], dives: 16 },
         { date: "2027-02-27", type: "check", focus: "Final check: compare with Dec 19.", film: "Film the same 3 reps as Dec 19 and watch them side by side.",
